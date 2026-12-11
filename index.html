@@ -1,6 +1,6 @@
 <!doctype html><html lang="th"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>หอพักนักศึกษาวิทยาลัยช่างศิลปบรม</title>
-<meta name="claude:search" content="เกม 3 มิติแต่งห้องหอพักนักศึกษา มีห้องน้ำในตัวและระเบียง ลากวางเตียง ตู้เสื้อผ้า ต้นไม้ ตุ๊กตา โคมไฟ ต้นคริสต์มาส และของแต่งอีกหลายสิบชิ้น เลือกลายและสีผนังกับพื้นได้เอง เลือกลายผ้าปูที่นอน ผ้าห่ม ปลอกหมอน ใส่รูปของตัวเอง ลากของจากเมนูไปวางในห้องได้เลย แต่งประตู มีเพลงคริสต์มาสคลอเบา ๆ แล้วถ่ายรูปห้องเก็บไว้ได้ A cute pastel 3D dorm room decorating game with custom wall and floor colors, like a cozy room designer or a dollhouse.">
+<meta name="claude:search" content="เกม 3 มิติแต่งห้องหอพักนักศึกษาขนาด 28 ตารางเมตร มีห้องน้ำในตัวและระเบียง มุมศิลปะพร้อมขาตั้งวาดรูป ผ้าใบ จานสี พู่กัน หุ่นไม้ ไมโครเวฟ ต้นไม้หลายสิบชนิด ราวแขวนเสื้อติดผนัง กรอบรูปติดผนังและตั้งโต๊ะใส่รูปตัวเองได้ รูปโพลารอยด์แปะได้ทั้งผนัง ตู้เย็น ตู้เสื้อผ้า หัวเตียง เปลี่ยนสีของทุกชิ้นได้ตามใจ ลากวางเตียง ตู้เสื้อผ้า ต้นไม้ ตุ๊กตา โคมไฟ ต้นคริสต์มาส และของแต่งอีกหลายสิบชิ้น เลือกลายและสีผนังกับพื้นได้เอง เลือกลายผ้าปูที่นอน ผ้าห่ม ปลอกหมอน ใส่รูปของตัวเอง ลากของจากเมนูไปวางในห้องได้เลย แต่งประตู มีเพลงคริสต์มาสคลอเบา ๆ แล้วถ่ายรูปห้องเก็บไว้ได้ A cute pastel 3D dorm room decorating game with custom wall and floor colors, like a cozy room designer or a dollhouse.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: full-bleed 3D stage on white; brand floats top-left, actions top-right; the catalog is a side card on wide screens and a bottom sheet on phones.
@@ -86,7 +86,7 @@ body.night .ic-moon{display:block}
 .panel.collapsed .tab-body{opacity:0;pointer-events:none}
 .sheet-handle{position:absolute;left:50%;top:-2px;transform:translateX(-50%);width:120px;height:22px;display:grid;place-items:center;touch-action:none;z-index:1}
 .sheet-handle::before{content:"";width:40px;height:5px;border-radius:9px;background:#eadbe6}
-.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:12px 8px 6px}
+.tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:12px 8px 6px}
 .tab{display:grid;place-items:center;height:50px;border-radius:18px;transition:background .2s,transform .2s cubic-bezier(.3,1.6,.5,1)}
 .tab svg{width:31px;height:31px;flex:none;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
 .tab:hover svg{transform:translateY(-2px) rotate(-4deg)}
@@ -165,6 +165,21 @@ body.night .ic-moon{display:block}
 .ghost-btn:hover{background:var(--pink-2)}
 .ghost-btn:active{transform:scale(.95)}
 .ghost-btn.confirm{background:var(--berry);color:#fff}
+/* item editor (photo, caption, looks, free colours) */
+.ed-head{position:sticky;top:-6px;z-index:2;display:flex;align-items:center;gap:10px;margin:-6px -14px 4px;padding:8px 14px;background:#fff}
+.ed-th{width:46px;height:46px;flex:none;border-radius:14px;background:var(--tint);display:grid;place-items:center;overflow:hidden}
+.ed-th img{width:100%;height:100%;object-fit:contain}
+.ed-head h2{flex:1;min-width:0;margin:0;font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-head .icon-btn{width:40px;height:40px;box-shadow:none;border:0;background:var(--tint)}
+.ed-grp span{font-size:14px;color:var(--ink-2);white-space:nowrap}
+.slots{display:flex;flex-wrap:wrap;gap:8px 6px;margin:2px 0 12px}
+.slot{width:62px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 0;border-radius:14px;font-size:12px;line-height:1.15;color:var(--ink-2);text-align:center;transition:background .2s}
+.slot i{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line),var(--shadow-sm);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.slot span{max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.slot:hover{background:var(--tint)}
+.slot.on{background:var(--pink-2);color:var(--ink)}
+.slot.on i{box-shadow:0 0 0 3px var(--berry),var(--shadow-sm);transform:scale(1.06)}
+.tab-body .name-field{margin:2px 0 4px}
 
 /* dock: undo / view / sound */
 .dock{position:absolute;left:0;bottom:calc(100% + 10px);display:flex;gap:8px}
@@ -272,7 +287,7 @@ body.night .ic-moon{display:block}
   <header class="top">
     <div class="brand">
       <div class="brand-text">
-        <span class="eyebrow">หอพักนักศึกษา</span>
+        <span class="eyebrow">หอพักนักศึกษา · ห้อง 28 ตร.ม.</span>
         <h1>มหาวิทยาลัย<span class="sun">ช่างศิลปบรม</span></h1>
       </div>
     </div>
@@ -331,6 +346,7 @@ body.night .ic-moon{display:block}
 <div class="itembar" id="itemBar" role="toolbar" hidden>
   <button data-act="rotate" aria-label="หมุน" title="หมุน (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 11-2.2-5.3"/><path d="M19.5 4v4.5H15"/></svg></button>
   <button data-act="color" aria-label="เปลี่ยนสี" title="เปลี่ยนสี (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 100 17c1.2 0 1.8-.8 1.8-1.7 0-1.1-.9-1.5-.9-2.4 0-1 .8-1.6 1.8-1.6h1.8a4 4 0 004-4c0-4.1-3.8-7.3-8.5-7.3z" fill="#fff"/><circle cx="8" cy="11" r="1.6" fill="#ff8fb1" stroke="none"/><circle cx="11" cy="7.4" r="1.6" fill="#ffd25c" stroke="none"/><circle cx="15.6" cy="8.2" r="1.6" fill="#7fd3b0" stroke="none"/></svg></button>
+  <button data-act="photo" aria-label="ใส่รูปของฉัน" title="ใส่รูปของฉัน (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13.5" rx="3" fill="#dff3ff"/><circle cx="9" cy="10" r="1.7" fill="#ffd25c" stroke="none"/><path d="M5 17.5l4.2-3.8 2.8 2.3 3-3 4 3.6"/></svg></button>
   <button data-act="dup" aria-label="ทำซ้ำ" title="ทำซ้ำ (D)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="3" fill="#ffe0ea"/><path d="M15.5 8.5V7A2.5 2.5 0 0013 4.5H7A2.5 2.5 0 004.5 7v6A2.5 2.5 0 007 15.5h1.5"/></svg></button>
   <button data-act="del" class="del" aria-label="ลบ" title="ลบ (Delete)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l1 12.5h9L17.5 7"/></svg></button>
 </div>
@@ -374,6 +390,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const FONT = '"Burger",sans-serif';
 const H = 2.5, T = 0.12, STUB = 0.14;
+/* room footprint: indoor floor RX0..RX1 x RZ0..RZ1 = 5.6 m x 5.0 m = 28 m² (bathroom in the back-left corner), glass door at GX, balcony rail at RAILX */
+const RX0 = -3, RX1 = 2.6, RZ0 = -2, RZ1 = 3, GX = 2.63, RAILX = 3.8, RCX = (RX0 - .12 + RAILX + .05) / 2, RCZ = (RZ0 + RZ1) / 2;
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
@@ -407,10 +425,11 @@ const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 120);
 const hemi = new THREE.HemisphereLight('#ffffff', '#f0dfe9', 1.55);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff3ea', 2.35);
-sun.position.set(-4.5, 9, 6.5);
+sun.position.set(RCX - 4.5, 9, RCZ + 6.5);
+sun.target.position.set(RCX, 0, RCZ); scene.add(sun.target);
 sun.castShadow = true;
-sun.shadow.mapSize.set(coarse ? 1536 : 2048, coarse ? 1536 : 2048);
-Object.assign(sun.shadow.camera, { left: -5.6, right: 5.6, top: 5.6, bottom: -5.6, near: 1, far: 26 });
+sun.shadow.mapSize.set(coarse ? 1792 : 2304, coarse ? 1792 : 2304);
+Object.assign(sun.shadow.camera, { left: -6.2, right: 6.2, top: 6.2, bottom: -6.2, near: 1, far: 26 });
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.025;
 scene.add(sun);
@@ -733,7 +752,7 @@ function paintSurfaces(r) {
   const wk = r.wallPat + r.wallColor;
   if (wk !== wallKey) { wallKey = wk; const x = ctxOf(wallCanvas); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; WALLP[r.wallPat].draw(x, r.wallColor); wallTex.needsUpdate = true; }
   const fk = r.floorPat + r.floorColor;
-  if (fk !== floorKey) { floorKey = fk; const f = FLOORP[r.floorPat], x = ctxOf(floorCanvas); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; f.draw(x, r.floorColor); floorTex.repeat.set(4.8 / f.mx, 4 / f.my); floorTex.needsUpdate = true; }
+  if (fk !== floorKey) { floorKey = fk; const f = FLOORP[r.floorPat], x = ctxOf(floorCanvas); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; f.draw(x, r.floorColor); floorTex.repeat.set((RX1 - RX0) / f.mx, (RZ1 - RZ0) / f.my); floorTex.needsUpdate = true; }
 }
 const thumbCache = new Map();
 function patThumb(kind, id, color) {
@@ -898,11 +917,11 @@ function drawGlobe() {
   x.fillStyle = '#ffffff'; x.fillRect(0, 0, 512, 16); x.fillRect(0, 240, 512, 16);
   return c;
 }
-function drawRug(kind) {
+function drawRug(kind, a, b) {
   const c = cvs(512), x = ctxOf(c);
-  if (kind === 0) { const cols = ['#ffc2d3', '#ffffff', '#ffe08a', '#ffffff', '#ffc2d3', '#ffffff']; cols.forEach((col, i) => circle(x, 256, 256, 256 - i * 42, col)); }
-  else if (kind === 1) { x.fillStyle = '#aee8cf'; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; circle(x, 256 + Math.cos(a) * 190, 256 + Math.sin(a) * 190, 62, '#d5f5e6'); } circle(x, 256, 256, 200, '#d5f5e6'); daisy(x, 256, 256, 110, '#ffffff', '#ffd35c'); }
-  else { const g = x.createRadialGradient(256, 256, 0, 256, 256, 256); g.addColorStop(0, '#e1d7ff'); g.addColorStop(1, '#cbbaff'); x.fillStyle = g; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; x.fillStyle = '#fff'; starPath(x, 256 + Math.cos(a) * 170, 256 + Math.sin(a) * 170, 20, 9); x.fill(); } circle(x, 256, 256, 70, '#fff3c4'); }
+  if (kind === 0) { a ||= '#ffc2d3'; b ||= '#ffe08a'; const cols = [a, '#ffffff', b, '#ffffff', a, '#ffffff']; cols.forEach((col, i) => circle(x, 256, 256, 256 - i * 42, col)); }
+  else if (kind === 1) { a ||= '#aee8cf'; b ||= '#d5f5e6'; x.fillStyle = a; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 16; i++) { const t = i / 16 * TAU; circle(x, 256 + Math.cos(t) * 190, 256 + Math.sin(t) * 190, 62, b); } circle(x, 256, 256, 200, b); daisy(x, 256, 256, 110, '#ffffff', '#ffd35c'); }
+  else { a ||= '#cbbaff'; b ||= '#fff3c4'; const g = x.createRadialGradient(256, 256, 0, 256, 256, 256); g.addColorStop(0, lighten(a, .4)); g.addColorStop(1, a); x.fillStyle = g; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 12; i++) { const t = i / 12 * TAU; x.fillStyle = '#fff'; starPath(x, 256 + Math.cos(t) * 170, 256 + Math.sin(t) * 170, 20, 9); x.fill(); } circle(x, 256, 256, 70, b); }
   return c;
 }
 function drawTowel(a, b) { const c = cvs(128), x = ctxOf(c); x.fillStyle = a; x.fillRect(0, 0, 128, 128); x.fillStyle = b; x.fillRect(0, 18, 128, 14); x.fillRect(0, 96, 128, 14); return c; }
@@ -972,6 +991,8 @@ function plane(p, w, h, material, x = 0, y = 0, z = 0) { const m = new THREE.Mes
 function rodBetween(p, a, b, r, color) { const A = new THREE.Vector3(...a), Bv = new THREE.Vector3(...b), len = A.distanceTo(Bv); const m = mesh(cylG(r, r, len, 12), C(color)); m.position.copy(A).add(Bv).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), Bv.clone().sub(A).normalize()); p.add(m); return m; }
 const SURF_MAT = new THREE.MeshBasicMaterial({ visible: false });
 function addSurf(g, w, d, y, x = 0, z = 0) { const m = new THREE.Mesh(planeG(w, d), SURF_MAT); m.position.set(x, y, z); m.userData.surface = { w, d }; g.add(m); return m; }
+/* a vertical face that polaroids and other stick-on things can be pinned to (fridge door, wardrobe, headboard, boards); faces +z after turning by yaw; add it straight to the model root */
+function addStick(g, w, h, x, y, z, yaw = 0) { const m = new THREE.Mesh(cached(`vp${w}|${h}`, () => new THREE.PlaneGeometry(w, h)), SURF_MAT); m.position.set(x, y, z); m.rotation.y = yaw; m.userData.stick = { w, h }; g.add(m); return m; }
 function lamp(g, x, y, z, power = 2.4, dist = 3.2, color = '#ffd39a') { const l = new THREE.PointLight(color, 0, dist, 1.7); l.position.set(x, y, z); l.userData.lamp = power; g.add(l); return l; }
 
 /* planar UVs (world-scale tiling + fitted photo) for fabric */
@@ -1014,28 +1035,29 @@ const glowRoom = [];
 
 function buildRoom() {
   // floating base
-  const slab = mesh(rb(6.5, .34, 4.56, .12, 4), mat('#ffe3ea', { r: .9 }), false); slab.position.set(-.04, -.17, 0); slab.receiveShadow = true; room.add(slab);
-  const lip = mesh(rb(6.42, .05, 4.48, .02), mat('#ffffff', { r: .9 }), false); lip.position.set(-.04, -.0245, 0); room.add(lip);
-  const blob = new THREE.Mesh(new THREE.PlaneGeometry(10, 7.4), new THREE.MeshBasicMaterial({ map: texOf(shadowBlob(), false), transparent: true, depthWrite: false }));
-  blob.rotation.x = -PI / 2; blob.position.set(0, -.5, .2); room.add(blob);
+  const slab = mesh(rb(7.3, .34, 5.56, .12, 4), mat('#ffe3ea', { r: .9 }), false); slab.position.set(RCX, -.17, RCZ); slab.receiveShadow = true; room.add(slab);
+  const lip = mesh(rb(7.22, .05, 5.48, .02), mat('#ffffff', { r: .9 }), false); lip.position.set(RCX, -.0245, RCZ); room.add(lip);
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(11.4, 8.8), new THREE.MeshBasicMaterial({ map: texOf(shadowBlob(), false), transparent: true, depthWrite: false }));
+  blob.rotation.x = -PI / 2; blob.position.set(RCX, -.5, RCZ + .2); room.add(blob);
 
-  // floors
-  const fl = mesh(new THREE.PlaneGeometry(4.8, 4), floorMat, false); fl.rotation.x = -PI / 2; fl.position.set(-.6, .003, 0); room.add(fl);
+  // floors (indoor 5.6 m x 5.0 m = 28 m², bathroom included; balcony 1.2 m deep outside the glass door)
+  const fl = mesh(new THREE.PlaneGeometry(RX1 - RX0, RZ1 - RZ0), floorMat, false); fl.rotation.x = -PI / 2; fl.position.set((RX0 + RX1) / 2, .003, (RZ0 + RZ1) / 2); room.add(fl);
   const bathT = texOf(tileTex('#d9eeff', '#ffffff', 4)); bathT.repeat.set(1.54 / .9, 1.74 / .9);
   const bf = mesh(new THREE.PlaneGeometry(1.54, 1.74), mat('#ffffff', { map: bathT, r: .5 }), false); bf.rotation.x = -PI / 2; bf.position.set(-2.23, .006, -1.13); room.add(bf);
-  const balT = texOf(tileTex('#f3eae4', '#ffffff', 3)); balT.repeat.set(1.2 / 1.2, 4 / 1.2);
-  const bal = mesh(new THREE.PlaneGeometry(1.2, 4), mat('#ffffff', { map: balT, r: .8 }), false); bal.rotation.x = -PI / 2; bal.position.set(2.4, .003, 0); room.add(bal);
+  const balT = texOf(tileTex('#f3eae4', '#ffffff', 3)); balT.repeat.set(1, (RZ1 - RZ0) / 1.2);
+  const bal = mesh(new THREE.PlaneGeometry(1.2, RZ1 - RZ0), mat('#ffffff', { map: balT, r: .8 }), false); bal.rotation.x = -PI / 2; bal.position.set(GX + .6, .003, RCZ); room.add(bal);
   const mkFloor = (x0, x1, z0, z1) => { const m = new THREE.Mesh(planeG(x1 - x0, z1 - z0), SURF_MAT); m.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); m.userData.floor = { x0, x1, z0, z1 }; room.add(m); FLOOR_PLANES.push(m); };
-  mkFloor(-3, 1.8, -2, 2); mkFloor(1.86, 2.95, -2, 2);
+  mkFloor(RX0, RX1, RZ0, RZ1); mkFloor(GX + .03, RAILX - .05, RZ0, RZ1);
 
   // outer walls
-  addWall('back', -3.12, 3.05, -2.12, -2, 0, -1, { u0: -3, u1: 3, yaw: 0, plane: [0, -2, 6] });
-  addWall('left', -3.12, -3, -2.12, 2.12, -1, 0, { u0: -2, u1: 2, yaw: PI / 2, plane: [-3, 0, 4] });
-  addWall('front', -3.12, 3.05, 2, 2.12, 0, 1, { u0: -3, u1: 3, yaw: PI, plane: [0, 2, 6] });
+  const WX1 = RAILX + .05, WLEN = WX1 - .05 - RX0;
+  addWall('back', RX0 - .12, WX1, RZ0 - .12, RZ0, 0, -1, { yaw: 0, plane: [RX0 + WLEN / 2, RZ0, WLEN] });
+  addWall('left', RX0 - .12, RX0, RZ0 - .12, RZ1 + .12, -1, 0, { yaw: PI / 2, plane: [RX0, RCZ, RZ1 - RZ0] });
+  addWall('front', RX0 - .12, WX1, RZ1, RZ1 + .12, 0, 1, { yaw: PI, plane: [RX0 + WLEN / 2, RZ1, WLEN] });
   // skirting boards
   const sk = mat('#ffffff', { r: .7 });
-  put(room, mesh(rb(4.6, .07, .02, .006), sk), -.62, .035, -1.99);
-  put(room, mesh(rb(.02, .07, 2.2, .006), sk), -2.99, .035, .9);
+  put(room, mesh(rb(RX1 - .12 + 2.92, .07, .02, .006), sk), (RX1 - .12 - 2.92) / 2, .035, RZ0 + .01);
+  put(room, mesh(rb(.02, .07, RZ1 + .2, .006), sk), RX0 + .01, .035, (RZ1 - .2) / 2);
 
   // bathroom partitions (cut stubs)
   const stub = (x0, x1, z0, z1) => { const m = mesh(new THREE.BoxGeometry(x1 - x0, STUB, z1 - z0), [wallPlain, wallPlain, capMat, wallPlain, wallPlain, wallPlain]); m.position.set((x0 + x1) / 2, STUB / 2, (z0 + z1) / 2); room.add(m); };
@@ -1043,26 +1065,26 @@ function buildRoom() {
   const sill = mesh(rb(.73, .012, .12, .004), mat('#ffffff')); sill.position.set(-1.985, .006, -.2); room.add(sill);
 
   // glass sliding door to balcony
-  const glass = new THREE.Group(); glass.position.set(1.83, 0, 0);
+  const GL = RZ1 - RZ0, glass = new THREE.Group(); glass.position.set(GX, 0, RCZ);
   const frameC = '#ffffff';
-  B(glass, .07, .07, 4.0, frameC, 0, 2.12, 0, .015);
-  put(glass, mesh(worldUV(new THREE.BoxGeometry(.1, .38, 4.0), 1.83, 2.31, 0), [wallMat, wallMat, capMat, wallMat, wallMat, wallMat]), 0, 2.31, 0);
-  for (const z of [-1.97, 0, 1.97]) B(glass, .07, 2.12, .06, frameC, 0, 0, z, .015);
-  for (const [z, dx] of [[-1, -.02], [1, .02]]) {
-    const pane = put(glass, mesh(new THREE.BoxGeometry(.012, 1.98, 1.86), mat('#dff3ff', { o: .22, r: .05 }), false), dx, 1.06, z);
-    B(glass, .03, .05, 1.9, frameC, dx, .02, z, .01); B(glass, .03, .05, 1.9, frameC, dx, 2.03, z, .01);
+  B(glass, .07, .07, GL, frameC, 0, 2.12, 0, .015);
+  put(glass, mesh(worldUV(new THREE.BoxGeometry(.1, .38, GL), GX, 2.31, RCZ), [wallMat, wallMat, capMat, wallMat, wallMat, wallMat]), 0, 2.31, 0);
+  for (const z of [-GL / 2 + .03, 0, GL / 2 - .03]) B(glass, .07, 2.12, .06, frameC, 0, 0, z, .015);
+  for (const [z, dx] of [[-GL / 4, -.02], [GL / 4, .02]]) {
+    const pane = put(glass, mesh(new THREE.BoxGeometry(.012, 1.98, GL / 2 - .14), mat('#dff3ff', { o: .22, r: .05 }), false), dx, 1.06, z);
+    B(glass, .03, .05, GL / 2 - .1, frameC, dx, .02, z, .01); B(glass, .03, .05, GL / 2 - .1, frameC, dx, 2.03, z, .01);
     B(glass, .025, .16, .025, '#cfd3dc', dx + (dx > 0 ? -.03 : .03), .95, z * .12, .008, { m: .3, r: .4 });
   }
   room.add(glass);
-  const track = mesh(rb(.12, .03, 4.0, .01), mat('#f3eef3')); track.position.set(1.83, .015, 0); room.add(track);
-  WALLS.glass = { id: 'glass', full: glass, normal: new THREE.Vector3(1, 0, 0), center: new THREE.Vector3(1.83, 1.2, 0), t: 0, cut: false, decor: new THREE.Group() };
+  const track = mesh(rb(.12, .03, GL, .01), mat('#f3eef3')); track.position.set(GX, .015, RCZ); room.add(track);
+  WALLS.glass = { id: 'glass', full: glass, normal: new THREE.Vector3(1, 0, 0), center: new THREE.Vector3(GX, 1.2, RCZ), t: 0, cut: false, decor: new THREE.Group() };
   room.add(WALLS.glass.decor);
 
   // balcony railing
-  const rail = new THREE.Group(); rail.position.set(3.0, 0, 0);
-  B(rail, .1, .2, 4.0, wallPlain, 0, 0, 0, .02);
-  B(rail, .09, .05, 4.02, '#ffffff', 0, .9, 0, .02);
-  for (let z = -1.85; z <= 1.86; z += .185) Cy(rail, .012, .012, .7, '#ffffff', 0, .2, z, 8);
+  const rail = new THREE.Group(); rail.position.set(RAILX, 0, RCZ);
+  B(rail, .1, .2, GL, wallPlain, 0, 0, 0, .02);
+  B(rail, .09, .05, GL + .02, '#ffffff', 0, .9, 0, .02);
+  for (let z = -GL / 2 + .15; z <= GL / 2 - .14; z += .185) Cy(rail, .012, .012, .7, '#ffffff', 0, .2, z, 8);
   room.add(rail);
 
   buildWindow(); buildDoor(); buildBath();
@@ -1122,7 +1144,7 @@ function buildWindow() {
 }
 /* the door: a holder on the front wall; its model is rebuilt from state.room (style, colour, decoration) */
 let doorHolder = null, doorKey = '', doorGlows = [];
-function buildDoor() { doorHolder = new THREE.Group(); doorHolder.position.set(.95, 0, 2); doorHolder.rotation.y = PI; WALLS.front.decor.add(doorHolder); }
+function buildDoor() { doorHolder = new THREE.Group(); doorHolder.position.set(.95, 0, RZ1); doorHolder.rotation.y = PI; WALLS.front.decor.add(doorHolder); }
 function ribbonColor(c) { const [h, sat] = hex2hsv(c); return sat > .15 && (h > 300 || h < 25) ? '#ffffff' : '#ff6f86'; }
 function buildDoorModel({ style, color, deco }) {
   const g = G(), light = mix(color, '#ffffff', .3), dark = mix(color, '#4a3853', .12);
@@ -1243,7 +1265,7 @@ function buildBath() {
 }
 
 /* ================= catalog ================= */
-const CAT = {}, CAT_ORDER = { furniture: [], study: [], decor: [], essentials: [], xmas: [] };
+const CAT = {}, CAT_ORDER = { furniture: [], study: [], art: [], decor: [], essentials: [], xmas: [] };
 function def(type, o) { CAT[type] = Object.assign({ type, place: 'surface', pal: [0] }, o); if (o.cat) CAT_ORDER[o.cat].push(type); }
 const G = () => new THREE.Group();
 const K = {
@@ -1287,6 +1309,7 @@ def('bed', { cat: 'furniture', name: 'เตียงนอน', place: 'floor',
     put(g, mesh(fabricGeo('blanket', 'f', () => new RoundedBoxGeometry(W + .045, .075, .2, 4, .034)), bedMats.blanket), 0, .565, -.27);
     for (const s of [-1, 1]) { const pm = put(g, mesh(fabricGeo('pillow', 'p', () => pillowGeo(.5, .17, .34)), bedMats.pillow), s * .28, .575, -.73); pm.rotation.set(.4, s * .05, s * .03); }
     addSurf(g, W - .12, 1.12, .556, 0, .34);
+    addStick(g, W - .16, .24, 0, .76, -L / 2 + .102);
     return g;
   } });
 def('wardrobe', { cat: 'furniture', name: 'ตู้เสื้อผ้า', place: 'floor',
@@ -1299,6 +1322,8 @@ def('wardrobe', { cat: 'furniture', name: 'ตู้เสื้อผ้า', p
     for (const s of [-1, 1]) { Ar(g, W / 2 - .05, Hh - .16, .03, .2, p.d, s * W / 4, .15, D / 2 + .012); Sp(g, .026, p.k, s * .065, .07 + Hh * .52, D / 2 + .045); }
     heartWreath(g, -W / 4, 1.55, D / 2 + .04);
     addSurf(g, W + .02, D + .02, .07 + Hh + .06);
+    addStick(g, W - .08, Hh - .26, 0, .07 + Hh / 2, D / 2 + .03);
+    for (const s of [-1, 1]) addStick(g, D - .08, Hh - .2, s * (W / 2 + .002), .07 + Hh / 2, 0, s * PI / 2);
     return g;
   } });
 def('desk', { cat: 'furniture', name: 'โต๊ะเขียนหนังสือ', place: 'floor',
@@ -1336,6 +1361,7 @@ def('shelf', { cat: 'furniture', name: 'ชั้นวางของ', place: 
     B(g, W - .02, Hh - .03, .015, p.k, 0, .015, -D / 2 + .009, .005);
     for (const y of [.07, .42, .77]) for (const s of [-1, 1]) addSurf(g, .33, D - .05, y, s * .1925, .01);
     addSurf(g, W, D, Hh);
+    for (const s of [-1, 1]) addStick(g, D - .04, Hh - .1, s * (W / 2 + .002), Hh / 2, 0, s * PI / 2);
     return g;
   } });
 def('nightstand', { cat: 'furniture', name: 'โต๊ะข้างเตียง', place: 'floor',
@@ -1615,22 +1641,25 @@ def('cushion', { cat: 'decor', name: 'เบาะรองนั่ง', place:
   } });
 const rugMats = {};
 def('rug', { cat: 'decor', name: 'พรมกลม', place: 'floor', flat: true,
-  pal: [0, 1, 2],
-  build(v) {
-    const g = G();
-    rugMats[v] ||= [mat(['#ffd2df', '#c5ecda', '#d8ccff'][v]), new THREE.MeshStandardMaterial({ map: texOf(drawRug(v), false), roughness: 1 }), mat('#ffffff')];
-    const m = new THREE.Mesh(cylG(.8, .8, .014, 72), rugMats[v]); m.position.y = .007; m.receiveShadow = true; g.add(m);
+  pal: [{ k: 0, a: '#ffc2d3', b: '#ffe08a', e: '#ffd2df' }, { k: 1, a: '#aee8cf', b: '#d5f5e6', e: '#c5ecda' }, { k: 2, a: '#cbbaff', b: '#fff3c4', e: '#d8ccff' }],
+  slots: { a: 'สีหลัก', b: 'สีลาย', e: 'ขอบพรม' },
+  build(p) {
+    const g = G(), key = p.k + p.a + p.b + p.e;
+    rugMats[key] ||= [mat(p.e), new THREE.MeshStandardMaterial({ map: texOf(drawRug(p.k, p.a, p.b), false), roughness: 1 }), mat('#ffffff')];
+    const m = new THREE.Mesh(cylG(.8, .8, .014, 72), rugMats[key]); m.position.y = .007; m.receiveShadow = true; g.add(m);
     return g;
   } });
 const rugRectMats = {};
 def('rugrect', { cat: 'decor', name: 'พรมผืนยาว', place: 'floor', flat: true,
-  pal: ['checker', 'gingham', 'pakhaoma', 'stars'],
-  build(id) {
-    const g = G();
-    if (!rugRectMats[id]) { const t = getPatternTex(id).clone(); t.needsUpdate = true; t.repeat.set(3, 2); rugRectMats[id] = new THREE.MeshStandardMaterial({ map: t, roughness: 1 }); }
-    const m = new THREE.Mesh(cached('rugbox', () => new THREE.BoxGeometry(1.5, .014, 1)), [mat('#ffffff'), mat('#ffffff'), rugRectMats[id], mat('#ffffff'), mat('#ffffff'), mat('#ffffff')]);
+  pal: [{ f: 'checker', t: '#ffffff', e: '#ffffff' }, { f: 'gingham', t: '#ffffff', e: '#ffffff' }, { f: 'pakhaoma', t: '#ffffff', e: '#ffffff' }, { f: 'stars', t: '#ffffff', e: '#ffffff' }],
+  slots: { t: 'ย้อมสีลาย', e: 'พู่ขอบพรม' },
+  build(p) {
+    const g = G(), id = p.f, key = id + p.t;
+    if (!rugRectMats[key]) { const t = getPatternTex(id).clone(); t.needsUpdate = true; t.repeat.set(3, 2); rugRectMats[key] = new THREE.MeshStandardMaterial({ map: t, color: p.t, roughness: 1 }); }
+    const em = mat(p.e);
+    const m = new THREE.Mesh(cached('rugbox', () => new THREE.BoxGeometry(1.5, .014, 1)), [em, em, rugRectMats[key], em, em, em]);
     m.position.y = .007; m.receiveShadow = true; g.add(m);
-    for (const s of [-1, 1]) for (let z = -.45; z <= .451; z += .075) { const t = put(g, mesh(cylG(.008, .008, .06, 6), mat('#ffffff'), false), s * .78, .006, z); t.rotation.z = PI / 2; }
+    for (const s of [-1, 1]) for (let z = -.45; z <= .451; z += .075) { const t = put(g, mesh(cylG(.008, .008, .06, 6), em, false), s * .78, .006, z); t.rotation.z = PI / 2; }
     return g;
   } });
 function stringCurve(w, sag, n = 1, z = .03) {
@@ -1704,7 +1733,16 @@ def('roundmirror', { cat: 'decor', name: 'กระจกกลม', place: 'wal
   } });
 def('corkboard', { cat: 'decor', name: 'บอร์ดโน้ต', place: 'wall',
   pal: [K.woodL, K.white, K.pink],
-  build(p) { const g = G(); framed(g, .72, .5, p, new THREE.MeshStandardMaterial({ map: artTex('cork', drawCork), roughness: .95 })); return g; } });
+  build(p) { const g = G(); framed(g, .72, .5, p, new THREE.MeshStandardMaterial({ map: artTex('cork', drawCork), roughness: .95 })); addStick(g, .66, .44, 0, 0, .034); return g; } });
+def('whiteboard', { cat: 'study', name: 'ไวท์บอร์ด', place: 'wall',
+  pal: [K.white, K.pink, K.mint, K.sky, K.lilac], slots: { '': 'กรอบ' },
+  build(p) {
+    const g = G(); framed(g, .74, .5, p, new THREE.MeshStandardMaterial({ map: artTex('wboard', drawWhiteboard), roughness: .3 }));
+    B(g, .44, .018, .045, p, 0, -.272, .028, .006);
+    ['#e9598a', '#80c4f4', '#5cb874'].forEach((c, i) => { const m = put(g, mesh(capG(.006, .05, 4, 8), mat(c)), -.1 + i * .07, -.248, .035); m.rotation.z = PI / 2; });
+    addStick(g, .68, .44, 0, 0, .034);
+    return g;
+  } });
 def('neon', { cat: 'decor', name: 'ไฟนีออนหัวใจ', place: 'wall',
   pal: ['#ff7fb0', '#c6a8ff', '#7fe0ff'],
   build(p) {
@@ -1738,6 +1776,8 @@ def('fridge', { cat: 'essentials', name: 'ตู้เย็นเล็ก', pl
     for (const [a, b] of [[.18, .4], [.5, .6]]) rodBetween(g, [.17, a, .275], [.17, b, .275], .012, '#ffffff');
     Sp(g, .016, '#ffffff', -.16, .6, .25, 1, 1, .35);
     addSurf(g, .46, .46, .67);
+    addStick(g, .4, .56, -.03, .36, .252);
+    for (const s of [-1, 1]) addStick(g, .42, .56, s * .252, .36, 0, s * PI / 2);
     return g;
   } });
 def('fan', { cat: 'essentials', name: 'พัดลม', place: 'floor', live: true,
@@ -1810,14 +1850,15 @@ def('trash', { cat: 'essentials', name: 'ถังขยะ', place: 'floor',
     return g;
   } });
 def('basket', { cat: 'essentials', name: 'ตะกร้าผ้า', place: 'floor',
-  pal: [0],
-  build() {
+  pal: [{ b: '#f2d4b3', c: ['#ffc2d3', '#bfe3ff', '#fff1b8', '#b0e9d0'] }, { b: '#ffffff', c: ['#ffc2d3', '#d6c8ff', '#ffe592', '#ffb9cb'] }, { b: '#ffd9e5', c: ['#ffffff', '#b2dfff', '#ffe08a', '#c5ecda'] }],
+  slots: { b: 'ตะกร้า', c: 'เสื้อผ้า' },
+  build(p) {
     const g = G();
-    const wt = artTex('weave', drawWeave, true); wt.repeat.set(5, 1.5);
+    const wt = art('weaveT' + p.b, () => { const t = texOf(drawWeaveC(p.b)); t.repeat.set(5, 1.5); return t; });
     put(g, mesh(cupG(.17, .2, .36, .008), new THREE.MeshStandardMaterial({ map: wt, roughness: .95 })));
-    const rim = To(g, .2, .014, '#f6dfc6', 0, .36, 0); rim.rotation.x = PI / 2;
-    Sp(g, .1, '#ffc2d3', .05, .33, .03, 1, .5, 1); Sp(g, .085, '#bfe3ff', -.07, .35, -.03, 1, .5, 1); Sp(g, .075, '#fff1b8', -.02, .38, .07, 1, .5, 1);
-    const sock = put(g, mesh(capG(.022, .09), mat('#b0e9d0')), .17, .32, .1); sock.rotation.z = -.4;
+    const rim = To(g, .2, .014, lighten(p.b, .3), 0, .36, 0); rim.rotation.x = PI / 2;
+    Sp(g, .1, p.c[0], .05, .33, .03, 1, .5, 1); Sp(g, .085, p.c[1], -.07, .35, -.03, 1, .5, 1); Sp(g, .075, p.c[2], -.02, .38, .07, 1, .5, 1);
+    const sock = put(g, mesh(capG(.022, .09), mat(p.c[3])), .17, .32, .1); sock.rotation.z = -.4;
     return g;
   } });
 def('rack', { cat: 'essentials', name: 'ราวตากผ้า', place: 'floor',
@@ -1905,6 +1946,7 @@ def('washer', { cat: 'essentials', name: 'เครื่องซักผ้�
 
 /* ---------- more decor ---------- */
 const DECOR_SECS = [
+  ['photos', 'รูปของฉัน กรอบรูป และโพลารอยด์', '<rect x="5.5" y="8" width="14" height="17" rx="2" fill="#fff" transform="rotate(-8 12.5 16.5)"/><rect x="7.4" y="10" width="10" height="9" rx="1" fill="#a7d8ff" transform="rotate(-8 12.5 16.5)"/><rect x="14" y="6" width="13" height="16" rx="2" fill="#fff" transform="rotate(7 20.5 14)"/><rect x="15.8" y="8" width="9.4" height="8.6" rx="1" fill="#ffc9d8" transform="rotate(7 20.5 14)"/>'],
   ['wall', 'ติดผนังและรูปภาพ', '<rect x="5" y="6" width="22" height="20" rx="2.5" fill="#fff"/><path d="M8 22l5-6 4 4 3-3 4 5" fill="#c5ecda"/><circle cx="12" cy="11.5" r="2" fill="#ffe08a"/>'],
   ['plants', 'ต้นไม้และดอกไม้', '<path d="M10 20h12l-1.5 7h-9z" fill="#ffc9d8"/><path d="M16 20V11"/><path d="M16 14c-5 0-7-3-7-7 5 0 7 3 7 7zM16 12c0-4 2-6 6-6 0 4-2 6-6 6z" fill="#a6e6cb"/>'],
   ['plush', 'ตุ๊กตาและสัตว์เลี้ยง', '<circle cx="9.5" cy="9" r="3.5" fill="#f3c9a8"/><circle cx="22.5" cy="9" r="3.5" fill="#f3c9a8"/><circle cx="16" cy="17" r="9" fill="#f3c9a8"/><circle cx="12.6" cy="16" r="1.1" fill="#4a3853" stroke="none"/><circle cx="19.4" cy="16" r="1.1" fill="#4a3853" stroke="none"/><path d="M14.5 20.5c1 .8 2 .8 3 0"/>'],
@@ -2379,6 +2421,538 @@ def('bubbletea', { cat: 'study', name: 'ชานมไข่มุก',
     return g;
   } });
 
+/* ---------- art studio: canvases, easels and supplies ---------- */
+function capBetween(p, a, b, r, color) { const A = new THREE.Vector3(...a), Bv = new THREE.Vector3(...b), len = Math.max(.001, A.distanceTo(Bv)); const m = mesh(capG(r, len), C(color)); m.position.copy(A).add(Bv).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), Bv.clone().sub(A).normalize()); p.add(m); return m; }
+function coneAlong(p, at, dir, r, h, color) { const m = mesh(coneG(r, h, 10), C(color)); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); m.position.set(...at).addScaledVector(dir, h / 2); p.add(m); return m; }
+const EASEL_PAL = [{ w: '#dcae84', c: '#fbf8f2' }, { w: K.woodL, c: '#ffffff' }, { w: '#8a6a58', c: '#fbf8f2' }, { w: K.white, c: '#ffffff' }, { w: K.pink, c: '#ffffff' }, { w: K.mint, c: '#ffffff' }];
+def('easel', { cat: 'art', name: 'ขาตั้งวาดรูปกับผ้าใบ', place: 'floor', photo: 'canvas', art: 4, pal: EASEL_PAL, slots: { w: 'ขาตั้ง', c: 'ขอบผ้าใบ' },
+  build(p, data) {
+    const g = G(), wm = mat(p.w, { r: .7 }), pic = picOf(data, 4), a = picAspect(pic, .62, 1.5), [cw, ch] = fitDims(a, .64), tilt = .075;
+    for (const s of [-1, 1]) rodBetween(g, [s * .27, 0, .13], [s * .045, 1.72, 0], .016, wm);
+    rodBetween(g, [0, .5, .085], [0, 1.82, -.02], .014, wm);
+    rodBetween(g, [0, 1.5, -.012], [0, 0, -.5], .014, wm);
+    rodBetween(g, [-.2, .36, .1], [.2, .36, .1], .01, wm);
+    const ly = .72, lz = .13 * (1 - ly / 1.72) + .035;
+    B(g, .74, .03, .1, wm, 0, ly, lz, .01); B(g, .74, .035, .012, wm, 0, ly + .022, lz + .046, .005);
+    [['#ff6f86', -.27], ['#ffd25c', -.21], ['#7fd4b0', .22], ['#80c4f4', .28]].forEach(([c, x]) => Sp(g, .012, c, x, ly + .032, lz, 1, .5, 1));
+    const cv = G(); cv.position.set(0, ly + .03, lz - .012); cv.rotation.x = -tilt; g.add(cv);
+    B(cv, cw, ch, .028, p.c, 0, 0, 0, .004);
+    plane(cv, cw - .006, ch - .006, picMat(pic, a, .85), 0, ch / 2, .0145);
+    const ty = ly + .03 + ch * Math.cos(tilt), tz = lz - .012 - ch * Math.sin(tilt);
+    B(g, .12, .04, .05, wm, 0, ty - .006, tz, .01);
+    return g;
+  } });
+def('tableeasel', { cat: 'art', name: 'ขาตั้งวาดรูปตั้งโต๊ะ', photo: 'canvas', art: 0, pal: EASEL_PAL, slots: { w: 'ขาตั้ง', c: 'ขอบผ้าใบ' },
+  build(p, data) {
+    const g = G(), wm = mat(p.w, { r: .7 }), pic = picOf(data, 0), a = picAspect(pic, .65, 1.5), [cw, ch] = fitDims(a, .22), tilt = .26;
+    for (const s of [-1, 1]) rodBetween(g, [s * .08, 0, .06], [0, .3, -.03], .0055, wm);
+    rodBetween(g, [0, .22, -.02], [0, 0, -.13], .0055, wm);
+    B(g, .22, .012, .04, wm, 0, .05, .055, .004); B(g, .22, .016, .006, wm, 0, .058, .074, .002);
+    const cv = G(); cv.position.set(0, .062, .05); cv.rotation.x = -tilt; g.add(cv);
+    B(cv, cw, ch, .016, p.c, 0, 0, 0, .003);
+    plane(cv, cw - .004, ch - .004, picMat(pic, a, .85), 0, ch / 2, .0085);
+    return g;
+  } });
+def('canvaswall', { cat: 'art', name: 'ภาพวาดบนผ้าใบ', place: 'wall', photo: 'canvas', art: 3,
+  pal: [{ k: 'plain', s: '#fbf8f2' }, { k: 'frame', s: '#fbf8f2', f: '#c99572' }, { k: 'frame', s: '#fbf8f2', f: '#4a3853' }, { k: 'frame', s: '#fbf8f2', f: '#ffffff' }, { k: 'frame', s: '#fbf8f2', f: '#e8c27a' }],
+  slots: { s: 'ขอบผ้าใบ', f: 'กรอบลอย' },
+  build(p, data) {
+    const g = G(), pic = picOf(data, 3), a = picAspect(pic, .55, 1.8), [w, h] = fitDims(a, .64), d = .035;
+    put(g, mesh(rb(w, h, d, .004), mat(p.s, { r: .9 })), 0, 0, d / 2 + .004);
+    plane(g, w - .004, h - .004, picMat(pic, a, .85), 0, 0, d + .0045);
+    if (p.k === 'frame') {
+      const fm = mat(p.f, { r: .55 }), F = .022, gp = .012, fd = d + .016;
+      put(g, mesh(rb(w + gp * 2, h + gp * 2, .004, .001), mat(mix(p.f, '#4a3853', .45))), 0, 0, .002);
+      for (const s of [-1, 1]) { put(g, mesh(rb(w + (gp + F) * 2, F, fd, .004), fm), 0, s * (h / 2 + gp + F / 2), fd / 2); put(g, mesh(rb(F, h + gp * 2, fd, .004), fm), s * (w / 2 + gp + F / 2), 0, fd / 2); }
+    }
+    return g;
+  } });
+def('canvasstack', { cat: 'art', name: 'ผ้าใบวางพิงผนัง', place: 'floor', photo: 'canvas', art: 7,
+  pal: [{ w: '#e3bb93', s: '#fbf8f2' }, { w: '#c99572', s: '#ffffff' }, { w: K.woodL, s: '#fff3f6' }], slots: { w: 'โครงไม้', s: 'ผ้าใบ' },
+  build(p, data) {
+    const g = G(), pic = picOf(data, 7), wm = mat(p.w, { r: .8 }), sm = mat(p.s, { r: .9 });
+    [[.56, .7, -.1, .2, -.05], [.46, .58, -.02, .17, .07]].forEach(([w, h, z, t, x]) => {
+      const c = G(); c.position.set(x, 0, z); c.rotation.x = -t; g.add(c);
+      B(c, w, h, .006, sm, 0, 0, 0, .002);
+      for (const y of [0, h - .03]) B(c, w, .03, .02, wm, 0, y, .013, .004);
+      for (const s of [-1, 1]) B(c, .03, h, .02, wm, s * (w / 2 - .015), 0, .013, .004);
+      B(c, .024, h - .06, .016, wm, 0, .03, .012, .004);
+    });
+    const a = picAspect(pic, .65, 1.5), [w, h] = fitDims(a, .48), c = G(); c.position.set(.02, 0, .07); c.rotation.set(-.15, .08, 0); g.add(c);
+    B(c, w, h, .026, sm, 0, 0, 0, .004); plane(c, w - .006, h - .006, picMat(pic, a, .85), 0, h / 2, .0135);
+    return g;
+  } });
+def('palette', { cat: 'art', name: 'จานสี',
+  pal: [{ w: '#e3bb93', c: ['#ff6f86', '#ffd25c', '#7fd4b0', '#80c4f4', '#ad98f2', '#ffffff'] }, { w: '#ffffff', c: ['#e9598a', '#ffb48f', '#ffe592', '#5cb874', '#6a73a8', '#4a3853'] }, { w: '#c99572', c: ['#ffb9cb', '#fff1c9', '#b0e9d0', '#b2dfff', '#d6c8ff', '#ffffff'] }],
+  slots: { w: 'จานสี', c: 'สี' },
+  build(p) {
+    const g = G();
+    const geo = cached('paletteG', () => { const s = new THREE.Shape(); s.absellipse(0, 0, .16, .115, 0, TAU, false); const hole = new THREE.Path(); hole.absellipse(-.1, -.03, .022, .017, 0, TAU, true); s.holes.push(hole); const e = new THREE.ExtrudeGeometry(s, { depth: .005, bevelEnabled: true, bevelThickness: .002, bevelSize: .003, bevelSegments: 2, curveSegments: 40 }); e.rotateX(-PI / 2); e.translate(0, .002, 0); return e; });
+    put(g, mesh(geo, mat(p.w, { r: .55 })));
+    p.c.forEach((c, i) => { const a = .25 + i * .5, sx = Math.cos(a) * .118, sy = Math.sin(a) * .08; Sp(g, .017, c, sx + (i === 5 ? .03 : 0), .011, -sy, 1.25, .42, 1.1); });
+    Sp(g, .024, mix(p.c[0], p.c[3], .5), .03, .01, .03, 1.5, .25, 1);
+    capBetween(g, [-.03, .016, .085], [.15, .016, -.01], .004, '#ff90ae');
+    rodBetween(g, [.15, .016, -.01], [.175, .016, -.024], .0048, '#d5d9e2');
+    coneAlong(g, [.175, .016, -.024], new THREE.Vector3(.025, 0, -.014).normalize(), .005, .028, p.c[3]);
+    return g;
+  } });
+def('brushjar', { cat: 'art', name: 'แก้วพู่กัน',
+  pal: [{ j: '#a7d8ff', h: ['#ff90ae', '#ffd25c', '#7fd4b0', '#ad98f2', '#ebc7a0', '#ff6f86'] }, { j: '#ffffff', h: ['#4a3853', '#c99572', '#e9598a', '#80c4f4', '#ffd25c', '#7fd4b0'] }, { j: '#ffb9cb', h: ['#ffffff', '#ebc7a0', '#ffe592', '#b2dfff', '#ff90ae', '#d6c8ff'] }],
+  slots: { j: 'แก้ว', h: 'ด้ามพู่กัน' },
+  build(p) {
+    const g = G();
+    put(g, mesh(cupG(.042, .048, .12, .006), mat(p.j, { r: .35 })));
+    Sp(g, .009, p.h[0], .047, .085, .005, .45, 1.6, .5);
+    p.h.forEach((c, i) => {
+      const a = i / p.h.length * TAU + .3, len = .17 + (i % 3) * .035, lean = .1 + (i % 2) * .07, bx = Math.cos(a) * .016, bz = Math.sin(a) * .016;
+      const dir = new THREE.Vector3(Math.cos(a) * Math.sin(lean), Math.cos(lean), Math.sin(a) * Math.sin(lean)), top = [bx + dir.x * len, .015 + dir.y * len, bz + dir.z * len];
+      rodBetween(g, [bx, .015, bz], top, i % 2 ? .0036 : .0046, c);
+      const f1 = [top[0] + dir.x * .024, top[1] + dir.y * .024, top[2] + dir.z * .024];
+      rodBetween(g, top, f1, .0052, '#d5d9e2');
+      coneAlong(g, f1, dir, .0058, i % 3 ? .026 : .036, ['#3e3549', '#f6dcc2', '#ff6f86', '#80c4f4'][i % 4]);
+    });
+    return g;
+  } });
+def('painttubes', { cat: 'art', name: 'กล่องหลอดสี',
+  pal: [{ b: '#ff90ae', c: ['#ff6f86', '#ffd25c', '#7fd4b0', '#80c4f4', '#ad98f2'] }, { b: '#80c4f4', c: ['#e9598a', '#ffb48f', '#ffe592', '#5cb874', '#4a3853'] }, { b: '#ffe592', c: ['#ffb9cb', '#ffffff', '#b0e9d0', '#b2dfff', '#d6c8ff'] }],
+  slots: { b: 'กล่องสี', c: 'หลอดสี' },
+  build(p) {
+    const g = G();
+    B(g, .26, .022, .18, p.b, 0, 0, 0, .008); B(g, .245, .004, .165, mix(p.b, '#ffffff', .55), 0, .019, 0, .002);
+    const tm = mat('#f6f3f8', { m: .2, r: .45 });
+    p.c.forEach((c, i) => {
+      const t = G(); t.position.set(0, .035, -.064 + i * .032); t.rotation.y = (i - 2) * .05; g.add(t);
+      put(t, mesh(cylG(.011, .011, .11, 14), tm), -.012, 0, 0).rotation.z = PI / 2;
+      put(t, mesh(cylG(.0116, .0116, .046, 14), mat(c)), -.006, 0, 0).rotation.z = PI / 2;
+      B(t, .016, .004, .024, '#e6e0ea', -.073, -.002, 0, .001);
+      put(t, mesh(cylG(.007, .007, .018, 12), mat('#4a3853')), .052, 0, 0).rotation.z = PI / 2;
+    });
+    Sp(g, .013, p.c[0], .1, .03, .07, 1.5, .45, 1.1);
+    return g;
+  } });
+def('paintset', { cat: 'art', name: 'ตลับสีน้ำ',
+  pal: [{ b: '#ffffff', l: K.pink }, { b: '#ffffff', l: K.sky }, { b: '#fff3f6', l: K.mint }, { b: '#ffffff', l: '#4a3853' }],
+  slots: { b: 'ตลับสี', l: 'ฝาตลับ' },
+  build(p) {
+    const g = G(), cols = ['#ff6f86', '#ff9fbb', '#ffb48f', '#ffd25c', '#b5d36b', '#5cb874', '#7fd4b0', '#80c4f4', '#6a73a8', '#ad98f2', '#c99572', '#4a3853'];
+    B(g, .22, .014, .1, p.b, 0, 0, 0, .006);
+    cols.forEach((c, i) => B(g, .027, .005, .03, c, -.085 + (i % 6) * .034, .012, i < 6 ? -.02 : .02, .003));
+    const lid = G(); lid.position.set(0, .014, -.05); lid.rotation.x = 1.32; g.add(lid);
+    B(lid, .22, .006, .1, p.l, 0, 0, -.05, .004);
+    for (let k = 0; k < 3; k++) B(lid, .055, .002, .07, '#ffffff', -.065 + k * .065, -.002, -.05, .003);
+    capBetween(g, [-.12, .006, .09], [.06, .006, .07], .0035, '#ffd25c'); coneAlong(g, [.06, .006, .07], new THREE.Vector3(1, 0, -.11).normalize(), .0042, .022, '#3e3549');
+    return g;
+  } });
+def('paintjars', { cat: 'art', name: 'สีโปสเตอร์',
+  pal: [['#ff6f86', '#ffb48f', '#ffd25c', '#7fd4b0', '#80c4f4', '#ad98f2'], ['#e9598a', '#ffffff', '#4a3853', '#ff90ae', '#5cb874', '#6a73a8'], ['#ffb9cb', '#fff1c9', '#b0e9d0', '#b2dfff', '#d6c8ff', '#ffcaa9']],
+  slots: { '0': 'สีขวด 1', '1': 'สีขวด 2', '2': 'สีขวด 3', '3': 'สีขวด 4', '4': 'สีขวด 5', '5': 'สีขวด 6' },
+  build(p) {
+    const g = G(), gm = mat('#f4f1f6', { o: .55, r: .15 });
+    p.forEach((c, i) => {
+      const x = -.05 + (i % 3) * .05, z = i < 3 ? -.024 : .024;
+      Cy(g, .017, .017, .03, c, x, .002, z, 16); put(g, mesh(cylG(.02, .02, .036, 18), gm, false), x, .018, z);
+      Cy(g, .021, .021, .012, c, x, .036, z, 18);
+    });
+    return g;
+  } });
+def('sketchbook', { cat: 'art', name: 'สมุดสเก็ตช์',
+  pal: [K.ink, K.pink, K.mint, K.sky, '#c99572'], slots: { '': 'ปกสมุด' },
+  build(p) {
+    const g = G();
+    B(g, .38, .008, .26, p, 0, 0, 0, .004);
+    B(g, .36, .01, .24, '#fbf8f2', 0, .008, 0, .003);
+    const pl = plane(g, .165, .22, art('skMat', () => new THREE.MeshStandardMaterial({ map: texOf(drawSketch(), false), roughness: .9 })), .09, .0186, 0); pl.rotation.x = -PI / 2;
+    for (let i = 0; i < 9; i++) To(g, .011, .0016, '#cfd3dc', 0, .016, -.1 + i * .025);
+    const pc = put(g, mesh(cylG(.0048, .0048, .15, 6), mat(K.butterD)), -.08, .023, .04); pc.rotation.set(0, .5, PI / 2);
+    coneAlong(g, [-.08 + Math.cos(.5) * .075, .023, .04 - Math.sin(.5) * .075], new THREE.Vector3(Math.cos(.5), 0, -Math.sin(.5)), .0048, .016, '#f6dcc2');
+    B(g, .032, .012, .018, K.pink, -.12, .018, -.07, .004);
+    return g;
+  } });
+def('mannequin', { cat: 'art', name: 'หุ่นไม้วาดรูป',
+  pal: ['#e8c39e', '#f5dfc6', '#c99572', '#ffffff', K.pink], slots: { '': 'เนื้อไม้' },
+  build(p) {
+    const g = G(), m = mat(p, { r: .55 }), j = mat(mix(p, '#4a3853', .14), { r: .5 });
+    B(g, .11, .016, .08, m, 0, 0, 0, .006); Cy(g, .004, .004, .135, j, 0, .016, 0, 8);
+    Sp(g, .022, m, 0, .155, 0, 1.15, .8, .8); Sp(g, .011, j, 0, .177, 0);
+    Sp(g, .03, m, 0, .212, 0, .95, 1.25, .72); Cy(g, .007, .008, .02, j, 0, .243, 0, 10);
+    Sp(g, .021, m, 0, .276, .002, .82, 1.15, .9);
+    for (const s of [-1, 1]) { Sp(g, .009, j, s * .036, .234, 0); Sp(g, .009, j, s * .014, .142, 0); }
+    capBetween(g, [-.036, .232, 0], [-.05, .19, .01], .0075, m); Sp(g, .008, j, -.05, .19, .01); capBetween(g, [-.05, .19, .01], [-.046, .15, .028], .0065, m); Sp(g, .009, m, -.046, .143, .03, .8, 1, .6);
+    capBetween(g, [.036, .232, 0], [.07, .262, .01], .0075, m); Sp(g, .008, j, .07, .262, .01); capBetween(g, [.07, .262, .01], [.078, .303, .02], .0065, m); Sp(g, .009, m, .079, .311, .021, .8, 1, .6);
+    capBetween(g, [-.014, .14, 0], [-.018, .088, .016], .009, m); Sp(g, .0085, j, -.018, .088, .016); capBetween(g, [-.018, .088, .016], [-.02, .04, .008], .0075, m); Sp(g, .009, m, -.02, .03, .016, .8, .6, 1.5);
+    capBetween(g, [.014, .14, 0], [.016, .09, -.012], .009, m); Sp(g, .0085, j, .016, .09, -.012); capBetween(g, [.016, .09, -.012], [.018, .042, -.018], .0075, m); Sp(g, .009, m, .018, .032, -.01, .8, .6, 1.5);
+    return g;
+  } });
+def('bust', { cat: 'art', name: 'หุ่นปูนปลาสเตอร์',
+  pal: ['#f6f2ec', '#ffffff', '#e8e2ee', '#ffe3eb', '#dfe8f5'], slots: { '': 'ปูนปลาสเตอร์' },
+  build(p) {
+    const g = G(), m = mat(p, { r: .92 }), r = rng(12);
+    B(g, .15, .03, .15, m, 0, 0, 0, .008); Cy(g, .05, .062, .028, m, 0, .03, 0, 24);
+    Sp(g, .088, m, 0, .1, 0, 1.05, .55, .6);
+    Cy(g, .026, .031, .07, m, 0, .115, .006, 18);
+    Sp(g, .05, m, 0, .212, .008, .82, 1.02, .92); Sp(g, .033, m, 0, .184, .03, .88, .72, .7);
+    coneAlong(g, [0, .214, .05], new THREE.Vector3(0, -.45, 1).normalize(), .009, .024, m);
+    for (const s of [-1, 1]) B(g, .02, .004, .006, m, s * .016, .228, .049, .002);
+    for (let i = 0; i < 20; i++) { const a = PI * .15 + r() * PI * 1.7, el = .2 + r() * .8; Sp(g, .012 + r() * .004, m, Math.cos(a) * .04 * Math.cos(el), .228 + Math.sin(el) * .032, -.004 - Math.abs(Math.sin(a)) * .036 * Math.cos(el)); }
+    return g;
+  } });
+def('artstool', { cat: 'art', name: 'เก้าอี้สตูลนั่งวาดรูป', place: 'floor',
+  pal: [{ s: '#dcae84', l: '#dcae84' }, { s: K.pink, l: K.white }, { s: K.mint, l: K.woodL }, { s: '#4a3853', l: '#c99572' }, { s: K.butter, l: K.white }],
+  slots: { s: 'ที่นั่ง', l: 'ขาเก้าอี้' },
+  build(p) {
+    const g = G(), lm = mat(p.l, { r: .7 });
+    Pk(g, .17, .04, p.s, 0, .6, 0, .015);
+    for (let i = 0; i < 4; i++) { const a = PI / 4 + i * PI / 2; rodBetween(g, [Math.cos(a) * .11, .61, Math.sin(a) * .11], [Math.cos(a) * .19, 0, Math.sin(a) * .19], .014, lm); }
+    To(g, .158, .009, lm, 0, .22, 0).rotation.x = PI / 2;
+    addSurf(g, .26, .26, .64);
+    return g;
+  } });
+def('artcart', { cat: 'art', name: 'รถเข็นเก็บอุปกรณ์ศิลปะ', place: 'floor',
+  pal: [K.mint, K.pink, K.butter, K.sky, K.white, '#4a3853'], slots: { '': 'รถเข็น' },
+  build(p) {
+    const g = G(), m = mat(p, { m: .15, r: .5 }), W = .48, D = .36;
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { Cy(g, .009, .009, .76, m, sx * (W / 2 - .015), .055, sz * (D / 2 - .015), 10); put(g, mesh(cylG(.027, .027, .02, 16), mat('#4a3853')), sx * (W / 2 - .03), .027, sz * (D / 2 - .03)).rotation.z = PI / 2; }
+    for (const y of [.1, .42, .74]) { B(g, W, .012, D, m, 0, y, 0, .006); for (const s of [-1, 1]) { B(g, W, .07, .01, m, 0, y, s * (D / 2 - .005), .004); B(g, .01, .07, D, m, s * (W / 2 - .005), y, 0, .004); } }
+    ['#ff6f86', '#ffd25c', '#7fd4b0', '#80c4f4', '#ad98f2'].forEach((c, i) => { const x = -.17 + i * .085; Cy(g, .026, .026, .1, '#fbf8f2', x, .112, -.06, 16); Cy(g, .027, .027, .03, c, x, .212, -.06, 16); });
+    for (const [z, c] of [[.07, '#fbf8f2'], [.115, '#ffe3eb']]) put(g, mesh(cylG(.028, .028, .4, 16), mat(c)), 0, .462, z).rotation.z = PI / 2;
+    B(g, .26, .025, .2, '#4a3853', -.08, .432, -.06, .006); B(g, .24, .02, .19, '#ff90ae', -.07, .457, -.06, .006);
+    addSurf(g, W - .04, D - .04, .752);
+    return g;
+  } });
+def('drawingtable', { cat: 'art', name: 'โต๊ะเขียนแบบ', place: 'floor',
+  pal: [{ t: '#f5dfc6', l: K.white }, { t: K.white, l: '#c99572' }, { t: K.mintL, l: K.white }, { t: K.pinkL, l: K.white }, { t: '#e2f1ff', l: '#4a3853' }],
+  slots: { t: 'แผ่นโต๊ะ', l: 'ขาโต๊ะ' },
+  build(p) {
+    const g = G(), W = 1.0, D = .66, lm = mat(p.l, { r: .6 });
+    for (const s of [-1, 1]) { rodBetween(g, [s * .46, 0, -.28], [s * .46, .9, -.06], .018, lm); rodBetween(g, [s * .46, 0, .28], [s * .46, .76, .14], .018, lm); rodBetween(g, [s * .46, .2, -.23], [s * .46, .2, .24], .011, lm); }
+    rodBetween(g, [-.46, .2, 0], [.46, .2, 0], .013, lm);
+    const bd = G(); bd.position.set(0, .84, .03); bd.rotation.x = .3; g.add(bd);
+    B(bd, W, .025, D, p.t, 0, 0, 0, .008);
+    const pp = plane(bd, .62, .44, art('dtMat', () => new THREE.MeshStandardMaterial({ map: texOf(drawSketch(), false), roughness: .9 })), -.04, .0256, .02); pp.rotation.x = -PI / 2;
+    B(bd, W, .035, .02, lm, 0, 0, D / 2 + .008, .005);
+    B(bd, .72, .005, .045, '#ffffff', .06, .025, -.18, .002); B(bd, .04, .02, .075, '#ffffff', -.32, .012, -.18, .003);
+    capBetween(bd, [-.2, .03, D / 2 + .004], [.0, .03, D / 2 + .004], .0045, K.butterD);
+    rodBetween(g, [.47, .62, .1], [.58, .62, .1], .01, lm);
+    B(g, .3, .015, .22, p.l, .62, .615, .1, .006);
+    addSurf(g, .28, .2, .63, .62, .1);
+    return g;
+  } });
+def('drawingtube', { cat: 'art', name: 'กระบอกใส่แบบ', place: 'floor',
+  pal: [{ b: '#4a3853', c: '#ff90ae' }, { b: '#80c4f4', c: '#ffffff' }, { b: '#ffb9cb', c: '#4a3853' }, { b: '#7fd4b0', c: '#ffe592' }], slots: { b: 'กระบอก', c: 'ฝาและสาย' },
+  build(p) {
+    const g = G();
+    Cy(g, .045, .045, .78, p.b, 0, 0, 0, 24); Cy(g, .049, .049, .07, p.c, 0, .76, 0, 24); Cy(g, .048, .048, .03, p.c, 0, 0, 0, 24);
+    for (const y of [.14, .68]) To(g, .047, .006, p.c, 0, y, 0).rotation.x = PI / 2;
+    rodBetween(g, [.05, .14, 0], [.075, .42, 0], .008, p.c); rodBetween(g, [.075, .42, 0], [.05, .68, 0], .008, p.c);
+    return g;
+  } });
+
+/* ---------- kitchen corner ---------- */
+function drawMicroDisplay() { const c = cvs(128, 48), x = ctxOf(c); x.fillStyle = '#1f2a2a'; x.fillRect(0, 0, 128, 48); txt(x, '12:00', 64, 26, 34, '#8ff0c2', 700); return c; }
+def('microwave', { cat: 'essentials', name: 'ไมโครเวฟ', prefer: ['kitchenrack', 'fridge', 'lowtable', 'desk'],
+  pal: [{ b: K.white, d: K.pink }, { b: K.mint, d: K.white }, { b: K.pink, d: K.white }, { b: K.butter, d: K.white }, { b: K.sky, d: K.white }, { b: '#4a3853', d: '#6a5b75' }],
+  slots: { b: 'ตัวเครื่อง', d: 'แผงปุ่ม' },
+  build(p) {
+    const g = G(), W = .46, Hh = .27, D = .34, f = D / 2;
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) Cy(g, .014, .014, .012, '#cfc7d6', sx * .18, 0, sz * .12, 10);
+    B(g, W, Hh, D, p.b, 0, .012, 0, .03);
+    B(g, .32, .21, .012, mix(p.b, '#ffffff', .35), -.055, .042, f, .02);
+    B(g, .27, .16, .006, mat('#4d4458', { r: .12, m: .1 }), -.055, .067, f + .007, .012);
+    const sh = put(g, new THREE.Mesh(cached('mwShine', () => new THREE.PlaneGeometry(.05, .17)), mat('#ffffff', { o: .14, r: .1 })), -.1, .147, f + .0106); sh.rotation.z = -.5;
+    B(g, .018, .17, .02, '#ffffff', .085, .062, f + .016, .008);
+    B(g, .095, .22, .008, p.d, .17, .036, f + .001, .008);
+    put(g, new THREE.Mesh(cached('mwDisp', () => new THREE.PlaneGeometry(.07, .026)), glowMat('#ffffff', .9, 1.8, { map: artTex('mwDisp', drawMicroDisplay) })), .17, .222, f + .006);
+    [K.pinkD, K.butterD, K.mintD, K.skyD, '#ffffff', K.lilacD].forEach((c, i) => put(g, mesh(cylG(.009, .009, .006, 14), mat(c)), .152 + (i % 2) * .036, .18 - Math.floor(i / 2) * .03, f + .006).rotation.x = PI / 2);
+    put(g, mesh(cylG(.017, .017, .012, 22), mat('#ffffff')), .17, .07, f + .008).rotation.x = PI / 2;
+    addSurf(g, W - .06, D - .06, .012 + Hh);
+    return g;
+  } });
+def('kitchenrack', { cat: 'essentials', name: 'ชั้นวางของในครัว', place: 'floor',
+  pal: [{ b: K.white, s: K.woodL }, { b: K.ink, s: K.woodL }, { b: K.mint, s: K.white }, { b: K.pink, s: K.white }, { b: K.woodL, s: K.wood }], slots: { b: 'โครงชั้น', s: 'แผ่นชั้น' },
+  build(p) {
+    const g = G(), W = .62, D = .4, Hh = .86, m = mat(p.b, { m: .15, r: .5 });
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) Cy(g, .012, .012, Hh, m, sx * (W / 2 - .02), 0, sz * (D / 2 - .02), 10);
+    for (const y of [.1, .46]) { B(g, W, .02, D, p.s, 0, y, 0, .006); addSurf(g, W - .06, D - .06, y + .02); }
+    B(g, W + .02, .03, D + .02, p.s, 0, Hh - .03, 0, .008); addSurf(g, W - .04, D - .04, Hh);
+    for (const s of [-1, 1]) rodBetween(g, [-W / 2 + .02, .16 + (s + 1) * .18, D / 2 - .02], [W / 2 - .02, .16 + (s + 1) * .18, D / 2 - .02], .005, m);
+    return g;
+  } });
+
+/* ---------- clothes on the wall ---------- */
+const tshirtG = () => cached('tshirt', () => { const s = new THREE.Shape(); s.moveTo(-.06, .19); s.quadraticCurveTo(0, .13, .06, .19); s.lineTo(.13, .17); s.lineTo(.2, .07); s.lineTo(.15, .03); s.lineTo(.12, .07); s.lineTo(.12, -.19); s.lineTo(-.12, -.19); s.lineTo(-.12, .07); s.lineTo(-.15, .03); s.lineTo(-.2, .07); s.lineTo(-.13, .17); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: .012, bevelEnabled: true, bevelSize: .006, bevelThickness: .005, bevelSegments: 2 }); });
+const dressG = () => cached('dress', () => { const s = new THREE.Shape(); s.moveTo(-.05, .2); s.quadraticCurveTo(0, .15, .05, .2); s.lineTo(.08, .2); s.lineTo(.095, .06); s.quadraticCurveTo(.12, -.15, .17, -.32); s.quadraticCurveTo(0, -.35, -.17, -.32); s.quadraticCurveTo(-.12, -.15, -.095, .06); s.lineTo(-.08, .2); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: .01, bevelEnabled: true, bevelSize: .006, bevelThickness: .005, bevelSegments: 2 }); });
+const coatG = () => cached('coat', () => { const s = new THREE.Shape(); s.moveTo(-.06, .2); s.quadraticCurveTo(0, .15, .06, .2); s.lineTo(.14, .17); s.lineTo(.2, -.22); s.lineTo(.15, -.23); s.lineTo(.13, -.05); s.lineTo(.13, -.4); s.lineTo(-.13, -.4); s.lineTo(-.13, -.05); s.lineTo(-.15, -.23); s.lineTo(-.2, -.22); s.lineTo(-.14, .17); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: .016, bevelEnabled: true, bevelSize: .007, bevelThickness: .006, bevelSegments: 2 }); });
+function hanger(g, x, y, z, ry, color) {
+  const h = G(); h.position.set(x, y, z); h.rotation.y = ry; g.add(h);
+  const hk = To(h, .018, .0028, '#cfd3dc', 0, .012, 0, PI * 1.3); hk.rotation.z = -PI * .15;
+  rodBetween(h, [0, -.006, 0], [-.17, -.07, 0], .004, color); rodBetween(h, [0, -.006, 0], [.17, -.07, 0], .004, color); rodBetween(h, [-.17, -.07, 0], [.17, -.07, 0], .003, color);
+  return h;
+}
+def('wallrack', { cat: 'essentials', name: 'ราวแขวนเสื้อติดผนัง', place: 'wall',
+  pal: [{ r: '#ffffff', s: K.woodL, c: ['#ffb9cb', '#b2dfff', '#ffe592', '#b0e9d0', '#d6c8ff'] }, { r: '#4a3853', s: '#c99572', c: ['#ffffff', '#ffb9cb', '#80c4f4', '#fff1c9', '#4a3853'] }, { r: K.pink, s: '#ffffff', c: ['#ffffff', '#ff90ae', '#ffe3eb', '#b0e9d0', '#e2f1ff'] }, { r: '#d5d9e2', s: K.woodL, c: ['#6a73a8', '#ffcaa9', '#ffffff', '#7fd4b0', '#ff6f86'] }],
+  slots: { r: 'ราวแขวน', s: 'ชั้นด้านบน', c: 'เสื้อผ้า' },
+  build(p) {
+    const g = G(), W = 1.0, rz = .22, ry = -.1, rm = mat(p.r, { m: .3, r: .4 });
+    B(g, W + .06, .028, .3, p.s, 0, 0, .15, .01);
+    for (const s of [-1, 1]) { B(g, .03, .12, .012, rm, s * (W / 2 - .02), -.12, .006, .004); rodBetween(g, [s * (W / 2 - .02), -.11, .012], [s * (W / 2 - .02), 0, .24], .008, rm); rodBetween(g, [s * (W / 2 - .02), 0, rz], [s * (W / 2 - .02), ry, rz], .007, rm); }
+    rodBetween(g, [-W / 2, ry, rz], [W / 2, ry, rz], .011, rm);
+    const kinds = [tshirtG, dressG, tshirtG, coatG, tshirtG];
+    p.c.forEach((c, i) => {
+      const x = -.36 + i * .18, h = hanger(g, x, ry, rz, PI / 2 * .86 + (i % 2) * .08, i % 2 ? '#ffffff' : '#ebc7a0');
+      const cloth = put(h, mesh(kinds[i](), mat(c, { r: .95 })), 0, -.07 - (kinds[i] === tshirtG ? .19 : .2), -.008);
+      if (kinds[i] === tshirtG) cloth.scale.set(.82, 1, 1);
+    });
+    for (const [x, c] of [[-.3, '#ffe3eb'], [-.12, '#e2f1ff'], [.25, '#fff1c9']]) { const b = B(g, .15, .07, .2, c, x, .028, .13, .02); b.rotation.y = x * .3; }
+    return g;
+  } });
+def('pegrail', { cat: 'essentials', name: 'ราวตะขอแขวนของ', place: 'wall',
+  pal: [{ b: K.woodL, c: ['#ffb9cb', '#ffe592', '#b2dfff'] }, { b: '#ffffff', c: ['#b0e9d0', '#ff90ae', '#ffffff'] }, { b: '#c99572', c: ['#fff1c9', '#6a73a8', '#ffcaa9'] }],
+  slots: { b: 'แผ่นไม้', c: 'ของที่แขวน' },
+  build(p) {
+    const g = G(), bm = mat(p.b, { r: .7 });
+    B(g, .82, .09, .022, bm, 0, -.045, .011, .01);
+    for (let i = 0; i < 5; i++) { const x = -.32 + i * .16; rodBetween(g, [x, 0, .02], [x, .012, .075], .009, bm); Sp(g, .013, bm, x, .014, .08); }
+    // tote bag on peg 1
+    const t = G(); t.position.set(-.32, .005, .06); g.add(t);
+    To(t, .05, .006, p.c[0], 0, -.06, 0, PI);
+    B(t, .2, .24, .02, mat(p.c[0], { r: 1 }), 0, -.3, 0, .01); Sp(t, .02, '#ffffff', 0, -.18, .012, 1, 1, .3);
+    // sun hat on peg 3
+    const ht = G(); ht.position.set(0, -.07, .09); ht.rotation.x = 1.35; g.add(ht);
+    put(ht, mesh(cylG(.17, .17, .006, 40), mat(p.c[1], { r: .95 }))); put(ht, mesh(hemiG(.085), mat(p.c[1], { r: .95 })), 0, .003, 0).scale.y = .8;
+    put(ht, mesh(cylG(.087, .087, .02, 32), mat('#ff90ae')), 0, .012, 0);
+    // scarf on peg 5
+    const sc = G(); sc.position.set(.32, .012, .06); g.add(sc);
+    for (const s of [-1, 1]) { const st = B(sc, .07, .36 + s * .05, .012, mat(p.c[2], { r: 1 }), s * .028, -.4 - s * .05, 0, .01); st.rotation.z = s * .06; }
+    put(sc, mesh(torG(.032, .016, PI, 16), mat(p.c[2], { r: 1 })), 0, -.005, 0).rotation.z = PI;
+    return g;
+  } });
+
+/* ---------- more plants ---------- */
+function potL(g, key, r0, r1, h, color, rim = .02) {
+  put(g, mesh(latheG('pot' + key, [[0, 0], [r0, 0], [r1, h - rim], [r1 + .012, h - rim], [r1 + .012, h], [r1 - .006, h], [r1 - .006, h - .012], [0, h - .012]]), mat(color)));
+  Cy(g, r1 - .006, r1 - .006, .008, '#9a7660', 0, h - .03, 0, 24);
+  return h - .022;
+}
+function leafG(key, len, wid, curl = 2.2, tip = .5) {
+  return cached('lf' + key, () => {
+    const s = new THREE.Shape(); s.moveTo(0, 0); s.bezierCurveTo(wid, len * .1, wid * 1.05, len * (1 - tip), 0, len); s.bezierCurveTo(-wid * 1.05, len * (1 - tip), -wid, len * .1, 0, 0);
+    const geo = new THREE.ShapeGeometry(s, 14), q = geo.attributes.position;
+    for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i); q.setZ(i, -curl * x * x + .3 * y * y / len); }
+    geo.computeVertexNormals(); return geo;
+  });
+}
+function leafAt(g, geo, color, pos, yaw, pitch, roll = 0, s = 1) { const l = new THREE.Mesh(geo, C(color, { ds: true })); l.castShadow = true; l.receiveShadow = true; l.position.set(...pos); l.rotation.set(-pitch, yaw, roll, 'YXZ'); l.scale.setScalar(s); g.add(l); return l; }
+const PLANT_POTS = [K.white, '#e8a27c', K.pink, K.butter, K.sky, K.mint, '#4a3853'];
+def('fiddle', { cat: 'decor', sec: 'plants', name: 'ต้นไทรใบสัก', place: 'floor', pal: [{ p: '#ffffff', l: '#5cb874' }, { p: '#e8a27c', l: '#4f9a68' }, { p: K.pink, l: '#6cc489' }, { p: K.sky, l: '#5cb874' }],
+  slots: { p: 'กระถาง', l: 'ใบไม้' },
+  build(p) {
+    const g = G(), y0 = potL(g, 'fid', .13, .16, .3, p.p), r = rng(23), geo = leafG('fid2', .21, .12, 2.6, .32);
+    rodBetween(g, [0, y0, 0], [.02, 1.15, -.01], .016, '#9a7660'); rodBetween(g, [.01, .7, 0], [.14, .92, .04], .009, '#9a7660');
+    for (let i = 0; i < 19; i++) {
+      const t = i / 19, br = i % 4 === 1, y = br ? .78 + t * .2 : .5 + t * .7, a = i * 2.4 + r() * .4, d = .03 + r() * .03;
+      const base = br ? [.07 + t * .08, y, .02] : [Math.cos(a) * d + .01, y, Math.sin(a) * d];
+      leafAt(g, geo, i % 3 ? p.l : mix(p.l, '#ffffff', .18), base, -a + PI / 2, -1.15 + r() * .45, 0, .85 + r() * .4);
+    }
+    return g;
+  } });
+def('pothos', { cat: 'decor', sec: 'plants', name: 'พลูด่างห้อยระย้า', pal: [{ p: '#ffffff', l: '#6cc489' }, { p: '#e8a27c', l: '#5cb874' }, { p: K.pink, l: '#7fca8f' }, { p: K.butter, l: '#6cc489' }],
+  slots: { p: 'กระถาง', l: 'ใบไม้' },
+  build(p) {
+    const g = G(), y0 = potL(g, 'poth', .065, .085, .12, p.p, .015), r = rng(31), geo = leafG('poth', .045, .03, 4, .35), lm = [p.l, mix(p.l, '#fff1b8', .35), mix(p.l, '#4a3853', .12)];
+    for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; leafAt(g, geo, lm[k % 3], [Math.cos(a) * .03, y0 + .01, Math.sin(a) * .03], -a + PI / 2, -.9, 0, 1.1); }
+    for (let v = 0; v < 5; v++) {
+      const a = v / 5 * TAU + .4, n = 6 + Math.floor(r() * 5); let x = Math.cos(a) * .075, z = Math.sin(a) * .075, y = y0 + .01;
+      for (let k = 0; k < n; k++) { const nx = x + Math.cos(a) * (k < 1 ? .03 : .006), nz = z + Math.sin(a) * (k < 1 ? .03 : .006), ny = y - (k < 1 ? .01 : .045); rodBetween(g, [x, y, z], [nx, ny, nz], .0022, '#5aa870'); x = nx; y = ny; z = nz; leafAt(g, geo, lm[(v + k) % 3], [x, y, z], -a + PI / 2 + (k % 2 ? .7 : -.7), -.25, 0, .9 + r() * .3); }
+    }
+    return g;
+  } });
+def('peacelily', { cat: 'decor', sec: 'plants', name: 'เดหลี', place: 'floor', pal: [{ p: K.white, f: '#ffffff' }, { p: '#e8a27c', f: '#ffffff' }, { p: K.lilac, f: '#fff3f6' }, { p: '#4a3853', f: '#ffffff' }],
+  slots: { p: 'กระถาง', f: 'ดอก' },
+  build(p) {
+    const g = G(), y0 = potL(g, 'lily', .12, .145, .26, p.p), r = rng(41), geo = leafG('lily', .3, .075, 2.4, .45), fl = leafG('lilyF', .11, .045, 5, .4);
+    for (let i = 0; i < 14; i++) { const a = i * 2.4, s = .75 + r() * .45; leafAt(g, geo, i % 2 ? '#4f9a68' : '#5fae76', [Math.cos(a) * .03, y0, Math.sin(a) * .03], -a + PI / 2, -.75 + r() * .35, 0, s); }
+    for (let i = 0; i < 4; i++) { const a = i * 1.7 + .5, top = [Math.cos(a) * .08, y0 + .42 + r() * .1, Math.sin(a) * .08]; rodBetween(g, [0, y0, 0], top, .004, '#6cc489'); leafAt(g, fl, p.f, top, -a + PI / 2, -.2, 0, 1); put(g, mesh(capG(.006, .025, 4, 8), mat('#fff1b8')), top[0], top[1] + .03, top[2]); }
+    return g;
+  } });
+def('palm', { cat: 'decor', sec: 'plants', name: 'ต้นหมากเหลือง', place: 'floor', pal: [{ p: K.white, l: '#7fca8f' }, { p: '#e8a27c', l: '#6cc489' }, { p: K.sky, l: '#8ad99c' }, { p: K.butter, l: '#7fca8f' }],
+  slots: { p: 'กระถาง', l: 'ใบปาล์ม' },
+  build(p) {
+    const g = G(), y0 = potL(g, 'palm', .14, .17, .32, p.p), r = rng(51), lg = leafG('palmL2', .16, .02, 0, .5), lm = mat(p.l, { ds: true }), lm2 = mat(mix(p.l, '#4a3853', .14), { ds: true }), sm = mat('#8fb35a');
+    for (let f = 0; f < 9; f++) {
+      const a = f / 9 * TAU + r() * .35, h = .5 + r() * .5, reach = .32 + r() * .26, pts = [];
+      for (let k = 0; k <= 10; k++) { const t = k / 10; pts.push(new THREE.Vector3(Math.cos(a) * reach * Math.pow(t, .85), y0 + h * (2.2 * t - 1.55 * t * t), Math.sin(a) * reach * Math.pow(t, .85))); }
+      const curve = new THREE.CatmullRomCurve3(pts); put(g, new THREE.Mesh(new THREE.TubeGeometry(curve, 14, .005, 5, false), sm));
+      for (let k = 3; k < 26; k++) { const t = k / 26, q = curve.getPointAt(t); for (const s of [-1, 1]) { const l = new THREE.Mesh(lg, k % 2 ? lm : lm2); l.castShadow = true; l.position.copy(q); l.rotation.set(0, -a + PI / 2, 0, 'YXZ'); l.rotateZ(s * (1.7 + t * .45)); l.rotateX(.35); l.scale.setScalar(1.05 - t * .5); g.add(l); } }
+    }
+    return g;
+  } });
+def('olive', { cat: 'decor', sec: 'plants', name: 'ต้นมะกอก', place: 'floor', pal: [{ p: '#e8a27c', l: '#9cbf8a' }, { p: K.white, l: '#8fb27e' }, { p: '#4a3853', l: '#a6c494' }, { p: K.pink, l: '#9cbf8a' }],
+  slots: { p: 'กระถาง', l: 'ใบมะกอก' },
+  build(p) {
+    const g = G(), y0 = potL(g, 'oliv', .12, .15, .28, p.p), r = rng(61), tm = mat('#8a7260');
+    rodBetween(g, [0, y0, 0], [-.02, .7, .01], .018, tm); rodBetween(g, [-.02, .7, .01], [.08, 1.0, -.02], .012, tm); rodBetween(g, [-.02, .7, .01], [-.12, .95, .04], .011, tm); rodBetween(g, [-.02, .75, .01], [0, 1.12, .03], .01, tm);
+    const lm = [mat(p.l), mat(mix(p.l, '#ffffff', .25)), mat(mix(p.l, '#4a3853', .12))];
+    for (const [cx, cy, cz, R] of [[.08, 1.02, -.02, .16], [-.12, .97, .04, .15], [0, 1.15, .03, .15], [-.02, .86, -.05, .12]]) for (let i = 0; i < 26; i++) { const u = r() * TAU, v = Math.acos(2 * r() - 1), rr_ = R * (.55 + r() * .45); const l = Sp(g, .028, lm[i % 3], cx + Math.sin(v) * Math.cos(u) * rr_, cy + Math.cos(v) * rr_ * .8, cz + Math.sin(v) * Math.sin(u) * rr_, 1.6, .35, .55); l.rotation.set(r() * 3, r() * 3, r() * 3); }
+    return g;
+  } });
+def('bonsai', { cat: 'decor', sec: 'plants', name: 'ต้นบอนไซ', pal: [{ p: '#4a3853', l: '#5cb874' }, { p: '#e8a27c', l: '#6cc489' }, { p: K.sky, l: '#5cb874' }, { p: '#ffffff', l: '#ff9fbb' }],
+  slots: { p: 'กระถาง', l: 'พุ่มใบ' },
+  build(p) {
+    const g = G(), tm = mat('#8a6a58'), r = rng(71);
+    B(g, .26, .05, .15, p.p, 0, 0, 0, .012); B(g, .24, .006, .13, '#9a7660', 0, .046, 0, .003);
+    for (const [x, z] of [[-.08, .04], [.06, -.03], [.09, .05]]) Sp(g, .012, '#c9c3d6', x, .052, z, 1, .5, 1);
+    const pts = [[-.02, .05, 0], [.03, .11, .01], [-.03, .17, -.01], [.04, .22, .0]];
+    for (let i = 0; i < 3; i++) rodBetween(g, pts[i], pts[i + 1], .014 - i * .003, tm);
+    rodBetween(g, [.03, .11, .01], [.11, .14, .02], .006, tm); rodBetween(g, [-.03, .17, -.01], [-.11, .19, 0], .005, tm);
+    const lm = [mat(p.l), mat(mix(p.l, '#ffffff', .2)), mat(mix(p.l, '#4a3853', .1))];
+    for (const [cx, cy, cz, R] of [[.04, .25, 0, .06], [.12, .16, .02, .045], [-.12, .21, 0, .045]]) for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; Sp(g, R * .45, lm[i % 3], cx + Math.cos(a) * R * .55, cy + (r() - .3) * R * .35, cz + Math.sin(a) * R * .45, 1, .6, 1); }
+    return g;
+  } });
+def('orchid', { cat: 'decor', sec: 'plants', name: 'กล้วยไม้', pal: [{ p: K.white, f: '#e9a6e0' }, { p: K.white, f: '#ffffff' }, { p: K.pinkL, f: '#ff90ae' }, { p: K.lilacL, f: '#ad98f2' }, { p: K.sky, f: '#fff1c9' }],
+  slots: { p: 'กระถาง', f: 'ดอกกล้วยไม้' },
+  build(p) {
+    const g = G(), y0 = potL(g, 'orch', .05, .065, .11, p.p, .014), lf = leafG('orchL', .13, .035, 1.2, .35), pet = leafG('orchP', .028, .02, 1.5, .5);
+    for (let i = 0; i < 4; i++) leafAt(g, lf, i % 2 ? '#4f9a68' : '#5fae76', [0, y0, 0], i * PI / 2 + .3, -1.25, 0, 1);
+    const stem = new THREE.CatmullRomCurve3([[0, y0, 0], [.005, y0 + .18, 0], [.03, y0 + .3, .01], [.09, y0 + .33, .02], [.13, y0 + .29, .03]].map(v => new THREE.Vector3(...v)));
+    put(g, new THREE.Mesh(new THREE.TubeGeometry(stem, 20, .0025, 5, false), mat('#6c9a5a')));
+    for (let k = 0; k < 6; k++) {
+      const q = stem.getPointAt(.48 + k * .1), fl = G(); fl.position.copy(q); fl.position.z += .016; fl.rotation.y = .3; g.add(fl);
+      const s = 1 - k * .07;
+      for (let i = 0; i < 5; i++) { const l = new THREE.Mesh(pet, mat(i === 4 ? mix(p.f, '#ff6f86', .3) : p.f, { ds: true })); l.rotation.z = i / 5 * TAU; l.scale.setScalar(s); fl.add(l); }
+      Sp(fl, .005, '#ffe592', 0, 0, .005);
+    }
+    return g;
+  } });
+def('bamboo', { cat: 'decor', sec: 'plants', name: 'ไผ่กวนอิม', pal: [{ v: '#cfe9ff', s: '#9fd27d' }, { v: '#ffffff', s: '#8ccf6c' }, { v: '#ffd9e5', s: '#9fd27d' }, { v: '#dff6ec', s: '#b5d36b' }],
+  slots: { v: 'แจกัน', s: 'ลำไผ่' },
+  build(p) {
+    const g = G(), sm = mat(p.s, { r: .5 }), nm = mat(mix(p.s, '#4a3853', .12)), lf = leafG('bamL', .07, .014, 1, .5);
+    put(g, mesh(cupG(.055, .06, .14, .005), mat(p.v, { o: .5, r: .08, ds: true }), false));
+    Cy(g, .052, .052, .07, mat('#cfe9ff', { o: .55, r: .1 }), 0, .004, 0, 24);
+    for (const [x, z] of [[.02, .02], [-.025, .01], [0, -.025], [.03, -.015]]) Sp(g, .014, '#e6dfe8', x, .02, z, 1, .6, 1);
+    [[.012, .38], [-.018, .3], [.0, .45], [-.008, .26], [.02, .34]].forEach(([dx, h], i) => {
+      const a = i / 5 * TAU, x = Math.cos(a) * .025 + dx, z = Math.sin(a) * .025;
+      Cy(g, .008, .008, h, sm, x, .01, z, 10);
+      for (let y = .1; y < h; y += .085) Cy(g, .0092, .0092, .006, nm, x, .01 + y, z, 10);
+      for (let k = 0; k < 3; k++) leafAt(g, lf, k % 2 ? '#6cc489' : '#8ad99c', [x, .01 + h - .02 * k, z], a + k * 2.1, -.9, 0, 1);
+    });
+    return g;
+  } });
+def('aloe', { cat: 'decor', sec: 'plants', name: 'ว่านหางจระเข้', pal: [{ p: '#e8a27c', l: '#8cc7a0' }, { p: K.white, l: '#7fbf97' }, { p: K.pink, l: '#8cc7a0' }, { p: K.sky, l: '#9ad1b0' }],
+  slots: { p: 'กระถาง', l: 'ใบว่าน' },
+  build(p) {
+    const g = G(), y0 = potL(g, 'aloe', .07, .09, .12, p.p, .016), r = rng(81), lm = [mat(p.l), mat(mix(p.l, '#4a3853', .1))];
+    for (let i = 0; i < 11; i++) { const a = i * 2.4, tilt = .25 + (i % 3) * .2 + r() * .1, h = .16 + r() * .08, l = put(g, mesh(coneG(.018, h, 8), lm[i % 2]), Math.cos(a) * .02, y0 + h / 2 * Math.cos(tilt), Math.sin(a) * .02); l.scale.z = .45; l.rotation.set(0, -a, 0, 'YXZ'); l.rotateZ(-tilt); l.position.x += Math.cos(a) * h / 2 * Math.sin(tilt); l.position.z += Math.sin(a) * h / 2 * Math.sin(tilt); }
+    return g;
+  } });
+def('herbs', { cat: 'decor', sec: 'plants', name: 'กระถางสมุนไพร', pal: [{ t: '#ffffff', p: '#e8a27c' }, { t: K.woodL, p: '#ffffff' }, { t: K.mint, p: '#e8a27c' }, { t: K.pink, p: '#ffffff' }],
+  slots: { t: 'ถาด', p: 'กระถาง' },
+  build(p) {
+    const g = G(), r = rng(91);
+    B(g, .36, .02, .12, p.t, 0, 0, 0, .008);
+    [['#5fae76', 'basil'], ['#8ad99c', 'mint'], ['#7a9a6a', 'rose']].forEach(([c, kind], i) => {
+      const x = -.115 + i * .115, q = G(); q.position.set(x, .02, 0); g.add(q);
+      const y0 = potL(q, 'herb', .036, .045, .08, p.p, .012);
+      if (kind === 'rose') { for (let k = 0; k < 9; k++) { const a = k * .7; rodBetween(q, [Math.cos(a) * .01, y0, Math.sin(a) * .01], [Math.cos(a) * .025, y0 + .1 + r() * .04, Math.sin(a) * .025], .0018, c); for (let j = 1; j < 6; j++) Sp(q, .0055, c, Math.cos(a) * (.01 + j * .003), y0 + j * .02, Math.sin(a) * (.01 + j * .003), .5, 1.6, .5); } }
+      else for (let k = 0; k < 14; k++) { const a = r() * TAU, d = r() * .028; Sp(q, kind === 'mint' ? .014 : .017, k % 2 ? c : mix(c, '#ffffff', .2), Math.cos(a) * d, y0 + .02 + r() * .05, Math.sin(a) * d, 1, .5, .8).rotation.set(r(), r(), r()); }
+      B(q, .03, .02, .002, '#ffffff', 0, .03, .046, .002);
+    });
+    return g;
+  } });
+def('lavender', { cat: 'decor', sec: 'plants', name: 'ลาเวนเดอร์', pal: [{ p: K.white, f: '#ad98f2' }, { p: '#e8a27c', f: '#9b86e6' }, { p: K.lilacL, f: '#c7b2ff' }, { p: K.butter, f: '#ad98f2' }],
+  slots: { p: 'กระถาง', f: 'ดอกลาเวนเดอร์' },
+  build(p) {
+    const g = G(), y0 = potL(g, 'lav', .07, .09, .13, p.p, .016), r = rng(101), fm = [mat(p.f), mat(mix(p.f, '#ffffff', .3)), mat(mix(p.f, '#4a3853', .15))];
+    for (let i = 0; i < 26; i++) { const a = r() * TAU, d = r() * .05, h = .2 + r() * .12, tip = [Math.cos(a) * (d + .03), y0 + h, Math.sin(a) * (d + .03)]; rodBetween(g, [Math.cos(a) * d * .4, y0, Math.sin(a) * d * .4], tip, .0016, '#8fb27e'); for (let k = 0; k < 5; k++) Sp(g, .0065, fm[(i + k) % 3], tip[0], tip[1] - k * .011, tip[2], 1, 1.3, 1); }
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; Sp(g, .016, '#9cbf8a', Math.cos(a) * .045, y0 + .015, Math.sin(a) * .045, 1, .5, 1); }
+    return g;
+  } });
+def('tallcactus', { cat: 'decor', sec: 'plants', name: 'กระบองเพชรต้นสูง', place: 'floor', pal: [{ p: '#e8a27c', f: '#ff90ae' }, { p: K.white, f: '#ffe592' }, { p: K.pink, f: '#ffffff' }, { p: '#4a3853', f: '#ff6f86' }],
+  slots: { p: 'กระถาง', f: 'ดอกบนยอด' },
+  build(p) {
+    const g = G(), y0 = potL(g, 'tcac', .12, .15, .28, p.p), cm = mat('#6cbf86'), sm = mat('#5aa870');
+    put(g, mesh(capG(.065, .62, 8, 18), cm), 0, y0 + .37, 0);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; const rib = put(g, mesh(capG(.012, .62, 4, 8), sm), Math.cos(a) * .058, y0 + .37, Math.sin(a) * .058); rib.scale.set(1, 1, .6); }
+    for (const s of [-1, 1]) { const by = y0 + (s > 0 ? .3 : .42); capBetween(g, [s * .05, by, 0], [s * .15, by + .04, 0], .036, cm); put(g, mesh(capG(.036, .16, 6, 14), cm), s * .16, by + .14, 0); }
+    for (const [x, y] of [[0, y0 + .73], [.16, y0 + .53], [-.16, y0 + .65]]) { for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; Sp(g, .016, p.f, x + Math.cos(a) * .016, y, Math.sin(a) * .016, 1, .5, 1); } Sp(g, .009, '#ffe592', x, y + .006, 0); }
+    return g;
+  } });
+def('wallplanter', { cat: 'decor', sec: 'plants', name: 'กระถางแขวนผนัง', place: 'wall', pal: [{ p: K.white, l: '#6cc489' }, { p: '#e8a27c', l: '#5cb874' }, { p: K.pink, l: '#7fca8f' }, { p: K.mint, l: '#5fae76' }],
+  slots: { p: 'กระถาง', l: 'ใบไม้' },
+  build(p) {
+    const g = G(), r = rng(111), lf = leafG('wpl', .045, .028, 4, .35), lm = [p.l, mix(p.l, '#fff1b8', .3), mix(p.l, '#4a3853', .12)];
+    const pot = put(g, mesh(cached('wpot', () => new THREE.CylinderGeometry(.11, .085, .14, 32, 1, false, -PI / 2, PI)), mat(p.p, { ds: true })), 0, -.07, 0);
+    B(g, .22, .14, .01, p.p, 0, -.14, .005, .01);
+    put(g, mesh(cached('wsoil', () => new THREE.CircleGeometry(.105, 24, PI, PI)), mat('#9a7660')), 0, -.008, 0).rotation.x = -PI / 2;
+    for (let k = 0; k < 14; k++) { const a = r() * PI, d = .02 + r() * .07; leafAt(g, lf, lm[k % 3], [Math.cos(a) * d, -.005, Math.sin(a) * d * .9], -a + PI / 2 + (r() - .5), -.6 - r() * .5, 0, 1 + r() * .4); }
+    for (let v = 0; v < 4; v++) { let x = -.08 + v * .055, y = -.01, z = .09; for (let k = 0; k < 6 + v % 3; k++) { const ny = y - .04; rodBetween(g, [x, y, z], [x + .004, ny, z + .004], .002, '#5aa870'); y = ny; leafAt(g, lf, lm[(v + k) % 3], [x, y, z + .006], k % 2 ? .6 : -.6, -.15, 0, .9); } }
+    return g;
+  } });
+function miniPlant(q, kind, y0, r, lf) {
+  if (kind === 'leafy') for (let k = 0; k < 10; k++) leafAt(q, lf, k % 2 ? '#5cb874' : '#7fca8f', [0, y0, 0], -k * 2.4, -.7 - r() * .3, 0, 1.25);
+  else if (kind === 'flower') { rodBetween(q, [0, y0, 0], [0, y0 + .08, 0], .003, '#5aa870'); for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; Sp(q, .02, '#ff90ae', Math.cos(a) * .024, y0 + .08, Math.sin(a) * .024, 1, .55, 1); } Sp(q, .013, '#ffe592', 0, y0 + .086, 0); for (let k = 0; k < 6; k++) leafAt(q, lf, '#6cc489', [0, y0, 0], k * 1.1, -1.0, 0, 1); }
+  else if (kind === 'cactus') { put(q, mesh(capG(.028, .06, 6, 12), mat('#6cbf86')), 0, y0 + .055, 0); Sp(q, .011, '#ff90ae', 0, y0 + .115, 0); }
+  else if (kind === 'rosette') for (let ring = 0; ring < 3; ring++) { const n = 8 - ring * 2; for (let k = 0; k < n; k++) { const t = k / n * TAU + ring * .4, rad = .04 - ring * .013; const l = Sp(q, .022 - ring * .004, ring % 2 ? '#b8ebc8' : '#8fd6a8', Math.cos(t) * rad, y0 + .012 + ring * .014, Math.sin(t) * rad, .55, .4, 1); l.rotation.set(-(.5 - ring * .2), PI / 2 - t, 0, 'YXZ'); } }
+  else { for (let k = 0; k < 7; k++) { const a = k / 7 * TAU; Sp(q, .034, k % 2 ? '#7fca8f' : '#5fae76', Math.cos(a) * .03, y0 + .04 + (k % 3) * .012, Math.sin(a) * .03); } Sp(q, .04, '#8ad99c', 0, y0 + .07, 0); }
+}
+def('plantstand', { cat: 'decor', sec: 'plants', name: 'ชั้นวางต้นไม้', place: 'floor', pal: [{ s: K.white, p: ['#e8a27c', '#ffffff', K.pink] }, { s: K.woodL, p: ['#ffffff', '#e8a27c', K.sky] }, { s: '#4a3853', p: [K.butter, '#ffffff', '#e8a27c'] }],
+  slots: { s: 'ชั้นวาง', p: 'กระถาง' },
+  build(p) {
+    const g = G(), sm = mat(p.s, { r: .6 }), r = rng(121), lf = leafG('pst', .065, .036, 3, .4);
+    const kinds = [['leafy', 'cactus'], ['flower', 'rosette'], ['bush', 'leafy']];
+    [[.66, -.12], [.4, .06], [.16, .24]].forEach(([y, z], i) => {
+      B(g, .72, .028, .18, sm, 0, y, z, .008);
+      for (const s of [-1, 1]) rodBetween(g, [s * .34, 0, z - .07], [s * .34, y, z - .07], .011, sm);
+      kinds[i].forEach((kind, j) => {
+        const q = G(); q.position.set(j ? .17 - i * .05 : -.17 + i * .04, y + .028, z); g.add(q);
+        const y0 = potL(q, 'pst' + i + j, .05, .066, .11, p.p[(i + j) % 3], .014);
+        miniPlant(q, kind, y0, r, lf);
+      });
+    });
+    for (const s of [-1, 1]) rodBetween(g, [s * .34, 0, .31], [s * .34, .16, .31], .011, sm);
+    return g;
+  } });
+def('rubber', { cat: 'decor', sec: 'plants', name: 'ต้นยางอินเดีย', place: 'floor', pal: [{ p: K.white, l: '#3f7d58' }, { p: '#e8a27c', l: '#4f8a64' }, { p: K.sky, l: '#3f7d58' }, { p: '#ffd9e5', l: '#6b4a5e' }],
+  slots: { p: 'กระถาง', l: 'ใบยาง' },
+  build(p) {
+    const g = G(), y0 = potL(g, 'rubb', .11, .14, .26, p.p), lf = leafG('rubL2', .15, .075, .9, .42), r = rng(131), lm = mat(p.l, { r: .3, ds: true });
+    for (const [tx, tz, h] of [[0, 0, .95], [.05, .03, .7]]) {
+      rodBetween(g, [tx * .3, y0, tz * .3], [tx, y0 + h, tz], .01, '#6b5a4a');
+      for (let k = 0; k < 10; k++) { const a = k * 2.3 + tx * 9, y = y0 + h * (.3 + k / 10 * .7); const l = new THREE.Mesh(lf, lm); l.castShadow = true; l.position.set(tx * (y - y0) / h, y, tz * (y - y0) / h); l.rotation.set(1.05 - r() * .35, -a + PI / 2, 0, 'YXZ'); l.scale.setScalar(.8 + k / 10 * .35); g.add(l); }
+      put(g, mesh(coneG(.008, .05, 8), mat('#d86f7e')), tx, y0 + h + .02, tz);
+    }
+    return g;
+  } });
+def('fern', { cat: 'decor', sec: 'plants', name: 'เฟิร์นบอสตัน', pal: [{ p: K.white, l: '#7fca8f' }, { p: '#e8a27c', l: '#6cc489' }, { p: K.pink, l: '#8ad99c' }, { p: K.lilac, l: '#7fca8f' }],
+  slots: { p: 'กระถาง', l: 'ใบเฟิร์น' },
+  build(p) {
+    const g = G(), y0 = potL(g, 'fern', .08, .1, .14, p.p, .016), r = rng(141), lg = leafG('fernL', .028, .007, 0, .5), lm = mat(p.l, { ds: true }), lm2 = mat(mix(p.l, '#4a3853', .12), { ds: true });
+    for (let f = 0; f < 14; f++) {
+      const a = f / 14 * TAU + r() * .3, reach = .16 + r() * .08, lift = .1 + r() * .08, pts = [];
+      for (let k = 0; k <= 8; k++) { const t = k / 8; pts.push(new THREE.Vector3(Math.cos(a) * reach * t, y0 + lift * Math.sin(t * PI * .8) - t * t * .08, Math.sin(a) * reach * t)); }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      for (let k = 1; k < 14; k++) { const t = k / 14, q = curve.getPointAt(t); for (const s of [-1, 1]) { const l = new THREE.Mesh(lg, k % 2 ? lm : lm2); l.position.copy(q); l.rotation.set(0, -a + PI / 2, 0, 'YXZ'); l.rotateZ(s * 1.62); l.rotateX(.25); l.scale.setScalar(1.1 - t * .6); g.add(l); } }
+    }
+    return g;
+  } });
+def('roses', { cat: 'decor', sec: 'plants', name: 'แจกันกุหลาบ', pal: [{ v: '#ffffff', f: '#ff6f86' }, { v: K.sky, f: '#ffb9cb' }, { v: K.pink, f: '#ffffff' }, { v: K.butter, f: '#ff9f6e' }, { v: K.lilac, f: '#ad98f2' }],
+  slots: { v: 'แจกัน', f: 'ดอกกุหลาบ' },
+  build(p) {
+    const g = G();
+    put(g, mesh(latheG('vaseR', [[0, 0], [.04, 0], [.052, .05], [.045, .12], [.03, .17], [.036, .19], [0, .19]]), mat(p.v, { r: .35 })));
+    const lf = leafG('roseL', .04, .02, 3, .4);
+    [[-.05, .36, .01], [.04, .39, -.02], [0, .33, .05], [.05, .32, .04], [-.03, .41, -.03]].forEach(([x, y, z], i) => {
+      rodBetween(g, [0, .18, 0], [x, y, z], .0035, '#5aa870');
+      leafAt(g, lf, '#5cb874', [x * .55, .26 + i * .01, z * .55], i * 1.3, -.8, 0, 1);
+      const hd = G(); hd.position.set(x, y, z); g.add(hd);
+      const fm = mat(i % 2 ? mix(p.f, '#ffffff', .2) : p.f, { r: .7 });
+      Sp(hd, .018, fm, 0, .008, 0, 1, .9, 1);
+      for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; const pt = Sp(hd, .013, fm, Math.cos(a) * .015, .006, Math.sin(a) * .015, 1, .8, .5); pt.rotation.y = -a; }
+      To(hd, .006, .0025, mix(p.f, '#4a3853', .2), 0, .024, 0).rotation.x = PI / 2;
+    });
+    return g;
+  } });
+
 /* ---------- christmas ---------- */
 function giftBox(g, s, x, z, ry, b, r, y = 0) {
   const q = G(); q.position.set(x, y, z); q.rotation.y = ry; g.add(q);
@@ -2438,8 +3012,8 @@ def('xmastree', { cat: 'xmas', name: 'ต้นคริสต์มาส', pla
     return g;
   } });
 def('minitree', { cat: 'xmas', name: 'ต้นคริสต์มาสจิ๋ว',
-  pal: [0, 1, 2, 3],
-  build(v) { const g = G(), d = CAT.xmastree, t = d.build(d.pal[v]), rm = []; t.traverse(o => { if (o.isPointLight) rm.push(o); }); rm.forEach(o => o.parent.remove(o)); t.scale.setScalar(.3); g.add(t); return g; } });
+  pal: CAT.xmastree.pal, slots: CAT.xmastree.slots,
+  build(p) { const g = G(), d = CAT.xmastree, t = d.build(p), rm = []; t.traverse(o => { if (o.isPointLight) rm.push(o); }); rm.forEach(o => o.parent.remove(o)); t.scale.setScalar(.3); g.add(t); return g; } });
 def('presents', { cat: 'xmas', name: 'กองของขวัญ', place: 'floor',
   pal: [[[K.pink, '#ffffff'], [K.mint, K.pinkD], [K.sky, K.butterD], [K.lilac, '#ffffff'], ['#ffffff', K.pinkD]], [['#ff8fa3', '#ffffff'], ['#8fd3a5', '#ffffff'], ['#ffffff', '#ff8fa3'], ['#ffe08a', '#8fd3a5'], ['#ff8fa3', '#ffe08a']]],
   build(p) {
@@ -2690,21 +3264,283 @@ def('poinsettia', { cat: 'xmas', name: 'ดอกคริสต์มาส',
 
 CAT_ORDER.xmas = ['xmastree', 'minitree', 'presents', 'giftbox', 'fireplace', 'stockings', 'wreath', 'garland', 'xstarlamp', 'bells', 'snowflakes', 'merrysign', 'snowman', 'santa', 'reindeer', 'snowglobe', 'gingerhouse', 'cookies', 'cocoa', 'candycane', 'poinsettia'];
 
-/* user photo (wall frame) */
+/* ================= pictures: the player's own photos, or a cute sample picture until one is chosen ================= */
 const images = {};
-function photoTex(id) { return art('photo:' + id, () => { const t = new THREE.Texture(images[id].img); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; t.needsUpdate = true; return t; }); }
-def('photo', { name: 'รูปของฉัน', place: 'wall', pal: [K.white, K.pink, K.woodL, K.mint, K.ink],
+function paintStrokes(x, w, h, n, seed, alpha = .08) { const r = rng(seed); x.lineCap = 'round'; for (let i = 0; i < n; i++) { x.strokeStyle = r() > .5 ? `rgba(255,255,255,${alpha})` : `rgba(74,56,83,${alpha * .45})`; x.lineWidth = 3 + r() * 7; const px = r() * w, py = r() * h, a = r() * PI; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * (10 + r() * 22), py + Math.sin(a) * (10 + r() * 22)); x.stroke(); } }
+function drawHills() {
+  const c = cvs(640, 480), x = ctxOf(c);
+  const g = x.createLinearGradient(0, 0, 0, 480); g.addColorStop(0, '#bfe4ff'); g.addColorStop(.62, '#fff0f3'); g.addColorStop(1, '#ffe8d2'); x.fillStyle = g; x.fillRect(0, 0, 640, 480);
+  circle(x, 480, 128, 66, 'rgba(255,214,110,.35)'); circle(x, 480, 128, 44, '#ffd56e');
+  cloud(x, 150, 108, 36); cloud(x, 330, 70, 24);
+  x.fillStyle = '#c4ead0'; x.beginPath(); x.moveTo(0, 300); x.quadraticCurveTo(160, 220, 330, 290); x.quadraticCurveTo(500, 350, 640, 270); x.lineTo(640, 480); x.lineTo(0, 480); x.fill();
+  x.fillStyle = '#9edcb2'; x.beginPath(); x.moveTo(0, 390); x.quadraticCurveTo(260, 320, 640, 400); x.lineTo(640, 480); x.lineTo(0, 480); x.fill();
+  x.fillStyle = '#fff7f0'; rr(x, 382, 292, 72, 54, 5); x.fill(); x.fillStyle = '#ff8fa3'; x.beginPath(); x.moveTo(372, 298); x.lineTo(418, 258); x.lineTo(464, 298); x.closePath(); x.fill();
+  x.fillStyle = '#a7d8ff'; rr(x, 394, 308, 18, 18, 4); x.fill(); x.fillStyle = '#c99572'; rr(x, 424, 314, 18, 32, 4); x.fill();
+  for (const [tx, ty, s] of [[110, 318, 28], [158, 332, 20], [570, 312, 26]]) { x.fillStyle = '#b98a68'; x.fillRect(tx - 4, ty, 8, s); circle(x, tx, ty - s * .2, s, '#6cc489'); circle(x, tx - s * .3, ty - s * .45, s * .45, 'rgba(255,255,255,.18)'); }
+  const r = rng(4); for (let i = 0; i < 46; i++) circle(x, r() * 640, 400 + r() * 76, 3 + r() * 2.5, ['#ffffff', '#ffd3df', '#ffe08a'][i % 3]);
+  paintStrokes(x, 640, 480, 260, 7, .06);
+  return c;
+}
+function drawSea() {
+  const c = cvs(640, 480), x = ctxOf(c);
+  const g = x.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, '#ffc9da'); g.addColorStop(1, '#ffe9c9'); x.fillStyle = g; x.fillRect(0, 0, 640, 300);
+  circle(x, 330, 288, 92, 'rgba(255,190,140,.35)'); circle(x, 330, 288, 64, '#ffb48f');
+  const s = x.createLinearGradient(0, 290, 0, 480); s.addColorStop(0, '#80c4f4'); s.addColorStop(1, '#bfe4ff'); x.fillStyle = s; x.fillRect(0, 290, 640, 190);
+  x.fillStyle = '#ffd3a8'; for (let i = 0; i < 6; i++) rr(x, 330 - 70 + i * 6 + (i % 2) * 20, 304 + i * 18, 140 - i * 22, 6, 3), x.fill();
+  x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 4; x.lineCap = 'round';
+  const r = rng(11); for (let i = 0; i < 26; i++) { const wx = r() * 640, wy = 320 + r() * 150; x.beginPath(); x.moveTo(wx, wy); x.quadraticCurveTo(wx + 14, wy - 7, wx + 28, wy); x.stroke(); }
+  x.fillStyle = '#ffe4c4'; x.beginPath(); x.moveTo(380, 480); x.quadraticCurveTo(520, 400, 640, 410); x.lineTo(640, 480); x.fill();
+  x.fillStyle = '#ff8fa3'; x.beginPath(); x.moveTo(140, 300); x.lineTo(230, 300); x.lineTo(214, 318); x.lineTo(156, 318); x.closePath(); x.fill();
+  x.fillStyle = '#ffffff'; x.beginPath(); x.moveTo(186, 296); x.lineTo(186, 220); x.lineTo(226, 290); x.closePath(); x.fill(); x.beginPath(); x.moveTo(181, 296); x.lineTo(181, 236); x.lineTo(150, 290); x.closePath(); x.fill();
+  x.strokeStyle = '#7d6c8a'; x.lineWidth = 3; for (const [bx, by] of [[90, 110], [118, 128], [470, 90]]) { x.beginPath(); x.moveTo(bx - 10, by - 4); x.quadraticCurveTo(bx - 4, by - 10, bx, by); x.quadraticCurveTo(bx + 4, by - 10, bx + 10, by - 4); x.stroke(); }
+  paintStrokes(x, 640, 480, 220, 13, .05);
+  return c;
+}
+function drawNightSky() {
+  const c = cvs(512, 512), x = ctxOf(c), r = rng(21);
+  const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#2d3470'); g.addColorStop(1, '#7a5aa8'); x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 90; i++) circle(x, r() * 512, r() * 340, .8 + r() * 2, 'rgba(255,255,255,.85)');
+  for (let i = 0; i < 6; i++) { x.fillStyle = '#ffe9a6'; starPath(x, 40 + r() * 430, 30 + r() * 220, 9 + r() * 7, 4); x.fill(); }
+  circle(x, 370, 120, 58, '#fff4c8'); circle(x, 396, 104, 52, '#3a3d7c');
+  x.fillStyle = '#4b3f7e'; x.beginPath(); x.moveTo(0, 400); x.lineTo(120, 300); x.lineTo(220, 380); x.lineTo(330, 290); x.lineTo(512, 410); x.lineTo(512, 512); x.lineTo(0, 512); x.fill();
+  x.fillStyle = '#3a3268'; x.beginPath(); x.moveTo(0, 460); x.quadraticCurveTo(250, 400, 512, 470); x.lineTo(512, 512); x.lineTo(0, 512); x.fill();
+  x.fillStyle = '#ffd98a'; rr(x, 140, 430, 26, 22, 4); x.fill(); rr(x, 300, 440, 20, 18, 4); x.fill();
+  return c;
+}
+function drawStillLife() {
+  const c = cvs(640, 512), x = ctxOf(c);
+  x.fillStyle = '#f1dfcc'; x.fillRect(0, 0, 640, 512); paintStrokes(x, 640, 330, 380, 31, .09);
+  x.fillStyle = '#c99572'; x.fillRect(0, 330, 640, 182); paintStrokes(x, 640, 182, 120, 5, .07);
+  x.fillStyle = '#ffffff'; x.beginPath(); x.moveTo(120, 330); x.lineTo(560, 330); x.lineTo(600, 470); x.quadraticCurveTo(360, 500, 80, 470); x.closePath(); x.fill();
+  x.fillStyle = '#a7d8ff'; x.beginPath(); x.moveTo(150, 170); x.quadraticCurveTo(110, 260, 140, 340); x.lineTo(210, 340); x.quadraticCurveTo(240, 260, 200, 170); x.closePath(); x.fill();
+  x.strokeStyle = '#5daa72'; x.lineWidth = 5; [[175, 170, 150, 90], [175, 170, 200, 80], [175, 170, 175, 70]].forEach(([a, b, cx_, cy_]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(cx_, cy_); x.stroke(); });
+  [[150, 86, '#ff8fb1'], [202, 78, '#ffd35c'], [176, 64, '#ffffff']].forEach(([fx, fy, col]) => daisy(x, fx, fy, 16, col, '#ffb347'));
+  ell(x, 400, 380, 150, 46, 0, '#ffb3c8'); ell(x, 400, 366, 140, 30, 0, '#ffd3df');
+  circle(x, 330, 336, 44, '#ff6f86'); circle(x, 420, 322, 46, '#ffb347'); circle(x, 482, 344, 38, '#b5d36b'); circle(x, 384, 300, 36, '#ff8fa3');
+  for (const [hx, hy] of [[316, 318], [406, 304], [470, 330], [372, 286]]) circle(x, hx, hy, 9, 'rgba(255,255,255,.55)');
+  circle(x, 250, 440, 30, '#ff6f86'); x.strokeStyle = '#8a5a3c'; x.lineWidth = 4; x.beginPath(); x.moveTo(250, 412); x.lineTo(256, 398); x.stroke();
+  paintStrokes(x, 640, 512, 300, 44, .06);
+  return c;
+}
+function drawFriends() {
+  const c = cvs(512, 512), x = ctxOf(c);
+  const g = x.createLinearGradient(0, 0, 512, 512); g.addColorStop(0, '#ffe3ec'); g.addColorStop(1, '#e9e0ff'); x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+  const r = rng(6); for (let i = 0; i < 14; i++) { heartPath(x, r() * 512, r() * 470, 22 + r() * 18); x.fillStyle = 'rgba(255,255,255,.55)'; x.fill(); }
+  x.fillStyle = '#ffb9cb'; rr(x, 70, 330, 170, 200, 80); x.fill(); x.fillStyle = '#b2dfff'; rr(x, 272, 330, 170, 200, 80); x.fill();
+  bearFace(x, 160, 250, 92); catFace(x, 352, 258, 96, '#ffffff', '#ffb8cb');
+  heartPath(x, 256, 150, 56); x.fillStyle = '#ff6f86'; x.fill();
+  return c;
+}
+function drawSketch() {
+  const c = cvs(600, 480), x = ctxOf(c), r = rng(9);
+  x.fillStyle = '#fbf8f2'; x.fillRect(0, 0, 600, 480);
+  x.strokeStyle = 'rgba(90,80,110,.55)'; x.lineCap = 'round';
+  const jitter = (pts, w) => { x.lineWidth = w; for (let k = 0; k < 2; k++) { x.beginPath(); pts.forEach(([px, py], i) => { const X = px + (r() - .5) * 3, Y = py + (r() - .5) * 3; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.stroke(); } };
+  const vase = []; for (let i = 0; i <= 30; i++) { const t = i / 30, y = 120 + t * 250, w = 40 + Math.sin(t * PI) * 55 - (t < .15 ? (0.15 - t) * 120 : 0); vase.push([220 - w, y]); }
+  jitter(vase, 2.2); jitter(vase.map(([px, py]) => [440 - px, py]), 2.2); jitter([[180, 120], [260, 120]], 2); jitter([[150, 370], [290, 370]], 2);
+  x.strokeStyle = 'rgba(90,80,110,.22)'; x.lineWidth = 1.6; for (let i = 0; i < 26; i++) { const y = 200 + i * 6.5; x.beginPath(); x.moveTo(262 - i * .6, y); x.lineTo(290 - Math.abs(i - 13) * .9, y + 18); x.stroke(); }
+  x.strokeStyle = 'rgba(90,80,110,.5)'; x.lineWidth = 2.2; x.beginPath(); x.arc(420, 330, 48, 0, TAU); x.stroke(); x.beginPath(); x.moveTo(420, 282); x.quadraticCurveTo(426, 268, 440, 262); x.stroke();
+  x.strokeStyle = 'rgba(90,80,110,.2)'; for (let i = 0; i < 18; i++) { x.beginPath(); x.moveTo(440 + i * 2, 300 + i * 3); x.lineTo(462, 318 + i * 3); x.stroke(); }
+  x.strokeStyle = 'rgba(90,80,110,.25)'; x.lineWidth = 1.4; x.beginPath(); x.moveTo(60, 380); x.lineTo(560, 380); x.stroke();
+  return c;
+}
+function drawBlankCanvas() { const c = cvs(600, 480), x = ctxOf(c), r = rng(3); x.fillStyle = '#fbfaf6'; x.fillRect(0, 0, 600, 480); for (let i = 0; i < 2400; i++) { x.fillStyle = r() > .5 ? 'rgba(150,130,110,.05)' : 'rgba(255,255,255,.5)'; x.fillRect(r() * 600, r() * 480, 2, 2); } return c; }
+const SAMPLES = [
+  { id: 'hills', name: 'ทุ่งหญ้า', draw: drawHills },
+  { id: 'flowers', name: 'ดอกไม้', draw: drawFlowers },
+  { id: 'friends', name: 'เพื่อนรัก', draw: drawFriends },
+  { id: 'sea', name: 'ทะเล', draw: drawSea },
+  { id: 'still', name: 'ภาพหุ่นนิ่ง', draw: drawStillLife },
+  { id: 'night', name: 'ฟ้ายามค่ำ', draw: drawNightSky },
+  { id: 'cat', name: 'น้องแมว', draw: drawCatPoster },
+  { id: 'shapes', name: 'ภาพนามธรรม', draw: drawShapes },
+  { id: 'sketch', name: 'ภาพสเก็ตช์', draw: drawSketch },
+  { id: 'blank', name: 'ผ้าใบเปล่า', draw: drawBlankCanvas, canvasOnly: true },
+];
+function sampleCanvas(i) { const s = SAMPLES[i] || SAMPLES[0]; return art('smp:' + s.id, s.draw); }
+/* the picture an item shows: { src, w, h, key } */
+function picOf(data, defArt = 0) {
+  const im = images[data?.img];
+  if (im) return { src: im.img, w: im.w, h: im.h, key: 'img:' + data.img };
+  const i = clamp((data?.art ?? defArt) | 0, 0, SAMPLES.length - 1), c = sampleCanvas(i);
+  return { src: c, w: c.width, h: c.height, key: 'smp:' + i };
+}
+const picAspect = (pic, lo = .6, hi = 1.7) => clamp(pic.w / pic.h, lo, hi);
+function picTex(pic, aspect) {
+  return art('pt:' + pic.key + '|' + aspect.toFixed(2), () => {
+    const W = aspect >= 1 ? 768 : Math.round(768 * aspect), Hh = Math.round(W / aspect), c = cvs(W, Hh), x = ctxOf(c), s = Math.max(W / pic.w, Hh / pic.h);
+    x.drawImage(pic.src, (W - pic.w * s) / 2, (Hh - pic.h * s) / 2, pic.w * s, pic.h * s); return texOf(c, false);
+  });
+}
+const picMat = (pic, aspect, r = .7) => art('pm:' + pic.key + '|' + aspect.toFixed(2) + '|' + r, () => new THREE.MeshStandardMaterial({ map: picTex(pic, aspect), roughness: r }));
+const fitDims = (a, max) => a >= 1 ? [max, max / a] : [max * a, max];
+/* flat shape with its uv stretched over its own box, centred on the origin (for heart / arch photos) */
+function shapeFitG(key, make) {
+  return cached('sf' + key, () => {
+    const g = new THREE.ShapeGeometry(make(), 32); g.computeBoundingBox();
+    const b = g.boundingBox, p = g.attributes.position, uv = g.attributes.uv, w = b.max.x - b.min.x, h = b.max.y - b.min.y;
+    for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - b.min.x) / w, (p.getY(i) - b.min.y) / h);
+    g.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, 0); g.userData.aspect = w / h; return g;
+  });
+}
+function polaroidTex(data, paper) {
+  const pic = picOf(data, 2), cap = (data?.cap || '').slice(0, 18);
+  return art('pol|' + pic.key + '|' + paper + '|' + cap, () => {
+    const W = 300, Hh = 364, c = cvs(W, Hh), x = ctxOf(c), s = 262, o = 19;
+    x.fillStyle = paper; x.fillRect(0, 0, W, Hh);
+    x.save(); x.beginPath(); x.rect(o, o, s, s); x.clip();
+    const k = Math.max(s / pic.w, s / pic.h); x.drawImage(pic.src, o + (s - pic.w * k) / 2, o + (s - pic.h * k) / 2, pic.w * k, pic.h * k);
+    const sh = x.createLinearGradient(0, o, 0, o + 14); sh.addColorStop(0, 'rgba(74,56,83,.16)'); sh.addColorStop(1, 'rgba(74,56,83,0)'); x.fillStyle = sh; x.fillRect(o, o, s, 14);
+    x.restore();
+    if (cap) { let fs = 40; x.font = `700 ${fs}px ${FONT}`; while (x.measureText(cap).width > 262 && fs > 16) { fs -= 2; x.font = `700 ${fs}px ${FONT}`; } txt(x, cap, W / 2, o + s + (Hh - o - s) / 2 + 2, fs, '#4a3853'); }
+    return texOf(c, false);
+  });
+}
+const strHash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+
+/* ---------- photo frames on the wall ---------- */
+def('photo', { cat: 'decor', sec: 'photos', name: 'กรอบรูปของฉัน', place: 'wall', photo: true, art: 1,
+  pal: [K.white, K.pink, K.woodL, K.mint, K.ink], slots: { '': 'กรอบรูป' },
   build(p, data) {
-    const g = G(); const im = images[data?.img];
-    if (!im) { framed(g, .4, .4, p, mat('#f3eef5')); return g; }
-    const a = clamp(im.w / im.h, .6, 1.7), max = .5, w = a >= 1 ? max : max * a, h = a >= 1 ? max / a : max;
-    framed(g, w + .06, h + .06, p, new THREE.MeshStandardMaterial({ map: photoTex(data.img), roughness: .7 }), .02);
+    const g = G(), pic = picOf(data, 1), a = picAspect(pic), [w, h] = fitDims(a, .5);
+    framed(g, w + .06, h + .06, p, picMat(pic, a), .02);
+    return g;
+  } });
+def('photoArch', { cat: 'decor', sec: 'photos', name: 'กรอบรูปทรงโค้ง', place: 'wall', photo: true, art: 0,
+  pal: [{ f: K.white, m: K.pinkL }, { f: K.woodL, m: '#ffffff' }, { f: K.pink, m: '#ffffff' }, { f: K.mint, m: K.mintL }, { f: K.lilac, m: K.lilacL }],
+  slots: { f: 'กรอบ', m: 'ขอบใน' },
+  build(p, data) {
+    const g = G(), w = .36, h = .5, pic = picOf(data, 0);
+    Ar(g, w + .07, h + .07, .035, (w + .07) / 2, p.f, 0, -(h + .07) / 2, .0175);
+    put(g, new THREE.Mesh(shapeFitG('archM', () => archShape(w + .025, h + .025, (w + .025) / 2)), mat(p.m)), 0, 0, .0356);
+    const ph = put(g, new THREE.Mesh(shapeFitG('archP', () => archShape(w, h, w / 2)), picMat(pic, w / h)), 0, 0, .0362); ph.receiveShadow = true;
+    return g;
+  } });
+def('photoRound', { cat: 'decor', sec: 'photos', name: 'กรอบรูปวงกลม', place: 'wall', photo: true, art: 5,
+  pal: [{ f: K.butterD, b: '#ffffff' }, { f: K.pink, b: '#ffffff' }, { f: K.mint, b: K.butter }, { f: K.white, b: K.pinkD }, { f: K.sky, b: '#ffffff' }],
+  slots: { f: 'กรอบ', b: 'ลูกปัด' },
+  build(p, data) {
+    const g = G(), R = .19, pic = picOf(data, 5);
+    put(g, mesh(cylG(R + .03, R + .03, .02, 48), mat(p.f)), 0, 0, .01).rotation.x = PI / 2;
+    put(g, mesh(torG(R + .012, .02, TAU, 56), mat(p.f)), 0, 0, .022);
+    put(g, new THREE.Mesh(cached('circPh', () => new THREE.CircleGeometry(R, 48)), picMat(pic, 1)), 0, 0, .0205);
+    for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; Sp(g, .011, p.b, Math.cos(a) * (R + .038), Math.sin(a) * (R + .038), .024, 1, 1, .6); }
+    return g;
+  } });
+def('photoHeart', { cat: 'decor', sec: 'photos', name: 'กรอบรูปหัวใจ', place: 'wall', photo: true, art: 2,
+  pal: [K.pink, '#ff8fa3', K.white, K.lilac, K.butterD], slots: { '': 'กรอบ' },
+  build(p, data) {
+    const g = G(), pic = picOf(data, 2), pg = shapeFitG('heartPh', () => heartShape(.17));
+    put(g, mesh(plushGeo('hframe', heartShape(.19), .012, .012), mat(p, { r: .6 })), 0, 0, .021);
+    put(g, new THREE.Mesh(pg, picMat(pic, pg.userData.aspect)), 0, 0, .0425);
+    return g;
+  } });
+def('photoGallery', { cat: 'decor', sec: 'photos', name: 'กรอบรูปแกลเลอรี', place: 'wall', photo: true, art: 4,
+  pal: [{ f: '#e8c27a', l: '#fff1c9' }, { f: K.white, l: K.pinkL }, { f: '#c99572', l: '#f5dfc6' }, { f: K.lilacD, l: K.lilacL }, { f: K.ink, l: '#e8c27a' }],
+  slots: { f: 'กรอบ', l: 'ขอบลาย' },
+  build(p, data) {
+    const g = G(), pic = picOf(data, 4), a = picAspect(pic, .65, 1.55), [w, h] = fitDims(a, .52), F = .07, fm = mat(p.f, { m: .3, r: .45 }), lm = mat(p.l, { m: .25, r: .45 });
+    put(g, mesh(rb(w + F * 2, h + F * 2, .045, .022), fm), 0, 0, .0225);
+    put(g, mesh(rb(w + .03, h + .03, .05, .006), lm), 0, 0, .025);
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) Sp(g, .02, lm, sx * (w / 2 + F * .55), sy * (h / 2 + F * .55), .045, 1, 1, .45);
+    for (const sy of [-1, 1]) Sp(g, .014, lm, 0, sy * (h / 2 + F * .55), .045, 1.6, 1, .45);
+    plane(g, w, h, picMat(pic, a, .6), 0, 0, .0505);
+    return g;
+  } });
+/* ---------- frames that stand on a table ---------- */
+def('deskframe', { cat: 'decor', sec: 'photos', name: 'กรอบรูปตั้งโต๊ะ', photo: true, art: 0,
+  pal: [K.white, K.woodL, K.pink, K.mint, K.sky, K.ink], slots: { '': 'กรอบรูป' },
+  build(p, data) {
+    const g = G(), pic = picOf(data, 0), a = picAspect(pic, .7, 1.45), [w, h] = fitDims(a, .19), W = w + .05, Hh = h + .05;
+    const fr = G(); fr.position.set(0, 0, .02); fr.rotation.x = -.17; g.add(fr);
+    B(fr, W, Hh, .018, p, 0, 0, 0, .008);
+    plane(fr, w + .018, h + .018, mat('#ffffff', { r: .9 }), 0, Hh / 2, .0094);
+    plane(fr, w, h, picMat(pic, a, .55), 0, Hh / 2, .0097);
+    rodBetween(g, [0, .004, -.075], [0, Hh * .72, .02 - .01 - Hh * .72 * Math.tan(.17)], .006, p);
+    return g;
+  } });
+def('deskarch', { cat: 'decor', sec: 'photos', name: 'กรอบตั้งโต๊ะทรงโค้ง', photo: true, art: 1,
+  pal: [{ f: K.pink, b: K.woodL }, { f: K.white, b: K.woodL }, { f: K.mint, b: K.white }, { f: K.lilac, b: K.white }, { f: K.butter, b: K.woodL }],
+  slots: { f: 'กรอบ', b: 'ฐานไม้' },
+  build(p, data) {
+    const g = G(), w = .15, h = .21, pic = picOf(data, 1);
+    B(g, w + .07, .028, .07, p.b, 0, 0, 0, .01);
+    Ar(g, w + .03, h + .03, .02, (w + .03) / 2, p.f, 0, .024, 0);
+    put(g, new THREE.Mesh(shapeFitG('archD', () => archShape(w, h, w / 2)), picMat(pic, w / h, .55)), 0, .024 + (h + .03) / 2, .0106);
+    return g;
+  } });
+def('deskheart', { cat: 'decor', sec: 'photos', name: 'กรอบตั้งโต๊ะหัวใจ', photo: true, art: 2,
+  pal: [{ f: K.pink, b: K.white }, { f: '#ff8fa3', b: K.pinkL }, { f: K.white, b: K.woodL }, { f: K.lilac, b: K.white }, { f: K.butterD, b: K.white }],
+  slots: { f: 'กรอบ', b: 'ขาตั้ง' },
+  build(p, data) {
+    const g = G(), pic = picOf(data, 2), pg = shapeFitG('heartPhD', () => heartShape(.085));
+    Pk(g, .055, .014, p.b, 0, 0, 0, .006); rodBetween(g, [0, .012, -.008], [0, .09, -.012], .005, p.b);
+    const fr = G(); fr.position.set(0, .125, 0); fr.rotation.x = -.12; g.add(fr);
+    put(fr, mesh(plushGeo('hframeD', heartShape(.1), .008, .008), mat(p.f, { r: .6 })), 0, 0, 0);
+    put(fr, new THREE.Mesh(pg, picMat(pic, pg.userData.aspect, .55)), 0, 0, .0158);
+    return g;
+  } });
+def('deskacrylic', { cat: 'decor', sec: 'photos', name: 'กรอบอะคริลิกใส', photo: true, art: 3,
+  pal: [K.woodL, '#c99572', K.white, K.pink, K.ink], slots: { '': 'ฐาน' },
+  build(p, data) {
+    const g = G(), pic = picOf(data, 3), a = picAspect(pic, .7, 1.45), [w, h] = fitDims(a, .17);
+    B(g, w + .05, .026, .055, p, 0, 0, 0, .01);
+    plane(g, w, h, picMat(pic, a, .5), 0, .03 + h / 2, 0);
+    put(g, new THREE.Mesh(rb(w + .028, h + .028, .02, .004), mat('#eef8ff', { o: .24, r: .05 })), 0, .016 + (h + .028) / 2, 0);
+    return g;
+  } });
+/* ---------- my polaroids: stick them on walls, the fridge, the wardrobe, the headboard, boards ---------- */
+def('polaroid', { cat: 'decor', sec: 'photos', name: 'รูปโพลารอยด์ของฉัน', place: 'wall', stick: true, photo: true, caption: true, art: 2,
+  pal: [{ a: 'tape', c: '#ffe592', w: '#fffdf8' }, { a: 'pin', c: '#ff90ae', w: '#fffdf8' }, { a: 'heart', c: '#ff6f86', w: '#ffffff' }, { a: 'clip', c: '#ebc7a0', w: '#fffdf8' }, { a: 'tape', c: '#b2dfff', w: '#fff3f6' }, { a: 'star', c: '#ffd25c', w: '#fffdf8' }],
+  slots: { c: 'ตัวติดรูป', w: 'กรอบโพลารอยด์' },
+  build(p, data) {
+    const g = G(), W = .15, Hh = .182, face = G(), tilt = ((Math.abs(strHash(String(data?.img || data?.art || '') + (data?.cap || ''))) % 7) - 3) * .022;
+    face.rotation.z = tilt; g.add(face);
+    put(face, mesh(rb(W, Hh, .003, .0012), mat(p.w, { r: .85 })), 0, 0, .0015);
+    plane(face, W, Hh, art('polMat:' + polaroidTex(data, p.w).uuid, () => new THREE.MeshStandardMaterial({ map: polaroidTex(data, p.w), roughness: .8 })), 0, 0, .0032);
+    const top = Hh / 2;
+    if (p.a === 'tape') { const t = put(face, new THREE.Mesh(rb(.075, .024, .002, .0008), mat(p.c, { o: .78 })), 0, top - .004, .0045); t.rotation.z = -.12; }
+    else if (p.a === 'pin') { Cy(face, .0016, .0016, .012, '#cfd3dc', 0, top - .02, .004).rotation.x = PI / 2; put(face, mesh(sphG(.011, 16), mat(p.c, { r: .35 })), 0, top - .02, .013).scale.z = .7; }
+    else if (p.a === 'heart') put(face, mesh(plushGeo('polHeart', heartShape(.02), .004, .004), mat(p.c, { r: .4 })), 0, top - .012, .009);
+    else if (p.a === 'star') put(face, mesh(plushGeo('polStar', starShape(.022, .011), .004, .003), mat(p.c, { r: .4 })), 0, top - .01, .009);
+    else { const cl = G(); cl.position.set(0, top + .004, .008); face.add(cl); for (const s of [-1, 1]) B(cl, .014, .05, .006, p.c, 0, -.03, s * .0035, .002); Cy(cl, .009, .009, .016, '#cfd3dc', 0, -.012, 0, 12).rotation.z = PI / 2; }
+    return g;
+  } });
+def('gridboard', { cat: 'decor', sec: 'photos', name: 'ตะแกรงติดรูป', place: 'wall',
+  pal: [K.white, K.ink, K.pink, K.mint, K.butterD], slots: { '': 'ตะแกรง' },
+  build(p) {
+    const g = G(), W = .72, Hh = .52, m = mat(p, { m: .25, r: .45 });
+    for (let i = 0; i <= 10; i++) { const x = -W / 2 + i * W / 10; rodBetween(g, [x, -Hh / 2, .012], [x, Hh / 2, .012], i % 10 ? .0025 : .005, m); }
+    for (let j = 0; j <= 7; j++) { const y = -Hh / 2 + j * Hh / 7; rodBetween(g, [-W / 2, y, .016], [W / 2, y, .016], j % 7 ? .0025 : .005, m); }
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) Cy(g, .008, .008, .012, '#cfd3dc', sx * (W / 2 - .02), sy * (Hh / 2 - .02), .006, 12).rotation.x = PI / 2;
+    [[-.22, .16, '#ffb9cb'], [.05, .2, '#b2dfff'], [.25, -.06, '#ffe592']].forEach(([x, y, c]) => { const k = G(); k.position.set(x, y, .022); k.rotation.z = (x * 7) % .3; g.add(k); B(k, .012, .036, .006, c, 0, -.02, 0, .002); });
+    addStick(g, W - .04, Hh - .04, 0, 0, .022);
     return g;
   } });
 
 const SEC_OF = { posterSun: 'wall', schedule: 'wall', posterCat: 'wall', artShapes: 'wall', frameArt: 'wall', polaroids: 'wall', wallclock: 'wall', roundmirror: 'wall', corkboard: 'wall', bunting: 'wall', tulips: 'plants', daisies: 'plants', pomplant: 'plants', monstera: 'plants', bear: 'plush', bunny: 'plush', fairy: 'lights', neon: 'lights', floorlamp: 'lights', cushion: 'soft', rug: 'soft', rugrect: 'soft' };
 for (const [t, sec] of Object.entries(SEC_OF)) CAT[t].sec = sec;
 for (const t of CAT_ORDER.decor) CAT[t].sec ||= 'fun';
+/* names for the colour parts in the item editor (anything not listed is called สี 1, สี 2, ...) */
+const SLOT_NAMES = {
+  bed: { f: 'โครงเตียง', a: 'หัวเตียง' }, wardrobe: { b: 'ตัวตู้', d: 'บานประตู', k: 'มือจับ' }, desk: { t: 'ท็อปโต๊ะ', l: 'ขาและตู้', a: 'หน้าลิ้นชัก', k: 'มือจับ' },
+  chair: { s: 'โครงเก้าอี้', c: 'เบาะ', l: 'ขาเก้าอี้' }, shelf: { b: 'ตัวชั้น', k: 'แผ่นหลัง' }, nightstand: { b: 'ตัวตู้', t: 'ท็อป', d: 'ลิ้นชัก', k: 'ปุ่มจับ' },
+  wallshelf: { b: 'แผ่นชั้น', k: 'ขายึด' }, lowtable: { t: 'ท็อปโต๊ะ', l: 'ขาโต๊ะ' }, beanbag: { '': 'บีนแบ็ก' }, mirror: { '': 'กรอบกระจก' },
+  alarm: { b: 'ตัวนาฬิกา', d: 'ปุ่มกระดิ่ง' }, books: { '0': 'เล่มล่าง', '1': 'เล่มกลาง', '2': 'เล่มบน' }, bookrow: { '': 'หนังสือ' },
+  bear: { f: 'ขน', l: 'หน้าท้องและอุ้งเท้า' }, bigbear: { f: 'ขน', l: 'หน้าท้องและอุ้งเท้า' }, bunny: { f: 'ขน', e: 'ในหู' }, cat: { f: 'ขน', b: 'ท้องและเท้า' },
+  penguin: { f: 'ตัว', s: 'ผ้าพันคอ' }, floorlamp: { s: 'โป๊ะไฟ', b: 'ขาโคม' }, fan: { b: 'ตัวพัดลม', a: 'ใบพัด' }, ricecooker: { b: 'ตัวหม้อ', l: 'ฝา' },
+  rack: { t: 'เสื้อยืด', w: 'ผ้าขนหนู' }, slippers: { s: 'พื้นรองเท้า', t: 'สายคาด' }, bucket: { b: 'ถังน้ำ', d: 'ขัน' }, lavalamp: { g: 'แก้ว', b: 'ลาวา', m: 'ฐาน' },
+  guitar: { b: 'ตัวกีตาร์', n: 'คอกีตาร์' }, cake: { c: 'เนื้อเค้ก', f: 'ครีม' }, diffuser: { b: 'ตัวเครื่อง', l: 'ไฟ' }, eggchair: { b: 'ตะกร้าหวาย', c: 'เบาะ' },
+  ladder: { w: 'บันได' }, bubbletea: { t: 'ชานม', s: 'หลอด' }, fridge: { '': 'ตู้เย็น' }, washer: { '': 'แถบสี' }, towels: { '': 'ผ้าขนหนู' },
+  xmastree: { t: 'ใบชั้นบนและล่าง', d: 'ใบชั้นกลาง', o: 'ลูกบอล' }, minitree: { t: 'ใบชั้นบนและล่าง', d: 'ใบชั้นกลาง', o: 'ลูกบอล' },
+  presents: Object.fromEntries(['กล่องใหญ่', 'กล่องที่ 2', 'กล่องที่ 3', 'กล่องที่ 4', 'กล่องเล็ก'].flatMap((n, i) => [[i + '.0', n], [i + '.1', 'ริบบิ้น' + n.replace('กล่อง', '')]])), giftbox: { b: 'กล่อง', r: 'ริบบิ้น' },
+  fireplace: { b: 'ตัวเตา', m: 'ขอบเตา' }, wreath: { a: 'ใบ', b: 'ใบอ่อน', r: 'โบว์' }, bells: { b: 'กระดิ่ง', r: 'โบว์' }, snowman: { s: 'ผ้าพันคอ', h: 'หมวก' },
+  santa: { r: 'ชุดซานต้า' }, reindeer: { f: 'ขน', l: 'หน้าท้อง', s: 'ผ้าพันคอ' }, gingerhouse: { r: 'หลังคา', c: 'ลูกกวาด' }, poinsettia: { b: 'ดอก', pot: 'กระถาง' },
+  pomplant: { '': 'กระถาง' }, monstera: { '': 'กระถาง' }, snakeplant: { '': 'กระถาง' }, hangplant: { '': 'กระถาง' }, succulents: { '': 'กระถาง' }, cactus: { '': 'กระถาง' },
+  tulips: { '': 'แจกัน' }, daisies: { '': 'แจกัน' }, sunflower: { '': 'แจกัน' }, terrarium: { '': 'ฐานโหล' }, laptop: { '': 'ตัวเครื่อง' }, posterSun: { '': 'เทปกาว' }, posterCat: { '': 'เทปกาว' },
+  candles: { '0': 'เทียนใหญ่', '1': 'เทียนกลาง', '2': 'เทียนเล็ก' }, fairy: { '': 'หลอดไฟ' }, bunting: { '': 'ธง' }, lanterns: { '': 'โคม' }, rainbow: { '': 'แถบรุ้ง' },
+};
+for (const [t, s] of Object.entries(SLOT_NAMES)) if (CAT[t]) CAT[t].slots = { ...s, ...(CAT[t].slots || {}) };
 
 /* ================= items ================= */
 const itemsRoot = new THREE.Group(); scene.add(itemsRoot);
@@ -2713,14 +3549,42 @@ let uidSeq = 1;
 let dirty = 3;
 const invalidate = (n = 2) => { dirty = Math.max(dirty, n); };
 
+/* ---- free colours: every hex colour inside an item's palette is a "slot" that can be repainted; overrides live in data.pc { path: '#hex' } ---- */
+function palSlots(p, path = '', out = []) {
+  if (typeof p === 'string') { if (isHex(p)) out.push(path); }
+  else if (Array.isArray(p)) p.forEach((v, i) => palSlots(v, path ? path + '.' + i : String(i), out));
+  else if (p && typeof p === 'object') for (const k of Object.keys(p)) palSlots(p[k], path ? path + '.' + k : k, out);
+  return out;
+}
+const palGet = (p, path) => path ? path.split('.').reduce((o, k) => o == null ? o : o[k], p) : p;
+function palSet(o, keys, v) { if (!keys.length) return v; const c = Array.isArray(o) ? o.slice() : { ...o }; c[keys[0]] = palSet(o[keys[0]], keys.slice(1), v); return c; }
+function palWith(p, over) {
+  if (!over) return p;
+  let q = p;
+  for (const [path, v] of Object.entries(over)) { if (!isHex(v) || !isHex(palGet(q, path))) continue; q = path ? palSet(q, path.split('.'), v.toLowerCase()) : v.toLowerCase(); }
+  return q;
+}
+const basePal = ud => ud.def.pal[ud.variant % ud.def.pal.length];
+const palOf = ud => palWith(basePal(ud), ud.data.pc);
+function slotLabel(d, path, i) {
+  const n = d.slots || {};
+  if (!path) return n[''] || 'สีหลัก';
+  if (n[path]) return n[path];
+  const segs = path.split('.'), base = n[segs[0]];
+  if (base) return segs.length > 1 ? base + ' ' + (+segs[segs.length - 1] + 1 || segs[segs.length - 1]) : base;
+  if (/^\d+$/.test(segs[0]) && n['']) return n[''] + ' ' + (+segs[0] + 1);
+  return 'สี ' + (i + 1);
+}
+
 function buildModel(item) {
   const ud = item.userData, d = ud.def;
-  const model = d.build(d.pal[ud.variant % d.pal.length], ud.data);
+  const model = d.build(palOf(ud), ud.data);
   model.traverse(o => { if (o.isMesh && o.material !== SURF_MAT && d.flat) o.castShadow = false; });
   item.add(model); ud.model = model;
-  ud.surfaces = []; ud.lights = []; ud.glows = []; ud.ticks = [];
+  ud.surfaces = []; ud.sticks = []; ud.lights = []; ud.glows = []; ud.ticks = [];
   model.traverse(o => {
     if (o.userData.surface) { o.userData.surface.owner = item; ud.surfaces.push(o); }
+    if (o.userData.stick) { o.userData.stick.owner = item; ud.sticks.push(o); }
     if (o.isPointLight) ud.lights.push(o);
     if (o.isMesh && o.material?.userData?.glow) ud.glows.push(o.material);
     if (o.userData.tick) ud.ticks.push(o.userData.tick);
@@ -2747,6 +3611,7 @@ function rebuildModel(item) {
   item.children.forEach(c => { if (c.userData.isItem) reattachToSurface(c, item); });
 }
 function reattachToSurface(child, parent) {
+  if (child.userData.def.place === 'wall') return; // stuck onto a furniture face: keep where it is
   const s = parent.userData.surfaces; if (!s.length) return;
   let best = s[0], bd = 1e9;
   for (const pl of s) { const dz = Math.abs(child.position.y - pl.position.y); if (dz < bd) { bd = dz; best = pl; } }
@@ -2765,16 +3630,28 @@ function serialize() {
   const items = [];
   const walk = (parent, pa) => { for (const c of itemsOf(parent)) { const ud = c.userData; if (ud.dying) continue; items.push({ u: ud.uid, t: ud.type, v: ud.variant, d: Object.keys(ud.data).length ? ud.data : undefined, p: [r3(c.position.x), r3(c.position.y), r3(c.position.z)], r: r3(ud.rotTarget), w: ud.wallId || undefined, pa }); walk(c, ud.uid); } };
   walk(itemsRoot, 0);
-  return { v: 1, bedding: { ...state.bedding }, room: { ...state.room }, items };
+  return { v: 2, bedding: { ...state.bedding }, room: { ...state.room }, items };
+}
+/* layouts saved before the room grew to 28 m² (v1: floor -3..1.8 x -2..2): the front wall moved 1 m forward and the glass door + balcony 0.8 m right */
+function migrate(s) {
+  if (!s || (s.v || 1) >= 2) return s;
+  const items = (s.items || []).map(it => {
+    if (it.pa || !Array.isArray(it.p)) return it;
+    const p = it.p.slice();
+    if (it.w === 'front') p[2] = RZ1;
+    if (it.w !== 'left' && p[0] > 1.8) p[0] += GX - 1.83;
+    return { ...it, p };
+  });
+  return { ...s, v: 2, items };
 }
 function restore(s, intro = false) {
+  s = migrate(s);
   [...itemsOf(itemsRoot)].forEach(removeItem);
   select(null);
   Object.assign(state.bedding, s.bedding || {}); state.room = normRoom(s.room);
   const map = { 0: itemsRoot }; let i = 0;
   for (const it of s.items || []) {
     if (!CAT[it.t]) continue;
-    if (it.t === 'photo' && !images[it.d?.img]) continue;
     const item = createItem(it.t, it.v || 0, it.d || {});
     item.position.fromArray(it.p); item.rotation.y = it.r || 0; item.userData.rotTarget = it.r || 0; item.userData.wallId = it.w || null;
     (map[it.pa] || itemsRoot).add(item); map[it.u] = item;
@@ -2794,47 +3671,61 @@ function snapY(parent, x, z, hint) {
   }
   return best ? best.position.y : 0;
 }
-const WALL_POS = { back: (u, y) => [u, y, -2], left: (u, y) => [-3, y, u], front: (u, y) => [u, y, 2] };
+const WALL_POS = { back: (u, y) => [u, y, RZ0], left: (u, y) => [RX0, y, u], front: (u, y) => [u, y, RZ1] };
 const WALL_YAW = { back: 0, left: PI / 2, front: PI };
 function defaultState() {
+  /* floor: [type, x, z, rotY, variant, kids?, stuck?, data?]  kids sit on the item's surfaces: [type, x, z, rotY, variant, heightHint?, data?]
+     stuck are pinned to the item's faces: [type, [x, y, z], rotY, variant, data?]  walls: [type, wall, u, y, variant, kids?, stuck?, data?] */
+  const P = (art, cap) => ({ art, cap });
   const L = [
-    ['bed', .42, -.94, 0, 0, [['bear', .32, .3, -.5, 0], ['bunny', -.25, .55, .4, 0], ['cat', -.18, .1, .3, 0]]],
-    ['nightstand', 1.38, -1.77, 0, 0, [['mushlamp', -.08, -.03, 0, 0], ['alarm', .12, .06, -.3, 0]]],
+    ['bed', .42, -.94, 0, 0, [['bear', .32, .3, -.5, 0], ['bunny', -.25, .55, .4, 0], ['cat', -.18, .1, .3, 0]], [['polaroid', [-.3, .78, -.936], 0, 0, P(2, 'เพื่อนรัก')]]],
+    ['nightstand', 1.38, -1.77, 0, 0, [['mushlamp', -.1, -.05, 0, 0], ['deskheart', .11, .04, -.25, 0]]],
     ['desk', -.82, -1.71, 0, 0, [['laptop', -.12, .02, .12, 0], ['desklamp', -.4, -.1, .5, 0], ['books', .3, .05, .2, 0], ['pencup', .38, -.17, 0, 0], ['catmug', .1, .18, .4, 0]]],
     ['chair', -.84, -1.14, PI + .12, 0],
-    ['wardrobe', -2.7, .62, PI / 2, 0, [['books', .22, .05, .3, 2]]],
-    ['shelf', -2.82, 1.6, PI / 2, 0, [['bookrow', -.19, .01, 0, 0, 1.12], ['tulips', .2, .01, 0, 0, 1.12], ['books', -.19, .02, .3, 1, .77], ['cactus', .19, .02, 0, 0, .77], ['tissue', -.19, .02, 0, 0, .42], ['towels', .19, .02, 0, 0, .07], ['duck', -.19, .02, .6, 0, .07]]],
-    ['rug', .2, .95, 0, 0],
-    ['cushion', -.25, 1.1, 0, 0],
-    ['lowtable', .42, .8, .15, 0, [['noodle', -.2, .05, 0, 0], ['notebook', .15, 0, -.3, 0], ['snowman', .31, -.15, -.3, 0]]],
-    ['fan', 1.4, .42, -1.25, 0],
-    ['fridge', -.4, 1.72, PI, 0, [['kettle', 0, 0, .6, 0]]],
-    ['monstera', 1.42, 1.6, 0, 0],
-    ['xmastree', 1.36, .98, 0, 0],
-    ['slippers', 1.0, 1.55, PI + .25, 0],
-    ['rack', 2.42, -.35, PI / 2, 0],
-    ['pomplant', 2.66, -1.7, 0, 0],
-    ['pomplant', 2.7, 1.66, 0, 2],
-    ['basket', 2.6, 1.0, 0, 0],
+    ['wardrobe', -2.7, .42, PI / 2, 0, [['books', .22, .05, .3, 2]], [['polaroid', [.24, 1.32, .322], 0, 4, P(3, 'ทริปทะเล')], ['polaroid', [.21, 1.07, .3235], 0, 3, P(5, 'คืนดาวเต็มฟ้า')]]],
+    ['shelf', -2.82, 1.38, PI / 2, 0, [['bookrow', -.19, .01, 0, 0, 1.12], ['bonsai', .19, .01, 0, 0, 1.12], ['books', -.19, .02, .3, 1, .77], ['paintjars', .19, .02, 0, 0, .77], ['brushjar', -.19, .02, 0, 0, .42], ['tissue', .19, .02, 0, 0, .42], ['towels', -.19, .02, 0, 0, .07], ['duck', .19, .02, .6, 0, .07]]],
+    ['fridge', -2.72, 2.08, PI / 2, 0, [['kettle', 0, 0, .6, 0]], [['polaroid', [-.05, .42, .254], 0, 2, P(6, 'น้องเหมียว')]]],
+    ['kitchenrack', -2.78, 2.68, PI / 2, 0, [['microwave', 0, 0, 0, 0, .86], ['cocoa', -.16, 0, 0, 0, .48], ['noodle', .12, .02, 0, 1, .48], ['ricecooker', 0, 0, 0, 0, .12]]],
+    ['rug', .05, .95, 0, 0],
+    ['cushion', -.45, 1.25, 0, 0],
+    ['beanbag', -1.4, 1.15, 0, 0],
+    ['lowtable', .25, .85, .15, 0, [['noodle', -.22, .08, 0, 0], ['notebook', .12, .02, -.3, 0], ['snowman', .32, -.14, -.3, 0], ['deskframe', -.25, -.15, .3, 1]]],
+    ['fan', 1.55, -.4, -1.25, 0],
+    ['fiddle', 2.36, -.75, 0, 0],
+    ['xmastree', 1.7, .7, 0, 0],
+    ['monstera', -.02, 2.7, 0, 0],
+    ['slippers', .95, 2.55, PI + .25, 0],
+    ['easel', 2.05, 2.05, .35, 0],
+    ['artstool', 1.62, 2.55, 0, 0],
+    ['artcart', 2.32, 1.12, -PI / 2, 0, [['mannequin', .13, .02, -.4, 0], ['paintset', -.1, 0, 0, 0]]],
+    ['canvasstack', 2.22, -1.74, 0, 0],
+    ['drawingtable', -1.08, 2.56, PI, 0, [['palette', .62, .1, .4, 0]]],
+    ['rack', 3.22, -.35, PI / 2, 0],
+    ['pomplant', 3.46, -1.7, 0, 0],
+    ['olive', 3.45, -1.05, 0, 0],
+    ['plantstand', 3.3, 1.05, -PI / 2, 0],
+    ['tallcactus', 3.48, 2.05, 0, 0],
+    ['pomplant', 3.5, 2.7, 0, 2],
     ['bucket', -1.95, -.62, 0, 0],
   ];
   const W = [
-    ['schedule', 'back', -.82, 1.5, 0], ['fairy', 'back', -.82, 2.12, 0], ['wallshelf', 'back', 2.42, 1.3, 0, [['cactus', -.18, 0, 0, 1], ['tulips', .14, -.01, 0, 0]]],
-    ['aircon', 'left', .62, 2.32, 0], ['polaroids', 'left', 1.6, 1.85, 0], ['wallclock', 'back', 1.57, 1.8, 0], ['stockings', 'back', 1.58, 1.3, 0],
-    ['posterSun', 'front', -1.6, 1.5, 0], ['bunting', 'front', -.8, 2.25, 0], ['calendar', 'front', -.55, 1.45, 0]
+    ['schedule', 'back', -.82, 1.5, 0], ['fairy', 'back', -.82, 2.12, 0], ['wallclock', 'back', 1.55, 1.86, 0],
+    ['wallshelf', 'back', 1.42, 1.32, 0, [['pothos', -.18, 0, 0, 0], ['cactus', .16, 0, 0, 1]]],
+    ['wallrack', 'back', 2.1, 1.86, 0], ['wallplanter', 'back', 3.2, 1.45, 0],
+    ['aircon', 'left', .42, 2.32, 0], ['corkboard', 'left', 1.38, 1.76, 0, null, [['polaroid', [-.19, .03, .036], 0, 1, P(0, 'บ้านเกิด')], ['polaroid', [.2, -.05, .0365], 0, 5, P(4)]]],
+    ['canvaswall', 'left', 2.4, 1.7, 1],
+    ['posterSun', 'front', -1.6, 1.5, 0], ['bunting', 'front', -.8, 2.25, 0], ['calendar', 'front', -.55, 1.45, 0], ['photoGallery', 'front', 2.0, 1.55, 0]
   ];
   const items = []; let u = 1;
   const tmp = {};
-  for (const [t, x, z, r, v, kids] of L) {
-    const id = u++; items.push({ u: id, t, v, p: [x, 0, z], r, pa: 0 });
-    if (kids) { const probe = tmp[t] ||= createItem(t, v); for (const [ct, cx, cz, cr, cv, hint] of kids) items.push({ u: u++, t: ct, v: cv, p: [cx, snapY(probe, cx, cz, hint), cz], r: cr, pa: id }); }
-  }
-  for (const [t, wall, uu, y, v, kids] of W) {
-    const id = u++; items.push({ u: id, t, v, p: WALL_POS[wall](uu, y), r: WALL_YAW[wall], w: wall, pa: 0 });
-    if (kids) { const probe = tmp[t] ||= createItem(t, v); for (const [ct, cx, cz, cr, cv] of kids) items.push({ u: u++, t: ct, v: cv, p: [cx, snapY(probe, cx, cz + .1), cz + .1], r: cr, pa: id }); }
-  }
+  const addKids = (id, t, v, kids, stuck, dz = 0) => {
+    if (kids) { const probe = tmp[t + v] ||= createItem(t, v); for (const [ct, cx, cz, cr, cv, hint, cd] of kids) items.push({ u: u++, t: ct, v: cv, d: cd, p: [cx, snapY(probe, cx, cz + dz, hint), cz + dz], r: cr, pa: id }); }
+    if (stuck) for (const [ct, p, cr, cv, cd] of stuck) items.push({ u: u++, t: ct, v: cv, d: cd, p, r: cr, pa: id });
+  };
+  for (const [t, x, z, r, v, kids, stuck, d] of L) { const id = u++; items.push({ u: id, t, v, d, p: [x, 0, z], r, pa: 0 }); addKids(id, t, v, kids, stuck); }
+  for (const [t, wall, uu, y, v, kids, stuck, d] of W) { const id = u++; items.push({ u: id, t, v, d, p: WALL_POS[wall](uu, y), r: WALL_YAW[wall], w: wall, pa: 0 }); addKids(id, t, v, kids, stuck, .1); }
   Object.values(tmp).forEach(o => ITEMS.delete(o));
-  return { v: 1, bedding: { sheet: 'dots', blanket: 'strawberry', pillow: 'gingham' }, room: { ...DEFAULT_ROOM }, items };
+  return { v: 2, bedding: { sheet: 'dots', blanket: 'strawberry', pillow: 'gingham' }, room: { ...DEFAULT_ROOM }, items };
 }
 
 /* ---- bedding / room appearance ---- */
@@ -2870,7 +3761,7 @@ function applyRoom() {
 
 /* ================= camera ================= */
 let orbit;
-const TARGET0 = new THREE.Vector3(-.1, .55, 0);
+const TARGET0 = new THREE.Vector3(RCX - .1, .55, RCZ);
 const VIEW0 = { az: .6, pol: .99 };
 let fitDist = 14;
 function layoutRect() {
@@ -2888,7 +3779,7 @@ function applyViewport(keepZoom = true) {
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const eff = Math.min(tanV * r.h / ch, tanV * camera.aspect * r.w / cw);
   const prev = fitDist;
-  fitDist = (r.w < 520 ? 3.9 : 3.55) / Math.sin(Math.atan(eff));
+  fitDist = (r.w < 520 ? 4.5 : 4.1) / Math.sin(Math.atan(eff));
   if (orbit) {
     orbit.minDistance = fitDist * .38; orbit.maxDistance = fitDist * 1.45;
     if (keepZoom && prev) { const d = camera.position.distanceTo(orbit.target) * fitDist / prev; setCamDist(d); }
@@ -2939,10 +3830,12 @@ let selected = null;
 function select(it) {
   if (selected === it) return;
   selected = it;
+  if (editItem && editItem !== it) { if (it) openItemEditor(it, true); else closeItemEditor(); }
   if (it) {
     const d = it.userData.def;
     itemBar.setAttribute('aria-label', d.name);
-    itemBar.querySelector('[data-act=color]').hidden = d.pal.length < 2;
+    itemBar.querySelector('[data-act=color]').hidden = !hasColors(d);
+    itemBar.querySelector('[data-act=photo]').hidden = !d.photo;
     itemBar.querySelector('[data-act=rotate]').hidden = d.place === 'wall';
     itemBar.hidden = false; itemBar.classList.remove('ghost');
     if (!it.userData.anim) it.userData.anim = { kind: 'bump', t: 0 };
@@ -2959,9 +3852,9 @@ function updateRing(t) {
   ring.visible = true;
   selected.getWorldPosition(_v);
   if (ud.def.place === 'wall') {
-    const w = WALLS[ud.wallId]; const c = ud.bb.getCenter(new THREE.Vector3()); selected.localToWorld(c);
-    ring.position.copy(c).addScaledVector(w.normal, -.012);
-    ring.rotation.set(0, w.yaw, t * .5); const k = Math.max(s.x, s.y) * 1.12 + .12; ring.scale.set(k, k, 1);
+    const c = ud.bb.getCenter(new THREE.Vector3()); selected.localToWorld(c); selected.getWorldQuaternion(_q);
+    ring.position.copy(c).addScaledVector(new THREE.Vector3(0, 0, 1).applyQuaternion(_q), .012);
+    ring.quaternion.copy(_q); ring.rotateZ(t * .5); const k = Math.max(s.x, s.y) * 1.12 + .12; ring.scale.set(k, k, 1);
   } else {
     ring.position.set(_v.x, _v.y + .012 + ud.lift * .01, _v.z);
     ring.rotation.set(-PI / 2, 0, t * .5); const k = Math.max(s.x, s.z) * 1.15 + .14; ring.scale.set(k, k, 1);
@@ -2988,10 +3881,14 @@ function extents(item) {
 function setParent(item, p) { if (item.parent !== p) { p.attach(item); item.userData.rotTarget = item.rotation.y; } }
 let drag = null;
 function dragTargets(item) {
-  const d = item.userData.def;
-  if (d.place === 'wall') return Object.values(WALLS).filter(w => w.plane && w.t < .35).map(w => w.plane);
+  const d = item.userData.def, others = [...ITEMS].filter(it => it !== item && !isDesc(it, item) && !it.userData.dying && it.parent && visibleChain(it));
+  if (d.place === 'wall') {
+    const list = Object.values(WALLS).filter(w => w.plane && w.t < .35).map(w => w.plane);
+    if (d.stick) for (const it of others) list.push(...it.userData.sticks);
+    return list;
+  }
   const list = [...FLOOR_PLANES];
-  if (d.place === 'surface') for (const it of ITEMS) { if (it === item || isDesc(it, item) || it.userData.dying || !it.parent || !visibleChain(it)) continue; list.push(...it.userData.surfaces); }
+  if (d.place === 'surface') for (const it of others) list.push(...it.userData.surfaces);
   return list;
 }
 function startDrag(item) { drag = { item, list: dragTargets(item), moved: false }; itemBar.classList.add('ghost'); canvas.style.cursor = 'grabbing'; }
@@ -3003,7 +3900,7 @@ function dragMove() {
     const f = o.userData.floor; setParent(item, itemsRoot);
     const [ex, ez] = extents(item);
     const x = f.x1 - f.x0 > 2 * ex ? clamp(h.point.x, f.x0 + ex, f.x1 - ex) : (f.x0 + f.x1) / 2;
-    const z = f.z1 - f.z0 > 2 * ez ? clamp(h.point.z, f.z0 + ez, f.z1 - ez) : 0;
+    const z = f.z1 - f.z0 > 2 * ez ? clamp(h.point.z, f.z0 + ez, f.z1 - ez) : (f.z0 + f.z1) / 2;
     item.position.set(x, 0, z); ud.wallId = null;
   } else if (o.userData.wallId) {
     const w = WALLS[o.userData.wallId]; setParent(item, itemsRoot);
@@ -3011,6 +3908,12 @@ function dragMove() {
     lp.x = clamp(lp.x, -half - b.min.x + .02, half - b.max.x - .02);
     lp.y = clamp(lp.y, -H / 2 + .25 - b.min.y, H / 2 - .03 - b.max.y); lp.z = 0;
     item.position.copy(o.localToWorld(lp)); item.rotation.y = ud.rotTarget = w.yaw; ud.wallId = w.id;
+  } else if (o.userData.stick) {
+    const s = o.userData.stick, owner = s.owner, lp = o.worldToLocal(h.point.clone()), b = ud.bb;
+    lp.x = b.max.x - b.min.x >= s.w ? 0 : clamp(lp.x, -s.w / 2 - b.min.x, s.w / 2 - b.max.x);
+    lp.y = b.max.y - b.min.y >= s.h ? 0 : clamp(lp.y, -s.h / 2 - b.min.y, s.h / 2 - b.max.y); lp.z = .002;
+    const wp = o.localToWorld(lp); setParent(item, owner); item.position.copy(owner.worldToLocal(wp));
+    item.rotation.y = ud.rotTarget = o.rotation.y; ud.wallId = null;
   } else if (o.userData.surface) {
     const s = o.userData.surface, owner = s.owner, lp = o.worldToLocal(h.point.clone());
     const rad = Math.min(Math.max(ud.size.x, ud.size.z) / 2 * .8, Math.min(s.w, s.d) / 2);
@@ -3026,10 +3929,10 @@ function endDrag() {
 
 /* ---- spawning ---- */
 function radiusOf(it) { const s = it.userData.size; return Math.max(s.x, s.z) / 2 * .8; }
-const SURF_PRIORITY = ['desk', 'nightstand', 'lowtable', 'shelf', 'wallshelf', 'fridge', 'washer', 'wardrobe', 'bed'];
-function surfaceCandidates() {
+const SURF_PRIORITY = ['desk', 'nightstand', 'lowtable', 'shelf', 'wallshelf', 'kitchenrack', 'artcart', 'drawingtable', 'fridge', 'washer', 'wardrobe', 'bed'];
+function surfaceCandidates(prefer) {
   const list = [];
-  for (const it of ITEMS) { if (!it.parent || it.userData.dying || !visibleChain(it) || !it.userData.surfaces.length) continue; const pri = SURF_PRIORITY.indexOf(it.userData.type); for (const pl of it.userData.surfaces) list.push([pri < 0 ? 50 : pri, -pl.position.y, pl]); }
+  for (const it of ITEMS) { if (!it.parent || it.userData.dying || !visibleChain(it) || !it.userData.surfaces.length) continue; const pf = prefer ? prefer.indexOf(it.userData.type) : -1, sp = SURF_PRIORITY.indexOf(it.userData.type), pri = pf >= 0 ? pf - 100 : sp < 0 ? 50 : sp; for (const pl of it.userData.surfaces) list.push([pri, -pl.position.y, pl]); }
   return list.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(a => a[2]);
 }
 function freeOnSurface(pl, item) {
@@ -3050,15 +3953,15 @@ function freeOnFloor(item, start) {
     const n = ring_ ? ring_ * 8 : 1;
     for (let i = 0; i < n; i++) {
       const a = i / n * TAU, x = start.x + Math.cos(a) * ring_ * .16, z = start.z + Math.sin(a) * ring_ * .16;
-      if (x - ex < -3 || x + ex > 1.8 || z - ez < -2 || z + ez > 2) continue;
+      if (x - ex < RX0 || x + ex > RX1 || z - ez < RZ0 || z + ez > RZ1) continue;
       if (x - ex < -1.34 && z - ez < -.14) continue;
       if (others.every(k => Math.hypot(k.position.x - x, k.position.z - z) > radiusOf(k) * .85 + r)) return [x, 0, z];
     }
   }
-  return [clamp(start.x, -2.4, 1.2), 0, clamp(start.z, -1.4, 1.4)];
+  return [clamp(start.x, RX0 + .6, RX1 - .6), 0, clamp(start.z, RZ0 + .6, RZ1 - .6)];
 }
 function wallU(w, p) { return w.plane.worldToLocal(p.clone()); }
-const WALL_BLOCK = { back: [[-.62, 1.46, .7, 2.5], [-3.2, -1.4, -1, 9], [1.72, 1.96, -1, 9]], left: [[-2.2, -.2, -1, 9]], front: [[.36, 1.54, -1, 2.25], [1.72, 1.96, -1, 9]] };
+const WALL_BLOCK = { back: [[-.62, 1.46, .7, 2.5], [-3.2, -1.4, -1, 9], [GX - .11, GX + .13, -1, 9]], left: [[-2.2, -.2, -1, 9]], front: [[.36, 1.54, -1, 2.25], [GX - .11, GX + .13, -1, 9]] };
 const WALL_YS = [1.55, 1.45, 1.65, 1.35, 1.75, 1.25, 1.85, 1.15, 1.95, 1.05, 2.05];
 const ov = (a0, a1, b0, b1) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
 function freeOnWall(item, prefer) {
@@ -3073,7 +3976,7 @@ function freeOnWall(item, prefer) {
     for (const k of itemsOf(itemsRoot)) {
       if (k === item || k.userData.wallId || k.userData.def.flat || k.userData.dying) continue;
       _b.setFromObject(k.userData.model);
-      const dist = w.id === 'left' ? _b.min.x + 3 : w.id === 'back' ? _b.min.z + 2 : 2 - _b.max.z;
+      const dist = w.id === 'left' ? _b.min.x - RX0 : w.id === 'back' ? _b.min.z - RZ0 : RZ1 - _b.max.z;
       if (dist < .45) furn.push(w.id === 'left' ? [_b.min.z, _b.max.z, _b.max.y] : [_b.min.x, _b.max.x, _b.max.y]);
     }
     const c0 = w.id === 'back' ? -.2 : 0, us = [];
@@ -3100,12 +4003,12 @@ function spawn(type, data = {}, variant = 0) {
     const res = freeOnWall(item) || [WALLS.back, new THREE.Vector3(0, 1.5, -2)];
     itemsRoot.add(item); item.position.copy(res[1]); item.rotation.y = item.userData.rotTarget = res[0].yaw; item.userData.wallId = res[0].id; placed = true;
   } else {
-    if (d.place === 'surface') for (const pl of surfaceCandidates()) { const p = freeOnSurface(pl, item); if (p) { pl.userData.surface.owner.add(item); item.position.set(...p); placed = true; break; } }
+    if (d.place === 'surface') for (const pl of surfaceCandidates(d.prefer)) { const p = freeOnSurface(pl, item); if (p) { pl.userData.surface.owner.add(item); item.position.set(...p); placed = true; break; } }
     if (!placed) {
       itemsRoot.add(item);
       const az = Math.atan2(camera.position.x - orbit.target.x, camera.position.z - orbit.target.z);
       item.rotation.y = item.userData.rotTarget = Math.round(az / (PI / 2)) * (PI / 2);
-      const st = new THREE.Vector3(clamp(orbit.target.x + .4, -2.2, 1.2), 0, clamp(orbit.target.z + .6, -1.2, 1.4));
+      const st = new THREE.Vector3(clamp(orbit.target.x + .4, RX0 + .8, RX1 - .6), 0, clamp(orbit.target.z + .6, RZ0 + .8, RZ1 - .6));
       item.position.set(...freeOnFloor(item, st));
     }
   }
@@ -3115,7 +4018,7 @@ function finishSpawn(item) {
   applyNightVals();
   item.scale.setScalar(.001); item.userData.anim = { kind: 'in', t: 0 };
   item.updateMatrixWorld(true);
-  select(item); sfx('pop'); commit();
+  select(item); sfx('pop'); commit(); hintPhoto(item);
   requestAnimationFrame(() => { const [x, y] = screenOf(item); burst(x, y); });
 }
 function duplicate(item) {
@@ -3123,8 +4026,13 @@ function duplicate(item) {
   copy.userData.rotTarget = copy.rotation.y = ud.rotTarget;
   const clone = (src, dst) => itemsOf(src).forEach(k => { const c = createItem(k.userData.type, k.userData.variant, { ...k.userData.data }); c.position.copy(k.position); c.rotation.y = c.userData.rotTarget = k.userData.rotTarget; dst.add(c); clone(k, c); });
   clone(item, copy);
-  if (ud.def.place === 'wall') {
-    const w = WALLS[ud.wallId]; const res = freeOnWall(copy, w) || [w, item.position.clone()];
+  if (ud.def.place === 'wall' && !ud.wallId && item.parent && item.parent !== itemsRoot) {
+    // stuck on a furniture face: put the copy next to it on the same face, a hair in front
+    const ry = ud.rotTarget, owner = item.parent; owner.add(copy);
+    copy.position.copy(item.position).add(new THREE.Vector3(Math.cos(ry) * .07 + Math.sin(ry) * .0015, -.05, -Math.sin(ry) * .07 + Math.cos(ry) * .0015));
+    copy.rotation.y = copy.userData.rotTarget = ry;
+  } else if (ud.def.place === 'wall') {
+    const w = WALLS[ud.wallId] || WALLS.back; const res = freeOnWall(copy, w) || [w, item.position.clone()];
     itemsRoot.add(copy); copy.position.copy(res[1]); copy.rotation.y = copy.userData.rotTarget = res[0].yaw; copy.userData.wallId = res[0].id;
   } else if (item.parent !== itemsRoot) {
     const owner = item.parent; let done = false;
@@ -3137,7 +4045,8 @@ function act(a) {
   const it = selected; if (!it) return;
   const ud = it.userData;
   if (a === 'rotate') { ud.rotTarget += PI / 4; sfx('tick'); commit(); }
-  else if (a === 'color') { ud.variant = (ud.variant + 1) % ud.def.pal.length; rebuildModel(it); applyNightVals(); ud.anim = { kind: 'bump', t: 0 }; sfx('pop'); commit(); }
+  else if (a === 'color') { if (editItem === it) { sfx('tab'); closeItemEditor(); } else openItemEditor(it); }
+  else if (a === 'photo') { if (ud.def.photo) askUpload({ kind: 'item', item: it }); }
   else if (a === 'dup') duplicate(it);
   else if (a === 'del') { ud.dying = true; ud.anim = { kind: 'out', t: 0 }; select(null); sfx('del'); commit(); }
   invalidate();
@@ -3217,7 +4126,7 @@ function updateItems(dt, t) {
 }
 function clampTarget() {
   const t = orbit.target, b = t.clone();
-  t.x = clamp(t.x, -2.6, 2.6); t.z = clamp(t.z, -1.8, 1.8); t.y = clamp(t.y, .1, 1.6);
+  t.x = clamp(t.x, RX0 + .4, RAILX - .4); t.z = clamp(t.z, RZ0 + .2, RZ1 - .2); t.y = clamp(t.y, .1, 1.6);
   if (!t.equals(b)) camera.position.add(t.clone().sub(b));
 }
 const clock = new THREE.Clock(); let elapsed = 0;
@@ -3400,8 +4309,9 @@ fileInput.addEventListener('change', async () => {
     persistImages();
     if (uploadTarget.kind === 'bedding') { state.bedding[uploadTarget.part] = 'img:' + id; applyBedding(); sfx('pop'); commit(); }
     else if (uploadTarget.kind === 'curtain') { state.room.curtain = 'img:' + id; applyRoom(); sfx('pop'); commit(); }
-    else spawn('photo', { img: id });
-    renderTab(curTab, true);
+    else if (uploadTarget.kind === 'item') { setItemData(uploadTarget.item, { img: id, art: undefined }); if (editItem) { renderItemEditor(true); return; } }
+    else spawn(uploadTarget.type || 'photo', { img: id });
+    if (editItem) renderItemEditor(true); else renderTab(curTab, true);
   } catch { toast('เปิดรูปนี้ไม่ได้'); }
 });
 
@@ -3410,6 +4320,7 @@ const TABS = [
   { id: 'bedding', label: 'ที่นอน', icon: '<path d="M5 25V8"/><path d="M27 25v-7"/><path d="M5 18h22v5H5z" fill="#ffc9d8"/><rect x="8" y="12.5" width="8" height="5.5" rx="2.75" fill="#fff"/>' },
   { id: 'furniture', label: 'เฟอร์นิเจอร์', icon: '<rect x="7" y="5" width="18" height="21" rx="3.5" fill="#bdebd6"/><path d="M16 5v21"/><circle cx="13.4" cy="16" r="1" fill="#4a3853" stroke="none"/><circle cx="18.6" cy="16" r="1" fill="#4a3853" stroke="none"/><path d="M9.5 26v2.5M22.5 26v2.5"/>' },
   { id: 'study', label: 'โต๊ะเรียน', icon: '<path d="M4.5 9.5c3.5-1.6 7.5-1.6 11.5 1v15c-4-2.6-8-2.6-11.5-1z" fill="#cfe7ff"/><path d="M27.5 9.5c-3.5-1.6-7.5-1.6-11.5 1v15c4-2.6 8-2.6 11.5-1z" fill="#fff"/>' },
+  { id: 'art', label: 'ศิลปะ', icon: '<path d="M16 4.5C9.4 4.5 4.5 9.2 4.5 15.4 4.5 21.6 9.7 27 16 27c1.7 0 2.6-1 2.6-2.4 0-1.6-1.3-2-1.3-3.3 0-1.4 1-2.3 2.5-2.3h2.6c3.3 0 5.6-2.4 5.6-5.6C28 8.7 22.6 4.5 16 4.5z" fill="#ffe4c4"/><circle cx="10.5" cy="15" r="2" fill="#ff8fb1" stroke="none"/><circle cx="13.2" cy="9.6" r="2" fill="#ffd25c" stroke="none"/><circle cx="19.4" cy="9.4" r="2" fill="#7fd3b0" stroke="none"/><circle cx="23" cy="13.6" r="1.8" fill="#7cc0f5" stroke="none"/><circle cx="11.6" cy="21" r="1.9" fill="#fff"/>' },
   { id: 'decor', label: 'ของแต่ง', icon: '<path d="M11 20h10l-1.4 7h-7.2z" fill="#ffe08a"/><path d="M16 20v-7"/><path d="M16 17c-2.5-.3-4-1.8-4.3-4"/><path d="M11.5 6.5l2.2 2.2L16 5.5l2.3 3.2 2.2-2.2v3.3a4.5 4.5 0 01-9 0z" fill="#ffb3c8"/>' },
   { id: 'essentials', label: 'ของใช้', icon: '<circle cx="16" cy="13" r="8.5" fill="#d9ceff"/><path d="M16 13c-.5-3 .5-5 2.5-5.3M16 13c2.8 1 3.8 2.8 3 4.7M16 13c-2.3 2-4.4 2.1-5.6.6"/><circle cx="16" cy="13" r="1.4" fill="#4a3853" stroke="none"/><path d="M16 21.5V26M11 27h10"/>' },
   { id: 'xmas', label: 'คริสต์มาส', icon: '<path d="M16 6.5l4.5 6.5h-2.5l5 7h-3l4.5 6H7.5l4.5-6h-3l5-7H11.5z" fill="#a6e6cb"/><path d="M16 26v3"/><path d="M16 1.8l1 2.1 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="#ffe08a" stroke-width="1.3"/><circle cx="13.5" cy="17" r="1.2" fill="#ff8fb1" stroke="none"/><circle cx="18.5" cy="21.5" r="1.2" fill="#a7d8ff" stroke="none"/><circle cx="17.5" cy="13.5" r="1.1" fill="#ffe08a" stroke="none"/>' },
@@ -3428,7 +4339,8 @@ function buildTabs() {
     b.innerHTML = svgWrap(t.icon);
     b.addEventListener('click', () => {
       if (swiped) return;
-      if (panel.classList.contains('collapsed')) { setCollapsed(false); if (curTab !== t.id) renderTab(t.id); return; }
+      if (panel.classList.contains('collapsed')) { setCollapsed(false); if (curTab !== t.id || editItem) renderTab(t.id); return; }
+      if (editItem) { sfx('tab'); renderTab(t.id); return; }
       if (curTab === t.id) { if (isPhone()) setCollapsed(true); return; }
       sfx('tab'); renderTab(t.id);
     });
@@ -3439,9 +4351,11 @@ function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.
 function tile(name, thumbHTML, cls = '') { const b = el('button', 'tile ' + cls); b.innerHTML = `<span class="thumb">${thumbHTML}</span>`; b.title = name; b.setAttribute('aria-label', name); return b; }
 function renderTab(id, keepScroll) {
   if (!TABS.some(t => t.id === id)) id = 'bedding';
+  if (editItem) keepScroll = false;
+  editItem = null; clearTimeout(edLiveT); edLiveT = 0;
   const st = body.scrollTop; curTab = id; store.set('sitis.tab', id);
   tabsEl.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
-  body.innerHTML = ''; body.setAttribute('aria-labelledby', 'tab-' + id);
+  body.innerHTML = ''; body.removeAttribute('aria-label'); body.setAttribute('aria-labelledby', 'tab-' + id);
   if (id === 'bedding') renderBedding(); else if (id === 'room') renderRoomTab(); else renderItems(id);
   body.scrollTop = keepScroll ? st : 0;
 }
@@ -3521,7 +4435,7 @@ function catEnd(e) {
   const it = c.item;
   if (it && it.parent && it.visible && e && e.type === 'pointerup' && !overPanel(e.clientX, e.clientY)) {
     if (!it.userData.anim) it.userData.anim = { kind: 'bump', t: 0 };
-    select(it); sfx('drop'); commit(); requestAnimationFrame(() => { const [x, y] = screenOf(it); burst(x, y); });
+    select(it); sfx('drop'); commit(); hintPhoto(it); requestAnimationFrame(() => { const [x, y] = screenOf(it); burst(x, y); });
   } else if (it) { removeItem(it); }
   else if (e && e.type === 'pointerup' && (e.clientX - c.x) ** 2 + (e.clientY - c.y) ** 2 < 150) spawn(c.type);
   invalidate();
@@ -3552,7 +4466,10 @@ function renderItems(cat) {
   for (const [sec, label, icon] of groups) {
     if (label) { const d = el('div', 'grp', svgWrap(icon)); d.id = 'grp-' + sec; d.setAttribute('aria-label', label); body.appendChild(d); }
     const grid = el('div', 'grid');
-    if (sec === 'wall') { const up = tile('ใส่รูปของฉัน', UPLOAD_ICON, 'upload'); up.addEventListener('click', () => askUpload({ kind: 'photo' })); grid.appendChild(up); }
+    if (sec === 'photos') {
+      const up = tile('ใส่รูปของฉันในกรอบ', UPLOAD_ICON, 'upload'); up.addEventListener('click', () => askUpload({ kind: 'photo' })); grid.appendChild(up);
+      const upP = tile('ทำโพลารอยด์จากรูปของฉัน', '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6.5" width="17" height="21" rx="2.5" transform="rotate(-6 12.5 17)"/><path d="M7.5 10h10v10h-10z" transform="rotate(-6 12.5 17)"/><path d="M26 3.5v7M22.5 7h7"/></svg>', 'upload'); upP.addEventListener('click', () => askUpload({ kind: 'photo', type: 'polaroid' })); grid.appendChild(upP);
+    }
     for (const type of CAT_ORDER[cat]) if (!sec || CAT[type].sec === sec) grid.appendChild(itemTile(type));
     body.appendChild(grid);
   }
@@ -3577,7 +4494,7 @@ function segmented(opts, cur, onPick) {
 }
 function hex2hsv(hex) { const [r, g, b] = hex2rgb(hex).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0; if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; } return [h, mx ? d / mx : 0, mx]; }
 function hsv2hex(h, s, v) { const f = n => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); }; return '#' + [f(5), f(3), f(1)].map(x => Math.round(x * 255).toString(16).padStart(2, '0')).join(''); }
-function colorPicker(hex, onInput, onCommit) {
+function colorPicker(hex, onInput, onCommit, onDone = () => { pickerOpen = false; sfx('tick'); renderTab('room', true); }) {
   let [h, s, v] = hex2hsv(hex);
   const w = el('div', 'cpick');
   w.innerHTML = '<div class="sv" role="slider" tabindex="0" aria-label="ความสดและความสว่างของสี"><span class="knob"></span></div><input class="hue" type="range" min="0" max="360" step="1" aria-label="เฉดสี"><div class="cp-row"><span class="cp-prev"></span><input class="cp-hex" maxlength="7" spellcheck="false" autocomplete="off" inputmode="text" aria-label="รหัสสี"><button class="icon-btn cp-done" aria-label="เสร็จแล้ว" title="เสร็จแล้ว"><svg viewBox="0 0 24 24" fill="none" stroke="#e9598a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4 4 9-9.5"/></svg></button></div>';
@@ -3597,7 +4514,7 @@ function colorPicker(hex, onInput, onCommit) {
   hx.addEventListener('input', () => { let t = hx.value.trim().toLowerCase(); if (t[0] !== '#') t = '#' + t; if (isHex(t)) { [h, s, v] = hex2hsv(t); paint(true); onInput(t); } });
   hx.addEventListener('change', () => { paint(); onCommit(cur()); });
   hx.addEventListener('keydown', e => { if (e.key === 'Enter') hx.blur(); });
-  w.querySelector('.cp-done').addEventListener('click', () => { pickerOpen = false; sfx('tick'); renderTab('room', true); });
+  w.querySelector('.cp-done').addEventListener('click', onDone);
   return w;
 }
 const PLUS = '<i><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="#4a3853" stroke-width="2.2" stroke-linecap="round"/></svg></i>';
@@ -3638,7 +4555,7 @@ function surfaceEditor(kind) {
   }
   body.appendChild(grid2);
 }
-const DOOR_T = new THREE.Vector3(1.1, 1.05, 1.55);
+const DOOR_T = new THREE.Vector3(1.1, 1.05, RZ1 - .45);
 function focusDoor() { camTween = { t: 0, dur: .9, fromP: camera.position.clone(), fromT: orbit.target.clone(), toP: camFromSph(PI - .42, 1.1, fitDist * .62, DOOR_T), toT: DOOR_T.clone() }; }
 function openDoorEditor() { roomPart = 'door'; pickerOpen = false; setCollapsed(false); sfx('tab'); renderTab('room'); focusDoor(); }
 function renderRoomTab() {
@@ -3665,6 +4582,125 @@ const ROOM_PARTS = [
   ['floor', 'พื้น', '<path d="M3 25L9 11h14l6 14z" fill="#f3d7b8"/><path d="M12.5 11L10 25M16 11v14M19.5 11l2.5 14"/>'],
   ['door', 'ประตู', '<path d="M9 28V10a7 7 0 0114 0v18z" fill="#bfe8d6"/><path d="M5 28h22"/><circle cx="12.5" cy="18" r="1.3" fill="#ffe08a"/>'],
   ['curtain', 'ผ้าม่าน', '<path d="M4 5h24"/><path d="M6.5 5c0 7 1.5 13 5 21h-5zM25.5 5c0 7-1.5 13-5 21h5z" fill="#a7d8ff"/>']];
+/* ---- item editor (opened from the palette button on a selected item): own photo, caption, ready-made looks, free colour for every part ---- */
+const ITEM_COLORS = ['#ffffff', '#fffaf2', '#ffe3eb', '#ffb9cb', '#ff90ae', '#e9598a', '#ff6f86', '#ffcaa9', '#ffb48f', '#fff1c9', '#ffe592', '#ffd25c', '#dff6ec', '#b0e9d0', '#7fd4b0', '#5cb874', '#e2f1ff', '#b2dfff', '#80c4f4', '#6a73a8', '#eee8ff', '#d6c8ff', '#ad98f2', '#f5dfc6', '#ebc7a0', '#c99572', '#8a6a58', '#dcd8e3', '#9a90a3', '#4a3853'];
+const CLOSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+const ED_ICONS = {
+  photo: '<rect x="4.5" y="7" width="23" height="18" rx="3.5" fill="#dff3ff"/><circle cx="12" cy="13" r="2.4" fill="#ffd25c" stroke="none"/><path d="M6.5 23l6-5.5 4 3.2 4.2-4.2 5 4.5"/>',
+  looks: '<rect x="4.5" y="5.5" width="10" height="10" rx="3" fill="#ffc9d8"/><rect x="17.5" y="5.5" width="10" height="10" rx="3" fill="#a6e6cb"/><rect x="4.5" y="17.5" width="10" height="10" rx="3" fill="#a7d8ff"/><rect x="17.5" y="17.5" width="10" height="10" rx="3" fill="#ffe08a"/>',
+  paint: '<path d="M16 4.5a11.5 11.5 0 100 23c1.6 0 2.4-1 2.4-2.3 0-1.5-1.2-2-1.2-3.2 0-1.4 1-2.2 2.4-2.2h2.4a5.5 5.5 0 005.5-5.5C27.5 8.7 22.4 4.5 16 4.5z" fill="#fff"/><circle cx="10.5" cy="14.5" r="2" fill="#ff8fb1" stroke="none"/><circle cx="14.5" cy="9.6" r="2" fill="#ffd25c" stroke="none"/><circle cx="20.6" cy="10.6" r="2" fill="#7fd3b0" stroke="none"/>',
+  text: '<path d="M7 8.5h18M16 8.5v16M11.5 24.5h9"/>'
+};
+let editItem = null, editSlot = 0, editPicker = false, edLiveT = 0, capT = 0;
+const hasColors = d => d.pal.length > 1 || palSlots(d.pal[0]).length > 0;
+function openItemEditor(it, keep) {
+  if (!it) return;
+  if (editItem !== it) { editSlot = 0; editPicker = false; }
+  editItem = it;
+  if (!keep) { setCollapsed(false); sfx('tab'); }
+  renderItemEditor(false);
+}
+function closeItemEditor() { if (!editItem) return; editItem = null; renderTab(curTab); }
+function refreshItem(it) { if (!it.parent || it.userData.dying) return; rebuildModel(it); applyNightVals(); invalidate(); }
+function setItemData(it, patch, quiet) {
+  if (!it || !it.parent || it.userData.dying) return;
+  const ud = it.userData, nd = { ...ud.data, ...patch };
+  for (const k of Object.keys(nd)) if (nd[k] === undefined) delete nd[k];
+  ud.data = nd; refreshItem(it); commit();
+  if (!quiet) { ud.anim = { kind: 'bump', t: 0 }; sfx('pop'); if (editItem === it) renderItemEditor(true); }
+}
+function setItemColor(it, path, c, final) {
+  if (!it.parent || it.userData.dying) return;
+  const ud = it.userData, base = palGet(basePal(ud), path), pc = { ...(ud.data.pc || {}) };
+  c = c.toLowerCase();
+  if (c === base) delete pc[path]; else pc[path] = c;
+  const nd = { ...ud.data, pc }; if (!Object.keys(pc).length) delete nd.pc; ud.data = nd;
+  const dot = body.querySelector('.slot.on i'); if (dot) dot.style.background = c;
+  if (final) { clearTimeout(edLiveT); edLiveT = 0; refreshItem(it); ud.anim = { kind: 'bump', t: 0 }; commit(); }
+  else if (!edLiveT) edLiveT = setTimeout(() => { edLiveT = 0; refreshItem(it); }, 110);
+}
+function edGroup(icon, label) { const g = el('div', 'grp ed-grp', svgWrap(icon) + `<span>${label}</span>`); return g; }
+const sampleThumbs = {};
+function sampleThumb(i) {
+  if (!sampleThumbs[i]) { const s = sampleCanvas(i), c = cvs(132), x = ctxOf(c), k = Math.max(132 / s.width, 132 / s.height); x.drawImage(s, (132 - s.width * k) / 2, (132 - s.height * k) / 2, s.width * k, s.height * k); sampleThumbs[i] = c.toDataURL(); }
+  return sampleThumbs[i];
+}
+function renderItemEditor(keepScroll) {
+  const it = editItem; if (!it) return;
+  if (!it.parent || it.userData.dying) { closeItemEditor(); return; }
+  const ud = it.userData, d = ud.def, st = body.scrollTop;
+  tabsEl.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', 'false'));
+  body.innerHTML = ''; body.removeAttribute('aria-labelledby'); body.setAttribute('aria-label', 'แต่ง' + d.name);
+  const head = el('div', 'ed-head'), th = el('span', 'ed-th');
+  requestThumb(ud.type, url => { th.innerHTML = `<img alt="" src="${url}">`; });
+  const x = el('button', 'icon-btn', CLOSE_ICON); x.title = 'ปิด'; x.setAttribute('aria-label', 'ปิด');
+  x.addEventListener('click', () => { sfx('tab'); closeItemEditor(); });
+  head.append(th, el('h2', '', d.name), x); body.appendChild(head);
+  if (d.photo) {
+    body.appendChild(edGroup(ED_ICONS.photo, 'รูปของฉัน'));
+    const grid = el('div', 'grid'), hasImg = !!images[ud.data.img], curArt = ud.data.art ?? d.art ?? 0;
+    const up = tile('ใส่รูปของฉัน', UPLOAD_ICON, 'upload'); up.addEventListener('click', () => askUpload({ kind: 'item', item: it })); grid.appendChild(up);
+    for (const id of Object.keys(images)) {
+      const b = tile('รูปของฉัน', `<img alt="" src="${images[id].url || ''}">`, 'swatch sq' + (hasImg && ud.data.img === id ? ' on' : ''));
+      b.addEventListener('click', () => setItemData(it, { img: id, art: undefined })); grid.appendChild(b);
+    }
+    SAMPLES.forEach((s, i) => {
+      if (s.canvasOnly && d.photo !== 'canvas') return;
+      const b = tile(s.name, `<img alt="" src="${sampleThumb(i)}">`, 'swatch sq' + (!hasImg && curArt === i ? ' on' : ''));
+      b.addEventListener('click', () => setItemData(it, { img: undefined, art: i })); grid.appendChild(b);
+    });
+    body.appendChild(grid);
+  }
+  if (d.caption) {
+    body.appendChild(edGroup(ED_ICONS.text, 'ข้อความใต้รูป'));
+    const f = el('label', 'name-field'); f.innerHTML = '<span>เขียน</span><input maxlength="18" placeholder="เช่น ชื่อเพื่อน" autocomplete="off">';
+    const inp = f.querySelector('input'); inp.value = ud.data.cap || ''; inp.setAttribute('aria-label', 'ข้อความใต้รูป');
+    inp.addEventListener('input', () => { clearTimeout(capT); capT = setTimeout(() => setItemData(it, { cap: inp.value.trim() || undefined }, true), 260); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
+    body.appendChild(f);
+  }
+  if (d.pal.length > 1) {
+    body.appendChild(edGroup(ED_ICONS.looks, 'แบบสำเร็จ'));
+    const grid = el('div', 'grid');
+    d.pal.forEach((_, i) => {
+      const b = tile(d.name + ' แบบที่ ' + (i + 1), '<img alt="">', 'swatch sq' + (ud.variant === i && !ud.data.pc ? ' on' : '')), img = b.querySelector('img');
+      requestThumb(`var|${ud.type}|${i}`, url => { img.src = url; }, () => renderModelThumb(d.build(d.pal[i], {}), d.place, d.flat));
+      b.addEventListener('click', () => { const nd = { ...ud.data }; delete nd.pc; ud.data = nd; ud.variant = i; refreshItem(it); ud.anim = { kind: 'bump', t: 0 }; sfx('pop'); commit(); renderItemEditor(true); });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+  }
+  const slots = palSlots(basePal(ud));
+  if (slots.length) {
+    body.appendChild(edGroup(ED_ICONS.paint, 'ทาสีเอง'));
+    const cur = palOf(ud); editSlot = clamp(editSlot, 0, slots.length - 1);
+    const row = el('div', 'slots');
+    slots.forEach((path, i) => {
+      const b = el('button', 'slot' + (i === editSlot ? ' on' : ''), `<i style="background:${palGet(cur, path)}"></i><span>${slotLabel(d, path, i)}</span>`);
+      b.setAttribute('aria-pressed', i === editSlot);
+      b.addEventListener('click', () => { if (editSlot !== i) { editSlot = i; sfx('tick'); renderItemEditor(true); } });
+      row.appendChild(b);
+    });
+    body.appendChild(row);
+    const path = slots[editSlot], now = palGet(cur, path), dots = el('div', 'dots');
+    const addDot = c => { const b = el('button', 'dot' + (c === now ? ' on' : '')); b.style.background = c; b.setAttribute('aria-label', 'สี ' + c); b.addEventListener('click', () => { setItemColor(it, path, c, true); sfx('tick'); renderItemEditor(true); }); dots.appendChild(b); };
+    ITEM_COLORS.forEach(addDot);
+    const cb = el('button', 'dot custom' + (editPicker ? ' on' : ''), PLUS); cb.title = 'ผสมสีเอง'; cb.setAttribute('aria-label', 'ผสมสีเอง'); cb.setAttribute('aria-expanded', editPicker);
+    cb.addEventListener('click', () => { editPicker = !editPicker; sfx('tab'); renderItemEditor(true); if (editPicker) body.querySelector('.cpick')?.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' }); });
+    dots.appendChild(cb);
+    const rec = recentColors.filter(c => !ITEM_COLORS.includes(c));
+    if (rec.length) { dots.appendChild(el('span', 'dot-label')); rec.forEach(addDot); }
+    body.appendChild(dots);
+    if (editPicker) body.appendChild(colorPicker(now, c => setItemColor(it, path, c, false), c => { addRecent(c); setItemColor(it, path, c, true); }, () => { editPicker = false; sfx('tick'); renderItemEditor(true); }));
+    if (ud.data.pc) {
+      const ra = el('div', 'room-actions'), rb_ = el('button', 'ghost-btn', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5L4 10l4.5 4.5"/><path d="M4.5 10H14a5.5 5.5 0 010 11h-3"/></svg>สีเดิม');
+      rb_.title = 'กลับเป็นสีเดิม'; rb_.addEventListener('click', () => { const nd = { ...ud.data }; delete nd.pc; ud.data = nd; refreshItem(it); ud.anim = { kind: 'bump', t: 0 }; sfx('pop'); commit(); renderItemEditor(true); });
+      ra.appendChild(rb_); body.appendChild(ra);
+    }
+  }
+  body.scrollTop = keepScroll ? st : 0;
+}
+function hintPhoto(it) { if (it?.userData.def.photo && !images[it.userData.data.img]) setTimeout(() => toast('กดปุ่มรูปภาพ เพื่อใส่รูปของคุณ'), 350); }
 function setCollapsed(c) { if (panel.classList.contains('collapsed') === c) return; panel.classList.toggle('collapsed', c); sfx('tab'); }
 $('#sheetHandle').addEventListener('click', () => { if (!swiped) setCollapsed(!panel.classList.contains('collapsed')); });
 /* swipe the sheet's handle or tab row up/down on phones */
@@ -3787,7 +4823,7 @@ addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
   if (!selected) return;
   const k = e.key.toLowerCase();
-  if (k === 'r') act('rotate'); else if (k === 'c') act('color'); else if (k === 'd') act('dup');
+  if (k === 'r') act('rotate'); else if (k === 'c') act('color'); else if (k === 'd') act('dup'); else if (k === 'p') act('photo');
   else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); act('del'); }
   else if (e.key === 'Escape') select(null);
 });
