@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>หอพักนักศึกษามหาวิทยาลัยสี่ทิศบูรพา</title>
+<title>หอพักนักศึกษาวิทยาลัยช่างศิลปบรม</title>
 <meta name="claude:search" content="เกม 3 มิติแต่งห้องหอพักนักศึกษาขนาด 24 ตารางเมตร มีห้องน้ำในตัวและระเบียง ลากวางเตียง ตู้เสื้อผ้า โต๊ะเขียนหนังสือ ชั้นวางของ เลือกลายผ้าปูที่นอน ผ้าห่ม ปลอกหมอน ใส่รูปของตัวเอง แล้วถ่ายรูปห้องเก็บไว้ได้ A cute pastel 3D dorm room decorating game, like a cozy room designer or a dollhouse.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -201,7 +201,7 @@ body.night #btnNight .moon{display:block}
     <div class="brand">
       <div class="brand-text">
         <span class="eyebrow">หอพักนักศึกษา</span>
-        <h1>มหาวิทยาลัย<span class="sun">สี่ทิศบูรพา</span></h1>
+        <h1>มหาวิทยาลัย<span class="sun">ช่างศิลปบรม</span></h1>
       </div>
       <span class="plate">ห้อง <b>304</b> · 24 ตร.ม.</span>
     </div>
@@ -2359,7 +2359,7 @@ function composeCard() {
   x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, 1420);
   x.drawImage(roomShot, 0, 0);
   x.strokeStyle = '#f3e4ed'; x.lineWidth = 3; x.setLineDash([14, 12]); x.beginPath(); x.moveTo(64, y0 + 4); x.lineTo(W - 64, y0 + 4); x.stroke(); x.setLineDash([]);
-  txt(x, 'หอพักนักศึกษามหาวิทยาลัยสี่ทิศบูรพา', 64, y0 + 88, 52, '#4a3853', 700, 'left');
+  txt(x, 'หอพักนักศึกษาวิทยาลัยช่างศิลปบรม', 64, y0 + 88, 52, '#4a3853', 700, 'left');
   txt(x, 'ห้อง 304 · ' + (name ? 'ห้องของ ' + name : 'ห้องของฉัน'), 64, y0 + 156, 40, '#e9598a', 600, 'left');
   txt(x, thaiDate(), W - 64, y0 + 156, 34, '#8a7a96', 500, 'right');
   x.fillStyle = '#ffd35c'; starPath(x, W - 96, y0 + 80, 20, 8); x.fill(); x.fillStyle = '#9fd2ff'; starPath(x, W - 140, y0 + 60, 12, 5, 4, 0); x.fill();
@@ -2385,7 +2385,7 @@ $('#btnSave').addEventListener('click', async () => {
   if (!blob) blob = await new Promise(r => { const im = $('#photoImg'); fetch(im.src).then(x => x.blob()).then(r).catch(() => r(null)); });
   if (!blob) return;
   const n = $('#ownerName').value.trim();
-  try { await dl.save({ filename: `ห้อง 304 ${n ? n + ' ' : ''}หอพักสี่ทิศบูรพา.png`, data: blob }); toast('บันทึกรูปแล้ว'); }
+  try { await dl.save({ filename: `ห้อง 304 ${n ? n + ' ' : ''}หอพักช่างศิลปบรม.png`, data: blob }); toast('บันทึกรูปแล้ว'); }
   catch (e) {
     const code = e?.code;
     if (code === 'declined') return;
