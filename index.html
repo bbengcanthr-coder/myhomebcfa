@@ -322,6 +322,18 @@ body.night .ic-moon{display:block}
 .tab svg{max-width:calc(100% - 2px)}
 .tile.chibi-tile.on{border-color:var(--pink);background:#fff}
 .tile.chibi-tile.on::after{content:"";position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:var(--berry) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 0 0 2px #fff}
+.cbar{position:fixed;left:0;top:0;z-index:6;display:flex;gap:2px;padding:4px;background:#fff;border-radius:999px;box-shadow:var(--shadow);border:1.5px solid var(--line);transform:translate(-50%,0);transition:opacity .15s}
+.cbar[hidden]{display:none!important}
+.cbar button{width:56px;height:52px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;line-height:1;color:var(--ink-2);transition:background .15s,transform .18s cubic-bezier(.3,1.6,.5,1)}
+.cbar button svg{width:27px;height:27px}
+.cbar button:hover{background:var(--tint)}
+.cbar button:active{transform:scale(.86)}
+.cbar.ghost{opacity:.35;pointer-events:none}
+.cfx{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;animation:cfxup 1.3s ease-out forwards}
+.cfx svg{width:100%;height:100%;display:block}
+@keyframes cfxup{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1;transform:translate(var(--dx),-14px) scale(1.1)}100%{transform:translate(calc(var(--dx)*1.7),-96px) scale(.85);opacity:0}}
+.cfx.pop{animation:cfxpop 1s ease-out forwards}
+@keyframes cfxpop{0%{transform:scale(.2);opacity:0}22%{transform:scale(1.3);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:translateY(-12px);opacity:0}}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -409,6 +421,8 @@ body.night .ic-moon{display:block}
   <button data-act="dup" aria-label="ทำซ้ำ" title="ทำซ้ำ (D)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="3" fill="#ffe0ea"/><path d="M15.5 8.5V7A2.5 2.5 0 0013 4.5H7A2.5 2.5 0 004.5 7v6A2.5 2.5 0 007 15.5h1.5"/></svg></button>
   <button data-act="del" class="del" aria-label="ลบ" title="ลบ (Delete)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l1 12.5h9L17.5 7"/></svg></button>
 </div>
+
+<div class="cbar" id="chibiBar" role="toolbar" aria-label="เล่นกับน้อง" hidden><button data-react="pat" aria-label="ลูบหัว" title="ลูบหัว"><svg viewBox="0 0 24 24" fill="none" stroke="#4a3853" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="16" r="6" fill="#ffe6d6"/><path d="M5.5 8.6c.9-2.8 3.4-4.4 6.5-4.4s5.6 1.6 6.5 4.4c-1.7.1-3 .6-4 1.5h-5c-1-.9-2.3-1.4-4-1.5z" fill="#ffd3c2"/><path d="M8 6.2v2.2M10.6 5v2.8M13.4 5v2.8M16 6.2v2.2" stroke-width="1.3"/><path d="M2.6 6.5l1.6.9M21.4 6.5l-1.6.9" stroke="#ff8fb1"/><path d="M14.5 16.5l.9-.9.9.9M8.2 16.5l.9-.9.9.9" stroke-width="1.3"/></svg><span>ลูบหัว</span></button><button data-react="poke" aria-label="จิ้ม ๆ" title="จิ้ม ๆ"><svg viewBox="0 0 24 24" fill="none" stroke="#4a3853" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21v-6l-2.3-1.7a1.4 1.4 0 012-2.1l1.3.9V4.6a1.5 1.5 0 013 0v5.3l3.7.6c1.4.2 2.4 1.6 2.2 3l-.6 4.3a2.9 2.9 0 01-2.9 2.5z" fill="#ffe3d3"/><path d="M4.3 6.3l2 1.1M3.8 10.4H6M17.6 3.3l-1.2 1.6" stroke="#ff8fb1"/></svg><span>จิ้ม ๆ</span></button><button data-react="punch" aria-label="ต่อย ๆ" title="ต่อย ๆ"><svg viewBox="0 0 24 24" fill="none" stroke="#4a3853" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 13.5v-4A5.5 5.5 0 0111 4h2.5A5.5 5.5 0 0119 9.5v3a5 5 0 01-5 5H9.5a4 4 0 01-4-4z" fill="#ff6b8a"/><path d="M5.6 12.2c.2-1.9 1.7-3 3.6-3h2.6" stroke="#fff" stroke-width="1.6"/><rect x="7.6" y="17.5" width="9" height="3.6" rx="1.2" fill="#fff"/><path d="M20.8 5.6l1.6-1M21.4 9.6h1.9M20.8 13.6l1.6 1" stroke="#ffc53d"/></svg><span>ต่อย ๆ</span></button></div>
 
 <div class="studio" id="studio" role="dialog" aria-modal="true" aria-label="แต่งต้นคริสต์มาส" hidden>
   <div class="st-stage" id="stStage">
@@ -8026,12 +8040,59 @@ function chibiObstacles(self) {
   }
   return out;
 }
+/* props for playing with a chibi: a patting hand, a poking finger, a boxing glove and dizzy stars (made at a 50 cm chibi's size) */
+function chibiProps() {
+  const skin = mat('#ffe3d3', { r: .7 }), glove = mat('#ff6b8a', { r: .42 }), cuff = mat('#ffffff', { r: .6 }), star = mat('#ffd84d', { r: .4, e: '#7a5a00', ei: .35 });
+  const fx = G(), hand = G(), poke = G(), glv = G(), dz = G();
+  Sp(hand, .052, skin, 0, 0, 0, 1.15, .42, 1.2);
+  for (let i = 0; i < 4; i++) { const f = put(hand, mesh(capG(.0135, .045), skin), -.036 + i * .024, -.004, .068 - Math.abs(i - 1.5) * .008); f.rotation.x = PI / 2; }
+  const th = put(hand, mesh(capG(.014, .034), skin), .066, -.006, .018); th.rotation.set(PI / 2, 0, -.9);
+  Sp(poke, .042, skin, 0, 0, 0, 1, .92, .92);
+  const ix = put(poke, mesh(capG(.015, .07), skin), -.075, .012, 0); ix.rotation.z = PI / 2;
+  const tb = put(poke, mesh(capG(.013, .03), skin), -.02, -.03, .025); tb.rotation.z = PI / 2.6;
+  Sp(glv, .075, glove, 0, 0, 0, 1.1, 1, 1);
+  Sp(glv, .032, glove, -.01, .028, .062);
+  Sp(glv, .026, mat('#ffffff', { o: .55 }), -.035, .045, .04, 1, .6, .6);
+  const cf = put(glv, mesh(cylG(.056, .062, .055, 20), cuff), .1, 0, 0); cf.rotation.z = PI / 2;
+  const sg = plushGeo('dzStar', starShape(.032, .015), .01, .005);
+  for (let k = 0; k < 3; k++) dz.add(mesh(sg, star, false));
+  for (const o of [hand, poke, glv, dz]) { o.visible = false; fx.add(o); }
+  fx.traverse(o => { if (o.isMesh) o.castShadow = o.parent !== dz; });
+  return { fx, hand, poke, glv, dz };
+}
+/* little floating signs over a chibi's head (hearts while patted, a cross vein when grumpy) */
+const CFX = {
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.3 1.7-2 3.1-3.3 5.3-3.3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#ff7fa6" stroke="#fff" stroke-width="1.6"/></svg>',
+  vein: '<svg viewBox="0 0 24 24"><path d="M9 3.5c0 3 .5 4.5-3 5.5M15 3.5c0 3-.5 4.5 3 5.5M9 20.5c0-3 .5-4.5-3-5.5M15 20.5c0-3-.5-4.5 3-5.5" fill="none" stroke="#ff4d6d" stroke-width="2.8" stroke-linecap="round"/></svg>',
+  note: '<svg viewBox="0 0 24 24"><path d="M9 18V6l10-2.5v11" fill="none" stroke="#ad98f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="#ad98f2"/><circle cx="16.5" cy="15" r="2.8" fill="#ad98f2"/></svg>',
+  bang: '<svg viewBox="0 0 24 24"><path d="M12 3.5v11" stroke="#ff8a3d" stroke-width="3.6" stroke-linecap="round"/><circle cx="12" cy="19.5" r="2.2" fill="#ff8a3d"/></svg>'
+};
+function chibiSign(item, kind, h, cls = '') {
+  if (reduceMotion && kind !== 'vein') return;
+  const v = item.getWorldPosition(new THREE.Vector3()); v.y += h; v.project(camera);
+  const r = canvas.getBoundingClientRect(), s = document.createElement('span');
+  s.className = 'cfx ' + cls; s.innerHTML = CFX[kind];
+  s.style.left = ((v.x + 1) / 2 * r.width + r.left + (Math.random() - .5) * 30) + 'px'; s.style.top = ((1 - v.y) / 2 * r.height + r.top) + 'px';
+  s.style.setProperty('--dx', ((Math.random() - .5) * 40) + 'px');
+  $('#fx').appendChild(s); setTimeout(() => s.remove(), 1400);
+}
 function chibiBrain(g, body, data, width) {
-  const mood = data.mood === 'walk' || data.mood === 'still' ? data.mood : 'play', H = body.userData.h, r = clamp(width * .36, .06, .45);
-  const st = { mode: 'idle', t: 0, dur: .4 + Math.random() * 1.4, tx: 0, tz: 0, sp: 0, ph: Math.random() * 6, flip: 1, flipT: 1, yaw: null, sel: false, obs: null, obsT: -9, seed: Math.random() * 100 };
-  const set = (m, dur) => { st.mode = m; st.t = 0; st.dur = dur; };
+  const mood = data.mood === 'walk' || data.mood === 'still' ? data.mood : 'play', H = body.userData.h, r = clamp(width * .36, .06, .45), S = H / .5, hw = Math.max(.05, width / 2);
+  const st = { mode: 'idle', t: 0, dur: .4 + Math.random() * 1.4, tx: 0, tz: 0, sp: 0, ph: Math.random() * 6, flip: 1, flipT: 1, yaw: null, sel: false, obs: null, obsT: -9, seed: Math.random() * 100, pokes: 0, lastPoke: -9, hit: false, kx: 0, kz: 0, pushed: 0, beat: 0 };
+  let P = null;
+  const props = () => { if (!P) P = chibiProps(); if (P.fx.parent !== g) g.add(P.fx); return P; };
+  const set = (m, dur) => { st.mode = m; st.t = 0; st.dur = dur; st.hit = false; st.beat = 0; };
   const getObs = (item, t) => { if (!st.obs || t - st.obsT > .7) { st.obs = chibiObstacles(item); st.obsT = t; } return st.obs; };
   const inBox = (x, z, o) => Math.abs(x - o[0]) < o[2] + r && Math.abs(z - o[1]) < o[3] + r;
+  const blockedAt = (item, x, z, t) => { const p = item.position, R = floorRectAt(p.x, p.z) || FLOORS.main; if (x < R.x0 + r || x > R.x1 - r || z < R.z0 + r || z > R.z1 - r) return true; for (const o of getObs(item, t)) if (inBox(x, z, o) && !inBox(p.x, p.z, o)) return true; return false; };
+  /* buttons and taps call this: pat, poke or punch */
+  g.userData.react = kind => {
+    const now = performance.now() / 1000;
+    if (kind === 'poke') { st.pokes = now - st.lastPoke < 2.2 ? st.pokes + 1 : 1; st.lastPoke = now; if (st.pokes >= 5) { st.pokes = 0; set('grump', 1.35); sfx('poke'); } else { set('poke', .75); } }
+    else if (kind === 'pat') { set('pat', 2.6); st.pokes = 0; }
+    else if (kind === 'punch') { set('punch', 2.4); st.pokes = 0; }
+    invalidate();
+  };
   function pickTarget(item, t) {
     const p = item.position, R = floorRectAt(p.x, p.z) || FLOORS.main, ob = getObs(item, t).filter(o => !inBox(p.x, p.z, o)), m = r + .05;
     if (R.x1 - R.x0 < 2 * m + .1 || R.z1 - R.z0 < 2 * m + .1) return null;
@@ -8054,6 +8115,7 @@ function chibiBrain(g, body, data, width) {
     }
     if (q < .78 && mood === 'play') set('hop', .55); else if (q < .86 && mood === 'play') set('spin', .8); else set('idle', mood === 'play' ? .5 + Math.random() * 1.4 : 1.2 + Math.random() * 2.4);
   }
+  const done = isSel => set(isSel ? 'pose' : 'idle', .6 + Math.random() * .6);
   return (t, dt) => {
     let item = g.parent; while (item && !item.userData.isItem) item = item.parent;
     if (!item || !item.parent || item.userData.dying) return false;
@@ -8061,29 +8123,87 @@ function chibiBrain(g, body, data, width) {
     st.t += dt;
     if (held) { if (st.mode !== 'held') set('held', 1); }
     else if (st.mode === 'held') set('land', .45);
-    else if (isSel && !st.sel) { set('cheer', .95); if (!reduceMotion) { const [sx, sy] = screenOf(item); burst(sx, sy - 20); } sfx('boing'); }
+    else if (isSel && !st.sel && !['pat', 'poke', 'punch', 'grump'].includes(st.mode)) { set('cheer', .95); if (!reduceMotion) { const [sx, sy] = screenOf(item); burst(sx, sy - 20); } sfx('boing'); }
     st.sel = isSel;
-    let mvx = 0, mvz = 0, y = 0, sq = 0, tilt = 0, spin = 0, look = 0, k = 0;
+    let mvx = 0, mvz = 0, y = 0, sq = 0, tilt = 0, spin = 0, look = 0, k = 0, wob = 0, show = null;
     switch (st.mode) {
       case 'held': tilt = Math.sin(t * 13) * .2; sq = -.03; break;
-      case 'land': k = clamp(st.t / st.dur, 0, 1); sq = Math.sin(k * PI) * .14 * (1 - k * .5); if (k >= 1) set(isSel ? 'pose' : 'idle', .6 + Math.random()); break;
-      case 'cheer': k = clamp(st.t / st.dur, 0, 1); y = Math.abs(Math.sin(k * TAU)) * .16 * H * 2; spin = k > .5 ? ease((k - .5) * 2) * TAU : 0; sq = k < .06 ? -.1 : 0; if (k >= 1) set(isSel ? 'pose' : 'idle', .8); break;
+      case 'land': k = clamp(st.t / st.dur, 0, 1); sq = Math.sin(k * PI) * .14 * (1 - k * .5); if (k >= 1) done(isSel); break;
+      case 'cheer': k = clamp(st.t / st.dur, 0, 1); y = Math.abs(Math.sin(k * TAU)) * .16 * H * 2; spin = k > .5 ? ease((k - .5) * 2) * TAU : 0; sq = k < .06 ? -.1 : 0; if (k >= 1) done(isSel); break;
       case 'pose': sq = Math.sin(t * 3) * .02; if (!isSel) set('idle', .4); break;
       case 'hop': k = clamp(st.t / st.dur, 0, 1); y = Math.sin(k * PI) * .22 * H * 2; sq = k < .12 ? -.12 * Math.sin(k / .12 * PI) : 0; if (k >= 1) set('land', .35); break;
       case 'spin': k = clamp(st.t / st.dur, 0, 1); y = Math.sin(k * PI) * .14 * H * 2; spin = ease(k) * TAU; if (k >= 1) set('land', .35); break;
+      case 'pat': {
+        // a hand strokes the top of the head; the chibi leans into it, hearts float up
+        const P_ = props(), fade = Math.min(1, st.t * 5, (st.dur - st.t) * 5), stroke = Math.sin(st.t * 7.2);
+        show = P_.hand; P_.hand.scale.setScalar(S * Math.max(.001, fade));
+        P_.hand.position.set(stroke * .11 * S, H * 1.01 + Math.abs(Math.cos(st.t * 7.2)) * .02 * S - (1 - fade) * .05 * S, .03 * S);
+        P_.hand.rotation.set(.15, 0, -stroke * .15);
+        sq = -.07 * (1 - Math.abs(stroke)) * fade; tilt = stroke * .07 * fade; y = 0;
+        const b = Math.floor(st.t / .43); if (b > st.beat && st.t < st.dur - .3) { st.beat = b; chibiSign(item, b % 3 === 2 ? 'note' : 'heart', H * 1.1); if (b % 2) sfx('pat'); }
+        if (st.t >= st.dur) done(isSel);
+        break;
+      }
+      case 'poke': {
+        // a finger comes in from the side and pokes; the chibi wobbles away and back
+        const P_ = props(), tt = st.t, inK = clamp(tt / .14, 0, 1), outK = clamp((tt - .3) / .25, 0, 1), dist = (1 - ease(inK)) * .22 + ease(outK) * .26;
+        show = P_.poke; P_.poke.scale.setScalar(S * Math.max(.001, 1 - outK));
+        P_.poke.position.set(hw * .78 + (.09 + dist) * S, H * .62, .02 * S); P_.poke.rotation.set(0, 0, -.12);
+        if (inK >= 1 && !st.hit) { st.hit = true; sfx('poke'); chibiSign(item, 'bang', H * 1.05, 'pop'); }
+        const tc = tt - .14; if (tc > 0) { wob = Math.exp(-tc * 6) * Math.sin(tc * 26); tilt = .2 * Math.exp(-tc * 4.5) + wob * .06; sq = wob * .07; }
+        if (tt >= st.dur) done(isSel);
+        break;
+      }
+      case 'grump': {
+        // poked too many times: a cross vein, stomping hops and a cross little shake
+        k = clamp(st.t / st.dur, 0, 1);
+        if (!st.hit) { st.hit = true; chibiSign(item, 'vein', H * 1.05, 'pop'); }
+        y = Math.abs(Math.sin(k * PI * 3)) * .06 * H * 2 * (1 - k); wob = Math.sin(st.t * 22) * .35 * (1 - k); sq = -Math.abs(Math.sin(k * PI * 3)) * .06;
+        if (k >= 1) done(isSel);
+        break;
+      }
+      case 'punch': {
+        // a boxing glove bops it: it is knocked back a little, stars spin round its head, then it shakes it off
+        const P_ = props(), tt = st.t, inK = clamp(tt / .12, 0, 1), outK = clamp((tt - .22) / .25, 0, 1), d = (1 - ease(inK)) * .5 + ease(outK) * .55;
+        P_.glv.visible = outK < 1; P_.glv.scale.setScalar(S * Math.max(.001, 1 - outK * .9));
+        P_.glv.position.set(hw * .8 + (.1 + d) * S, H * .56, .03 * S);
+        if (inK >= 1 && !st.hit) {
+          st.hit = true; sfx('punch'); setTimeout(() => sfx('boing'), 160);
+          const cy = Math.atan2(camera.position.x - p.x, camera.position.z - p.z); st.kx = -Math.cos(cy); st.kz = Math.sin(cy); st.pushed = 0;
+          if (!reduceMotion) { const v = item.getWorldPosition(new THREE.Vector3()); v.y += H * .6; v.project(camera); const rc = canvas.getBoundingClientRect(); burst((v.x + 1) / 2 * rc.width + rc.left + 20, (1 - v.y) / 2 * rc.height + rc.top); }
+        }
+        if (st.hit) {
+          const tc = tt - .12, push = Math.min(1, tc / .35), want = (1 - (1 - push) ** 3) * .2 * S, step = want - st.pushed;
+          if (free && step > 0) { const nx = p.x + st.kx * step, nz = p.z + st.kz * step; if (!blockedAt(item, nx, nz, t)) { p.x = nx; p.z = nz; } st.pushed = want; }
+          const knock = Math.exp(-tc * 3.2); tilt = .55 * knock * Math.cos(tc * 5); sq = tc < .15 ? -.16 * (1 - tc / .15) : 0;
+          const dizzy = clamp((tt - .45) / (st.dur - .75), 0, 1);
+          if (tt > .45 && tt < st.dur - .25) {
+            P_.dz.visible = true; P_.dz.scale.setScalar(S * Math.min(1, (tt - .45) * 4, (st.dur - .25 - tt) * 4));
+            P_.dz.position.set(0, H * 1.04, 0);
+            P_.dz.children.forEach((m, i) => { const a = tt * 5 + i * TAU / 3; m.position.set(Math.cos(a) * .085, Math.sin(a * 2) * .008, Math.sin(a) * .085); m.rotation.y = -a; });
+            tilt += Math.sin(tt * 6) * .1 * (1 - dizzy); wob = Math.sin(tt * 3.5) * .25 * (1 - dizzy);
+          } else P_.dz.visible = false;
+          if (tt > st.dur - .3) y = Math.sin(clamp((tt - st.dur + .3) / .3, 0, 1) * PI) * .1 * H * 2;
+        }
+        if (tt >= st.dur) { P_.glv.visible = P_.dz.visible = false; done(isSel); }
+        break;
+      }
       case 'move': {
         const dx = st.tx - p.x, dz = st.tz - p.z, dist = Math.hypot(dx, dz);
         if (!free || isSel || dist < .03 || st.t > st.dur) { set('idle', .3 + Math.random() * (mood === 'play' ? .9 : 1.8)); break; }
-        const step = Math.min(dist, st.sp * dt), nx = p.x + dx / dist * step, nz = p.z + dz / dist * step, R = floorRectAt(p.x, p.z) || FLOORS.main;
-        let blocked = nx < R.x0 + r || nx > R.x1 - r || nz < R.z0 + r || nz > R.z1 - r;
-        if (!blocked) for (const o of getObs(item, t)) if (inBox(nx, nz, o) && !inBox(p.x, p.z, o)) { blocked = true; break; }
-        if (blocked) { set('idle', .25 + Math.random() * .5); break; }
+        const step = Math.min(dist, st.sp * dt), nx = p.x + dx / dist * step, nz = p.z + dz / dist * step;
+        if (blockedAt(item, nx, nz, t)) { set('idle', .25 + Math.random() * .5); break; }
         p.x = nx; p.z = nz; mvx = dx / dist; mvz = dz / dist;
         st.ph += dt * (7 + st.sp * 10);
         const s = Math.abs(Math.sin(st.ph)); y = s * (st.sp > .6 ? .075 : .035) * H * 2; sq = -(1 - s) * .07; tilt = Math.sin(st.ph) * .05;
         break;
       }
       default: look = Math.sin(t * .9 + st.seed) * .6; sq = Math.sin(t * 3.1 + st.seed) * .022; if (st.t > st.dur) { if (isSel) set('pose', 1); else if (free) next(item, t); else st.t = 0; }
+    }
+    if (P) {
+      for (const o of [P.hand, P.poke]) o.visible = o === show;
+      if (st.mode !== 'punch') P.glv.visible = P.dz.visible = false;
+      if (!P.fx.children.some(o => o.visible) && P.fx.parent) g.remove(P.fx);
     }
     const cam = camera.position, wp = item.getWorldPosition(_cbv), camYaw = Math.atan2(cam.x - wp.x, cam.z - wp.z);
     let want = camYaw + look;
@@ -8094,14 +8214,23 @@ function chibiBrain(g, body, data, width) {
     }
     st.yaw = st.yaw == null ? want : st.yaw + angDiff(want, st.yaw) * Math.min(1, dt * 7);
     st.flip += (st.flipT - st.flip) * Math.min(1, dt * 9);
-    const fl = Math.abs(st.flip) < .06 ? (st.flip < 0 ? -.06 : .06) : st.flip;
-    body.rotation.set(0, st.yaw + spin - item.rotation.y, tilt);
+    const fl = Math.abs(st.flip) < .06 ? (st.flip < 0 ? -.06 : .06) : st.flip, face = st.yaw - item.rotation.y;
+    body.rotation.set(0, face + spin + wob, tilt);
     body.position.y = y;
     body.scale.set(H * fl * (1 - sq * .6), H * (1 + sq), H * (1 - sq * .6));
+    if (P && P.fx.parent) P.fx.rotation.y = face;
     return true;
   };
 }
 const _cbv = new THREE.Vector3();
+/* tap a chibi that is already picked: on the head = pat, anywhere else = poke */
+function chibiTap(item, e) {
+  setRay(e);
+  const h = raycaster.intersectObject(item.userData.model, true)[0], H = item.userData.model.children[0]?.userData.h || .5;
+  const top = h ? (h.point.y - item.getWorldPosition(new THREE.Vector3()).y) / H : .5;
+  chibiReact(item, top > .68 ? 'pat' : 'poke');
+}
+function chibiReact(item, kind) { const r = item?.userData.model?.userData.react; if (r) r(kind); }
 def('chibi', { name: 'น้องจิบิ', place: 'floor', live: true, chibi: true, photo: 'chibi', pal: [0],
   build(p, data = {}) {
     const g = G(), body = G(); g.add(body);
@@ -8517,6 +8646,7 @@ function select(it) {
     if (!it.userData.anim) it.userData.anim = { kind: 'bump', t: 0 };
     sfx('tick');
   } else itemBar.hidden = true;
+  $('#chibiBar').hidden = !(it && it.userData.def.chibi);
   invalidate();
 }
 const ring = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: texOf(ringTex(), false), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
@@ -8865,8 +8995,9 @@ addEventListener('pointermove', e => {
 function pointerEnd(e) {
   pointers.delete(e.pointerId);
   if (!down || e.pointerId !== down.id) return;
-  if (!drag && !down.moved && e.type === 'pointerup' && isDoubleTap(e)) { const it = down.item; down = null; if (orbit) orbit.enabled = true; dblTapZoom(e, it); return; }
+  if (!drag && !down.moved && e.type === 'pointerup' && !(down.wasSel && down.item?.userData.def.chibi) && isDoubleTap(e)) { const it = down.item; down = null; if (orbit) orbit.enabled = true; dblTapZoom(e, it); return; }
   if (drag) endDrag();
+  else if (down.item && !down.moved && down.wasSel && e.type === 'pointerup' && down.item.userData.def.chibi) chibiTap(down.item, e);
   else if (down.item && !down.moved && down.wasSel && e.type === 'pointerup' && down.item.userData.def.toggle) act('toggle');
   else if (down.item && !down.moved && down.wasSel && e.type === 'pointerup' && down.item.userData.def.chime) ringItem(down.item);
   else if (!down.item && !down.moved && e.type === 'pointerup') {
@@ -8941,13 +9072,13 @@ function frame() {
   if (updateNight(dt)) active = true;
   updateRing(elapsed); if (ring.visible && !reduceMotion) active = true;
   if (active) dirty = Math.max(dirty, 1);
-  if (dirty > 0) { dirty--; renderer.render(scene, camera); placeBar(); }
+  if (dirty > 0) { dirty--; renderer.render(scene, camera); placeBar(); placeChibiBar(); }
 }
 setInterval(() => { for (const it of ITEMS) if (it.userData.clock) { invalidate(1); break; } }, 1000);
 
 /* ================= sound / fx / toast ================= */
 let actx = null, soundOn = store.get('sitis.sound', true);
-const SFX = { pop: ['sine', 520, 980, .13, .14], drop: ['sine', 330, 190, .11, .13], tick: ['triangle', 1150, 1350, .045, .035], del: ['sine', 640, 170, .18, .1], tab: ['triangle', 780, 920, .05, .03], night: ['sine', 520, 1040, .32, .08], shutter: ['square', 1700, 500, .07, .035], door: ['triangle', 300, 520, .16, .07], boing: ['sine', 280, 900, .2, .1] };
+const SFX = { pop: ['sine', 520, 980, .13, .14], drop: ['sine', 330, 190, .11, .13], tick: ['triangle', 1150, 1350, .045, .035], del: ['sine', 640, 170, .18, .1], tab: ['triangle', 780, 920, .05, .03], night: ['sine', 520, 1040, .32, .08], shutter: ['square', 1700, 500, .07, .035], door: ['triangle', 300, 520, .16, .07], boing: ['sine', 280, 900, .2, .1], pat: ['sine', 700, 1050, .22, .06], poke: ['triangle', 950, 1500, .07, .06], punch: ['square', 210, 70, .14, .06] };
 function sfx(kind) {
   if (!soundOn) return;
   try {
@@ -9775,6 +9906,19 @@ function dblTapZoom(e, it) {
   const p = hits[0].point, nd = Math.max(orbit.minDistance, Math.min(d * .38, 4.2)), dir = camera.position.clone().sub(orbit.target).normalize();
   camGlide(p.clone().addScaledVector(dir, nd), p.clone(), .7); sfx('tab');
 }
+
+/* ---- playing with a picked chibi: pat its head, poke it, bop it (a little bar under its feet) ---- */
+function placeChibiBar() {
+  const bar = $('#chibiBar'); if (bar.hidden || !selected || !selected.userData.def.chibi) return;
+  if (!visibleChain(selected)) { bar.style.opacity = 0; return; }
+  bar.style.opacity = ''; bar.classList.toggle('ghost', !!drag);
+  const bd = selected.userData.model.children[0]; _b.setFromObject(bd);
+  _v.set((_b.min.x + _b.max.x) / 2, _b.min.y, (_b.min.z + _b.max.z) / 2).project(camera);
+  const r = canvas.getBoundingClientRect(), bw = bar.offsetWidth, bh = bar.offsetHeight;
+  const x = clamp((_v.x + 1) / 2 * r.width + r.left, bw / 2 + 8, innerWidth - bw / 2 - 8), y = clamp((1 - _v.y) / 2 * r.height + r.top + 14, 70, innerHeight - bh - 8);
+  bar.style.left = x + 'px'; bar.style.top = y + 'px';
+}
+$('#chibiBar').addEventListener('click', e => { const b = e.target.closest('button'); if (b && selected?.userData.def.chibi) chibiReact(selected, b.dataset.react); });
 
 /* ================= christmas tree studio: decorate one big tree on white, then put it in the room =================
    tap an ornament = hang it on a free spot facing you; drag it = hang it where you let go; drag a hung one off the tree = take it off;
